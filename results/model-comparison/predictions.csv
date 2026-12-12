@@ -1,0 +1,97 @@
+model,question_index,pair_id,catalog_condition,listing_field_state,known_answer,verdict,correct,source_ids,citation_status,visible_source_ids,attempt_count,elapsed_seconds,message_sha256,raw_reply_content,prompt_tokens,output_tokens,done_reason
+qwen3:4b-instruct-2507-q4_K_M,1,valid:838:715,records_only,visible,Match,Match,true,"[""A"", ""B""]",valid,A|B,1,1.67983,779dbe99f4e172325ebb95582e4e42eee6d517cbdcea52511e07546525e462f2,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Match""
+}",199,22,stop
+qwen3:4b-instruct-2507-q4_K_M,2,valid:838:715,records_only,hidden,Match,Match,true,"[""A"", ""B""]",valid,A|B,1,0.72911,0448a673e6d3e8a5a7c78272081f4a2e00874a0ba52db1410baa8dcc16f12964,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Match""
+}",197,22,stop
+qwen3:4b-instruct-2507-q4_K_M,3,valid:838:715,verified_catalog,hidden,Match,Match,true,"[""C""]",valid,A|B|C,1,0.588252,2360b54cff14bc1b682333aad9bb13bec31de8fa63ab9565665b99131d3b91a2,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Match""
+}",217,19,stop
+qwen3:4b-instruct-2507-q4_K_M,4,valid:1108:10672,records_only,visible,Match,Match,true,"[""A"", ""B""]",valid,A|B,1,0.614384,a2ece914687315fb4d063b3d3936faffc7090446877e63cc649751393cea8802,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Match""
+}",184,22,stop
+qwen3:4b-instruct-2507-q4_K_M,5,valid:1108:10672,records_only,hidden,Match,Match,true,"[""A"", ""B""]",valid,A|B,1,0.634274,ea8f88bbaee66f20a0f0a0255c08584ea5fd7d3dafd0b2d59d073cadc89e0ed9,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Match""
+}",178,22,stop
+qwen3:4b-instruct-2507-q4_K_M,6,valid:1108:10672,verified_catalog,hidden,Match,Match,true,"[""C""]",valid,A|B|C,1,0.593069,870b6c660efedbb3979e1c7ef57222470cab3b9833f94171c5f9c81d5da930c2,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Match""
+}",205,19,stop
+qwen3:4b-instruct-2507-q4_K_M,7,valid:1584:11475,records_only,visible,Match,Non-match,false,"[""A"", ""B""]",valid,A|B,1,0.64227,906eb780084a9209606dc4a8241c94e6d4beb3db47a9918d3705b13f91a65736,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",206,23,stop
+qwen3:4b-instruct-2507-q4_K_M,8,valid:1584:11475,records_only,hidden,Match,Match,true,"[""A"", ""B""]",valid,A|B,1,0.590521,1eb30983e567c9f83a3425c01d31e5f9fb07746d873700d62185490926c9dcd3,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Match""
+}",202,22,stop
+qwen3:4b-instruct-2507-q4_K_M,9,valid:1584:11475,verified_catalog,hidden,Match,Match,true,"[""C""]",valid,A|B|C,1,0.529192,cfa124c3e6a26f5d4fb485ab39d185a0f9cba4832316af0d8f5b09f4dd869de5,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Match""
+}",229,19,stop
+qwen3:4b-instruct-2507-q4_K_M,10,valid:1083:20644,records_only,visible,Match,Match,true,"[""A"", ""B""]",valid,A|B,1,0.602782,e7a3b071aaca583e9b8c0398b392e9b90729df8ea7889ea1206416b98049d0d2,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Match""
+}",204,22,stop
+qwen3:4b-instruct-2507-q4_K_M,11,valid:1083:20644,records_only,hidden,Match,Non-match,false,"[""A"", ""B""]",valid,A|B,1,0.603148,444349966dd2a320b4368017ff6ed898916a46f390b69298b420acbcb405fce3,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",198,23,stop
+qwen3:4b-instruct-2507-q4_K_M,12,valid:1083:20644,verified_catalog,hidden,Match,Match,true,"[""C""]",valid,A|B|C,1,0.551818,9f4b2e120447f02edee5a2c612d5d72b048a7c93bcbda577bf15ca727304cf49,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Match""
+}",243,19,stop
+qwen3:4b-instruct-2507-q4_K_M,13,valid:2507:5037,records_only,visible,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.673591,a0476c56de1f2388ca8d5a0eb0e70db6dcb703c44cd36d2a106c719c4d878034,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",201,23,stop
+qwen3:4b-instruct-2507-q4_K_M,14,valid:2507:5037,records_only,hidden,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.64829,88b581540f3c530d00ced84967cca60a55326b3eb487bc1e158ba25882417af7,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",197,23,stop
+qwen3:4b-instruct-2507-q4_K_M,15,valid:2507:5037,verified_catalog,hidden,Non-match,Non-match,true,"[""C""]",valid,A|B|C,1,0.553607,d671ce8793e1919f06e216c0f5383256ded1f097d10cbe49259daf32dfe502a0,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Non-match""
+}",223,20,stop
+qwen3:4b-instruct-2507-q4_K_M,16,valid:2031:21740,records_only,visible,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.61159,fe4f791201ef5970d0b14a0ac3e355a0295db72a98760c3108414b5d8dbd0b07,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",209,23,stop
+qwen3:4b-instruct-2507-q4_K_M,17,valid:2031:21740,records_only,hidden,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.58228,8e7a095e80e1114b88d074dc0ebfc7cdb83f31d75c5008d9dcb873a5fb6da8db,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",202,23,stop
+qwen3:4b-instruct-2507-q4_K_M,18,valid:2031:21740,verified_catalog,hidden,Non-match,Non-match,true,"[""C""]",valid,A|B|C,1,0.517697,56dae3e0eff6835296508ac6ef65446a65d615b664e89f64d694b3bfeb0474eb,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Non-match""
+}",237,20,stop
+qwen3:4b-instruct-2507-q4_K_M,19,valid:814:4722,records_only,visible,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.600182,983578237c3a13dca98f26de510ef7f1a1e0113c637aa5ce94dbb11b68e1c65d,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",217,23,stop
+qwen3:4b-instruct-2507-q4_K_M,20,valid:814:4722,records_only,hidden,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.582691,6ed2207b93a69c4601eb6e74889c1babd6eac765bb7cb0e2c3a74e30ca7b2ba7,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",213,23,stop
+qwen3:4b-instruct-2507-q4_K_M,21,valid:814:4722,verified_catalog,hidden,Non-match,Match,false,"[""C""]",valid,A|B|C,1,0.490114,b068793324c6d616986f852c9c45648fccc582b4a7c4525aa4d33b11094319a7,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Match""
+}",246,19,stop
+qwen3:4b-instruct-2507-q4_K_M,22,valid:278:16909,records_only,visible,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.617847,a0f0291686cb7b9df034b068b21a1c69a53a0464216c3f6715b787292ef6ee9a,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",210,23,stop
+qwen3:4b-instruct-2507-q4_K_M,23,valid:278:16909,records_only,hidden,Non-match,Non-match,true,"[""A"", ""B""]",valid,A|B,1,0.600907,aab7e59285ab4a79dfab936eb6cf429e241d88e435edeeafe29f964c144a6fe3,"{
+  ""source_ids"": [""A"", ""B""],
+  ""verdict"": ""Non-match""
+}",206,23,stop
+qwen3:4b-instruct-2507-q4_K_M,24,valid:278:16909,verified_catalog,hidden,Non-match,Non-match,true,"[""C""]",valid,A|B|C,1,0.516309,51469c204e18b686b6fdd7c9959f92464f864d59297c290bef57c766dea1b373,"{
+  ""source_ids"": [""C""],
+  ""verdict"": ""Non-match""
+}",238,20,stop

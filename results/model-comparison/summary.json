@@ -1,0 +1,43 @@
+{
+  "status": "9b_pending",
+  "selected": "qwen3:4b-instruct-2507-q4_K_M",
+  "screen": {
+    "4b": {
+      "by_condition": {
+        "records_only_visible": {
+          "planned": 8,
+          "usable": 8,
+          "correct": 7,
+          "matches_correct": 3,
+          "non_matches_correct": 4
+        },
+        "records_only_hidden": {
+          "planned": 8,
+          "usable": 8,
+          "correct": 7,
+          "matches_correct": 3,
+          "non_matches_correct": 4
+        },
+        "verified_catalog_hidden": {
+          "planned": 8,
+          "usable": 8,
+          "correct": 7,
+          "matches_correct": 4,
+          "non_matches_correct": 3
+        }
+      },
+      "usable": 24,
+      "citation_status": {
+        "valid": 24
+      },
+      "elapsed_seconds": 15.354,
+      "median_seconds": 0.601,
+      "actual_calls": 24,
+      "both_classes": {
+        "Match": 12,
+        "Non-match": 12
+      }
+    }
+  },
+  "reason": "Even 8/8 on 9B would fail the agreed two-pair improvement rule."
+}
