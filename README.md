@@ -21,3 +21,13 @@ The [screening record](data/practice/provenance.md) documents the 24 validation 
 ## Held-out evaluation
 
 The [Milestone 1 protocol](protocol.md) records the selected pairs and planned comparisons. The [held-out screening record](data/heldout/provenance.md) documents how the 20 final pairs were chosen, their sources, and the limits of the sample.
+
+## Preview practice prompts
+
+Run from the repository root after preparing the benchmark.
+
+```sh
+python3 -m scripts.preview_prompts --pair valid:838:715
+```
+
+The command prints eight JSON Lines records for the Motorola K301 pair. Omit `--pair` to preview all 58 questions in one practice pass. The `messages` field contains the chat input. The other fields identify the local preview record. This command runs offline.
