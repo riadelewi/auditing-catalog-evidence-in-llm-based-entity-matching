@@ -17,3 +17,7 @@ Run the same command to check the saved files again. The manifest pins their che
 ## Practice pairs
 
 The [screening record](data/practice/provenance.md) documents the 24 validation candidates, the eight selected pairs, and the catalog sources and passage versions.
+
+## Held-out evaluation
+
+The [Milestone 1 protocol](protocol.md) records the selected pairs and planned comparisons. The [held-out screening record](data/heldout/provenance.md) documents how the 20 final pairs were chosen, their sources, and the limits of the sample.

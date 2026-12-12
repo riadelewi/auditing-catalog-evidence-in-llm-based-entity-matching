@@ -1,0 +1,21 @@
+screening_id,pair_id,split,test_csv_line,left_id,right_id,label,anchor_side,anchor_field,anchor_identifier,visible_copies_after_both_removals,edited_available
+M01,test:903:16989,test,1799,903,16989,1,left,modelno,fcj1276ab,right.title|right.modelno,false
+M02,test:630:12817,test,1839,630,12817,1,left,modelno,ljdtt32gasbna,right.title|right.modelno,true
+M03,test:1484:15558,test,201,1484,15558,1,left,modelno,32070,right.title|right.modelno,true
+M04,test:992:19592,test,280,992,19592,1,right,modelno,cr259fn # 140,,true
+M06,test:784:21196,test,1111,784,21196,1,left,modelno,150705,left.title|right.title,false
+M09,test:39:10872,test,1570,39,10872,1,left,modelno,34508,left.title|right.title|right.modelno,false
+M10,test:1632:20070,test,652,1632,20070,1,right,modelno,dcb-304,right.title,true
+M11,test:1475:12654,test,1573,1475,12654,1,left,modelno,wn511b100nas,right.modelno,false
+M12,test:1107:12700,test,168,1107,12700,1,left,modelno,fdb16u2,left.title|right.title|right.modelno,false
+M13,test:428:6990,test,1804,428,6990,1,left,modelno,c8727an,left.title|right.title,true
+N01,test:1242:8450,test,902,1242,8450,0,left,modelno,mp2800blk,,false
+N02,test:1295:20642,test,1433,1295,20642,0,left,modelno,dir412,left.title,false
+N04,test:195:539,test,1571,195,539,0,left,modelno,ds6151,left.title,false
+N05,test:625:18507,test,1929,625,18507,0,left,modelno,27639,,true
+N06,test:1933:21961,test,895,1933,21961,0,left,modelno,t060320,left.title,true
+N07,test:74:2656,test,795,74,2656,0,left,modelno,28734,,false
+N09,test:1656:797,test,1440,1656,797,0,left,modelno,m315,left.title,false
+N10,test:41:8856,test,49,41,8856,0,left,modelno,ktd-dm8400a / 1g,left.title,true
+N11,test:1225:5261,test,1584,1225,5261,0,left,modelno,nst-d100s2,,false
+N14,test:887:16320,test,1539,887,16320,0,left,modelno,88285,,true
