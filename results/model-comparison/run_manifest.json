@@ -94,5 +94,103 @@
         "runner": "llamacpp"
       }
     ]
+  },
+  "9b": {
+    "model": {
+      "name": "qwen3.5:9b-q4_K_M",
+      "model": "qwen3.5:9b-q4_K_M",
+      "modified_at": "2026-12-12T21:58:00.139958896+03:00",
+      "size": 6550825550,
+      "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+      "details": {
+        "parent_model": "model.gguf",
+        "format": "gguf",
+        "family": "qwen35",
+        "families": [
+          "qwen35"
+        ],
+        "parameter_size": "9.0B",
+        "quantization_level": "Q4_K_M",
+        "context_length": 262144,
+        "embedding_length": 4096,
+        "runner": "llamacpp"
+      },
+      "capabilities": [
+        "completion",
+        "vision",
+        "tools",
+        "thinking"
+      ]
+    },
+    "ollama_version": "0.40.22",
+    "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+    "hardware_model": "Mac17,3",
+    "memory_bytes": 17179869184,
+    "settings": {
+      "model": "qwen3.5:9b-q4_K_M",
+      "stream": false,
+      "format": {
+        "type": "object",
+        "properties": {
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "Match",
+              "Non-match"
+            ]
+          },
+          "source_ids": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "verdict",
+          "source_ids"
+        ],
+        "additionalProperties": false
+      },
+      "options": {
+        "temperature": 0,
+        "seed": 6415,
+        "num_ctx": 4096,
+        "num_predict": 128
+      },
+      "keep_alive": "10m",
+      "think": false
+    },
+    "model_time_budget_seconds": 600,
+    "request_timeout_seconds": 45,
+    "planned_questions": 24,
+    "input_sha256": {
+      "raw/tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+      "raw/tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+      "practice/pairs.csv": "13df0ac2983dc3d41a20847467fd8a6ebad310c467e8fc3b65d7058ad6ba4f64",
+      "practice/evidence.jsonl": "db6c856512c879ac4887b72b61ae9a6bd113bfee3d10913f8b44c77c1c173ec5"
+    },
+    "loaded_model": [
+      {
+        "name": "qwen3.5:9b-q4_K_M",
+        "model": "qwen3.5:9b-q4_K_M",
+        "size": 5606337412,
+        "digest": "56671c2ab9385f9cfcb404638e32cd62d88e3501d44822208363c010179a3c90",
+        "details": {
+          "parent_model": "",
+          "format": "gguf",
+          "family": "qwen35",
+          "families": [
+            "qwen35"
+          ],
+          "parameter_size": "9.0B",
+          "quantization_level": "Q4_K_M"
+        },
+        "expires_at": "2026-12-12T22:08:46.143967+03:00",
+        "size_vram": 5606337412,
+        "context_length": 4096,
+        "runner": "llamacpp"
+      }
+    ]
   }
 }

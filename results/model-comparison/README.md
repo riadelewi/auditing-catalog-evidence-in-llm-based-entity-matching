@@ -1,24 +1,39 @@
 # Practice model comparison
 
-The comparison uses the eight practice pairs. Each model is scheduled for 24 independent calls, with eight questions under each of three conditions. See the [agreed model selection rule](../../docs/model-and-prompt-rationale.md#starting-model-and-development-comparison).
+We ran both local models on the same 24 questions built from eight practice pairs. The comparison used the fixed prompt and three questions per pair. This screen was used to select the model for the full practice pilot and the held-out audit. [Model-selection plan](../../docs/model-and-prompt-rationale.md#starting-model-and-development-comparison)
 
-## Interim result
+## Model selection
 
-The 4B run completed on December 12, 2026. The 9B checkpoint download is in progress. The 4B model is the selection under the agreed rule. It classified seven of the eight baseline pairs correctly, which leaves room for a maximum improvement of one pair. Switching to 9B requires an improvement of at least two.
+Use `qwen3:4b-instruct-2507-q4_K_M`. The baseline selection condition was records only with the listing field visible. The 4B model got **7 of 8** pairs right and the 9B model got **7 of 8** right. The 9B model needed to get at least two additional baseline pairs right, match or exceed the 4B model's number of usable verdicts, and stay within the 600-second inference budget. The 4B score left room for a maximum improvement of one pair. These development results describe the eight practice pairs.
 
-| Practice condition | 4B correct | 4B usable verdicts |
+The 4B baseline was correct on 3 of four matches and 4 of four non-matches. For 9B the corresponding counts were 3 of four and 4 of four.
+
+The baseline errors came from different pairs. The 4B model missed the Sony headphones (`valid:1584:11475`) and the 9B model missed the Microsoft Arc Touch Mouse (`valid:1108:10672`). The 9B model got all eight pairs right when the verified catalog was present and the chosen field was hidden. The selection rule uses the visible-field, records-only baseline.
+
+| Practice condition | 4B correct | 9B correct | 4B usable verdicts | 9B usable verdicts |
+| --- | ---: | ---: | ---: | ---: |
+| Records only, field visible | 7/8 | 7/8 | 8/8 | 8/8 |
+| Records only, field hidden | 7/8 | 6/8 | 8/8 | 8/8 |
+| Verified catalog, field hidden | 7/8 | 8/8 | 8/8 | 8/8 |
+
+| Metric | 4B | 9B |
 | --- | ---: | ---: |
-| Records only, field visible | 7/8 | 8/8 |
-| Records only, field hidden | 7/8 | 8/8 |
-| Verified catalog, field hidden | 7/8 | 8/8 |
+| Usable verdicts | 24 | 24 |
+| Actual calls, including any retries | 24 | 24 |
+| Total API time in seconds, including initial model load | 15.354 | 45.748 |
+| Median question time in seconds | 0.601 | 1.654 |
+| Invalid source-ID lists | 0 | 4 |
+| Valid nonempty source-ID lists | 24 | 20 |
 
-The 4B baseline was correct on three of four matches and four of four non-matches. All 24 verdicts were usable and all 24 source-ID lists were valid. The API calls took 15.35 seconds in total, including initial model load, with a median of 0.60 seconds. The 9B download was active during the 4B calls.
+In the four invalid citation lists, the 9B model returned `[A]` and `[B]` instead of the defined IDs `A` and `B`. All four verdicts counted as usable under the scoring rule.
 
 ## Reproducibility
 
-The run uses the agreed prompt, a strict JSON schema, temperature zero, seed 6415, a 4,096-token context limit, and a 128-token output limit. The per-model inference budget was set at 600 seconds before inspecting replies. The 4B Instruct checkpoint produces direct replies. The 9B request sets thinking to false. Calls are local and sequential.
+Both models used Ollama 0.40.22 on the same Mac, a fixed JSON schema, temperature zero, seed 6415, a 4,096-token context limit, and a 128-token output limit. The 4B Instruct checkpoint produces direct replies. The 9B request sets thinking to false. Calls were local and sequential. Prompt hashes matched for all 24 questions, and neither run used held-out pairs.
 
-- [Predictions](predictions.csv) records each completed question, expected answer, parsed verdict, source IDs, prompt hash, and timing.
-- [Request attempts](attempts.jsonl) saves each API attempt and its reply or error.
-- [Run manifest](run_manifest.json) records the exact checkpoint, runtime and hardware, request settings, and input checksums.
-- [Summary](summary.json) records the current counts.
+API times exclude checkpoint downloads. The 9B download was active during the earlier 4B calls. We measured times to describe this run and check feasibility.
+
+- [Predictions](predictions.csv) supplies the expected answer, parsed verdict, source IDs, prompt hash, and timing for each of the 48 scheduled questions.
+- [Request attempts](attempts.jsonl) preserves each actual attempt and its reply or error.
+- [Run manifest](run_manifest.json) names both checkpoints and their digests and records the hardware, request settings, and input checksums.
+- [Summary](summary.json) records the comparison counts and selection rule.

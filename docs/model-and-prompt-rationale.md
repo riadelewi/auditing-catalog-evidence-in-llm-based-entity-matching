@@ -1,6 +1,6 @@
 # Model and prompt choices for the catalog-evidence audit
 
-Research reviewed December 12, 2026. The prompt and development comparison below are the agreed plan for Milestone 2. The final model will be selected after the practice comparison.
+Research reviewed December 12, 2026. The prompt and development comparison below were agreed for Milestone 2. The [completed comparison](../results/model-comparison/README.md) selected Qwen3 4B Instruct for the full practice pilot.
 
 ## What the published results tell us
 
