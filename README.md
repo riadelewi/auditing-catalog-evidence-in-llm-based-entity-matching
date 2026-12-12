@@ -1,6 +1,6 @@
-# EECS 6415 Catalog Evidence Audit
+# Auditing Catalog Evidence in LLM-Based Entity Matching
 
-This project checks whether a language model uses catalog evidence when deciding if two store listings describe the same product. The study uses the DeepMatcher Structured Walmart–Amazon benchmark. The target is eight practice pairs and 20 held-out pairs.
+This repository is for the experiment code, results viewer, and report. The project checks whether a language model uses catalog evidence when deciding if two store listings describe the same product. The study uses the DeepMatcher Structured Walmart–Amazon benchmark. The target is eight practice pairs and 20 held-out pairs.
 
 ## Prepare the benchmark
 
