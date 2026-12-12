@@ -2,6 +2,8 @@
 
 This Milestone 1 protocol fixes the practice and held-out rosters and the planned comparisons before the experiment. Milestone 2 will record the exact model version and digest, prompt and JSON schema, sampling settings, and run and scoring rules. The [benchmark manifest](data/benchmark_manifest.json) identifies the exact source data.
 
+The [Milestone 2 model and prompt plan](docs/model-and-prompt-rationale.md) records the agreed prompt and the practice-only comparison of two local models. The comparison will select one model for the formal practice pilot and held-out evaluation.
+
 ## Pair rosters
 
 | Split | Match IDs | Non-match IDs |
