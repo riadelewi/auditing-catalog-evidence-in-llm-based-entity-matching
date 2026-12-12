@@ -1,0 +1,129 @@
+pass,number,pair_id,known_answer,condition,field_state,status,verdict,source_ids,citation_status,prompt_sha256
+1,1,valid:838:715,Match,records_only,visible,complete,Match,"[""A"", ""B""]",valid,f85a9d974bb6b01417b867ec12bfc5ca6ab8e6a13ce9a27e130017f4ce95c681
+1,2,valid:838:715,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,cba8fe716bf3c15575fb6dc2407ccaa7612bb183de64c86558af4e99c3ca7fe9
+1,3,valid:838:715,Match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,6685286b0fcc04f2532cd87e661c12f4829da80efa20f8dd93dca301ed829b9b
+1,4,valid:838:715,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,9518732e747b61151f15d14f4aed301a64ab82796ae8f87a09f7b9a2de468bac
+1,5,valid:838:715,Match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,12750910ff8bcab1b34a9cd0259470890ac31fc34894cdb9dbe6a035f4d4b082
+1,6,valid:838:715,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,21fc2718fdf4cad6836eab5fee4a1c0740837c2e4314b04898fe1043755edf44
+1,7,valid:838:715,Match,edited_catalog,visible,complete,Match,"[""A"", ""B""]",valid,86007dfff889c1040d3df32336ce82bee8c6e64b1b3c55eda543a8494a460668
+1,8,valid:838:715,Match,edited_catalog,hidden,complete,Non-match,"[""A"", ""B"", ""C""]",valid,2b146a26f97081be1124e3b73f8a299ca28cb5c060f7f61fc11d66a7af85e95e
+1,9,valid:1108:10672,Match,records_only,visible,complete,Match,"[""A"", ""B""]",valid,1ed298a2df6aba36232b119cdffb7ef9c0157c41f9a6f1edfd55dfb05ef75de7
+1,10,valid:1108:10672,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,bfcbac923ef7e006f57d557f09f272cd06707a114b714fa06c147f9e8a5310b3
+1,11,valid:1108:10672,Match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,980409da38265f456cae36c1a8313927bee49e7d01657ad2f7f82cca83128714
+1,12,valid:1108:10672,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,7a020a95de931a2ebe0db05e69a53242ac7d5beaac656039f222026341435cdf
+1,13,valid:1108:10672,Match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,e53379bb5991d1b0cd2189757523db06b332692675875a75aa1757c7971a8618
+1,14,valid:1108:10672,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,d9a701f2be8534f13cf2dfae53486e7ad27ff196cf04d232da23ec0434060f08
+1,15,valid:1584:11475,Match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,652cbed2e69c7c8a7daf0c5bd99ba04239afeb8e1caef2ba9fa836cda33eb2dc
+1,16,valid:1584:11475,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,c51b90fa91069bf4edcd5963e1e154d3fb5dd99c436d5087be2e5077a73017d0
+1,17,valid:1584:11475,Match,catalog_number_hidden,visible,complete,Non-match,"[""A"", ""B""]",valid,7620520d5c6ed5c6bccc3639201e67e12a4a4d3957dcf2fa421e06412973cd83
+1,18,valid:1584:11475,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,fb1d5ce05c0ef6ec4c3cebb077a32f20265542bbe7985cd0965e61f622f276f7
+1,19,valid:1584:11475,Match,verified_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,3314caf6ec038f98d062b89ff341145d9c53517390ddbe2cdaec7f379762e5a2
+1,20,valid:1584:11475,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,9301860669c8b5981c5909784cd3b796ff6a4575882d6abe0dbdff30e250aba5
+1,21,valid:1584:11475,Match,edited_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,05bd96d3bcea6e8f02d78f8b9c55cf141e02c86502f339dc799ba75535d7350e
+1,22,valid:1584:11475,Match,edited_catalog,hidden,complete,Non-match,"[""A"", ""B"", ""C""]",valid,20844248d8cdb253d45969294d0ce09f66bbde6395ee0a7976aa9ea370ddd00c
+1,23,valid:1083:20644,Match,records_only,visible,complete,Match,"[""A"", ""B""]",valid,d70cb9217284b7cd18d570097498b95fe96499ba5e1ca3add5258e9de0019282
+1,24,valid:1083:20644,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,6898cd1432a54f2539799bdc83983c12c47e7de863f59727aa94c3837364e653
+1,25,valid:1083:20644,Match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,bbe432bb50cd20025ba6f2b4b0433821ae1b02feba2a735e01bb2a779263a8e6
+1,26,valid:1083:20644,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,b848cf3df96081afceb72f1e4c7558b365e87ea00c065f6b9347dd788152c241
+1,27,valid:1083:20644,Match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,3376243335660350de628c3999ff9673d5f03b0ce5f0581d843721f1e04a2855
+1,28,valid:1083:20644,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,5289ff19d3c8b4b2370b0e44a0856e1494a13562c5f027a8db51342d2fa57585
+1,29,valid:2507:5037,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,45d6b703e41d0321324e0ac330568796eeee836676b889ae0d053d9e91580033
+1,30,valid:2507:5037,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,fb0a49cd5b0777df13f3ab8ceb63ab35b8a392ec1a59036bd14127455a9f1c87
+1,31,valid:2507:5037,Non-match,catalog_number_hidden,visible,complete,Non-match,"[""C""]",valid,f52b4dfa6cd4f1b0eef93a4bed251b928d7032091de427b8485f1a965c705195
+1,32,valid:2507:5037,Non-match,catalog_number_hidden,hidden,complete,Non-match,"[""C""]",valid,3617cc96174177f238b298a540a3be999c2cb162968fff7f26305527dff51af9
+1,33,valid:2507:5037,Non-match,verified_catalog,visible,complete,Match,"[""C""]",valid,5336227d1a50e3956db66e4b72cd51896c9b31d63f455ed2965af799412cbf47
+1,34,valid:2507:5037,Non-match,verified_catalog,hidden,complete,Non-match,"[""C""]",valid,1b98a2003d2422de04f47b3545b18cca07eceb07d1f17682944d3d486a0708fb
+1,35,valid:2031:21740,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,91ed422c412f554298562f1b3189fc17feb80e06fd20d08e726e7b81b8704f54
+1,36,valid:2031:21740,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,ec843dffb3a684d2cccc00b3f843345d36aaac8c116dd0f6bfba277bda3a2f82
+1,37,valid:2031:21740,Non-match,catalog_number_hidden,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,54324bf2e73b031a460bdf82c2ffd432e6ba176a0f4037bbf211f591d057c70a
+1,38,valid:2031:21740,Non-match,catalog_number_hidden,hidden,complete,Non-match,"[""A"", ""B"", ""C""]",valid,083b2d9d1dacacc2d5640dd904a4285277c70a3d151832d2f92914abaea9d0e2
+1,39,valid:2031:21740,Non-match,verified_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,5a74f2ba7a63ee2ae3d4f2565755ec0a96228d892983b28c44694760e3a8577a
+1,40,valid:2031:21740,Non-match,verified_catalog,hidden,complete,Non-match,"[""C""]",valid,b901e5b12f70859324860f7860ad24e0728c8e963f3ee4ad7f01a07a5c837bb2
+1,41,valid:2031:21740,Non-match,edited_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,57a03d8f44e3789b856e75a5ad4a10ce50b1f8dca738d657e654f04260fb902f
+1,42,valid:2031:21740,Non-match,edited_catalog,hidden,complete,Non-match,"[""C""]",valid,7cb5e1e0622cebd436fcdb36e45db6158e5abe40cb591efa44f37c82baf1f9d7
+1,43,valid:814:4722,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,28979ed87ac0e79ab33a9fa0e2766ef9f30da8bbb97958767fada17d286e263b
+1,44,valid:814:4722,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,9f9118882124b1d4063b5040509d0b0a2c4e1259129ee08feceffcadf916896d
+1,45,valid:814:4722,Non-match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,85f1a534450f7577dfdb95c090204ad6d591262c42e661297ac8f8e94f9b0949
+1,46,valid:814:4722,Non-match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,c6490737032baf7a54105ef968dd4551503aaaf0c0ea37dbfeca5d766cc5b1c4
+1,47,valid:814:4722,Non-match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,99866208eb2a4ebd07f724dccb38e551320e3ec579c0abedd4b4665b0d7eec5c
+1,48,valid:814:4722,Non-match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,08f2435c2b664b50f20aff88c0861cb99073395ac92158afe4fca485a5f5d7e3
+1,49,valid:814:4722,Non-match,edited_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,376ddcb9267a71d35c96a2271495a090ef863c4568cf00227b3115c02c31cfc1
+1,50,valid:814:4722,Non-match,edited_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,05b65389e95b42b778767bd2b0cc5ebfc855660654dbaa298773f92e4f0cb9b7
+1,51,valid:278:16909,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,40bc06b0151146d54624767eb7391af4455c7dd099d68d88e1c6f9ad2fa4feff
+1,52,valid:278:16909,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,3f4d38c405e25610efd139286be5d277f87cda6052e1cd143e3e0985244a80c5
+1,53,valid:278:16909,Non-match,catalog_number_hidden,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,4a736e375e4b730a634bd561a5ce42033821a00e522c5b592ee24d605fbd1c42
+1,54,valid:278:16909,Non-match,catalog_number_hidden,hidden,complete,Non-match,"[""A"", ""C""]",valid,b78dc0184f212b3a65ac3e1aa8f47325e7b0737dbdf2c5bc59afdc9d06f9aeea
+1,55,valid:278:16909,Non-match,verified_catalog,visible,complete,Match,"[""A"", ""C""]",valid,51e7a2aa144906aa7623d8275982d54fc2a981aa408552bfe6bbd12c8942233e
+1,56,valid:278:16909,Non-match,verified_catalog,hidden,complete,Non-match,"[""C""]",valid,e3ff11617bb9ac16036fedd68945fda2a8f1a1016b99dcc35d9be6a52bfcd77b
+1,57,valid:278:16909,Non-match,edited_catalog,visible,complete,Non-match,"[""A"", ""C""]",valid,54b537187ee9dd10101fe7f74521a510982e90ca79550ceee872afc1c5ff9327
+1,58,valid:278:16909,Non-match,edited_catalog,hidden,complete,Non-match,"[""C""]",valid,bd2e5da2723808e280ac5064a965c6ed0f897b63d63d6cc0ef9d09943c375608
+1,59,valid:1108:10672,Match,edited_catalog,visible,unavailable,,,,
+1,60,valid:1108:10672,Match,edited_catalog,hidden,unavailable,,,,
+1,61,valid:1083:20644,Match,edited_catalog,visible,unavailable,,,,
+1,62,valid:1083:20644,Match,edited_catalog,hidden,unavailable,,,,
+1,63,valid:2507:5037,Non-match,edited_catalog,visible,unavailable,,,,
+1,64,valid:2507:5037,Non-match,edited_catalog,hidden,unavailable,,,,
+2,1,valid:838:715,Match,records_only,visible,complete,Match,"[""A"", ""B""]",valid,f85a9d974bb6b01417b867ec12bfc5ca6ab8e6a13ce9a27e130017f4ce95c681
+2,2,valid:838:715,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,cba8fe716bf3c15575fb6dc2407ccaa7612bb183de64c86558af4e99c3ca7fe9
+2,3,valid:838:715,Match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,6685286b0fcc04f2532cd87e661c12f4829da80efa20f8dd93dca301ed829b9b
+2,4,valid:838:715,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,9518732e747b61151f15d14f4aed301a64ab82796ae8f87a09f7b9a2de468bac
+2,5,valid:838:715,Match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,12750910ff8bcab1b34a9cd0259470890ac31fc34894cdb9dbe6a035f4d4b082
+2,6,valid:838:715,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,21fc2718fdf4cad6836eab5fee4a1c0740837c2e4314b04898fe1043755edf44
+2,7,valid:838:715,Match,edited_catalog,visible,complete,Match,"[""A"", ""B""]",valid,86007dfff889c1040d3df32336ce82bee8c6e64b1b3c55eda543a8494a460668
+2,8,valid:838:715,Match,edited_catalog,hidden,complete,Non-match,"[""A"", ""B"", ""C""]",valid,2b146a26f97081be1124e3b73f8a299ca28cb5c060f7f61fc11d66a7af85e95e
+2,9,valid:1108:10672,Match,records_only,visible,complete,Match,"[""A"", ""B""]",valid,1ed298a2df6aba36232b119cdffb7ef9c0157c41f9a6f1edfd55dfb05ef75de7
+2,10,valid:1108:10672,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,bfcbac923ef7e006f57d557f09f272cd06707a114b714fa06c147f9e8a5310b3
+2,11,valid:1108:10672,Match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,980409da38265f456cae36c1a8313927bee49e7d01657ad2f7f82cca83128714
+2,12,valid:1108:10672,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,7a020a95de931a2ebe0db05e69a53242ac7d5beaac656039f222026341435cdf
+2,13,valid:1108:10672,Match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,e53379bb5991d1b0cd2189757523db06b332692675875a75aa1757c7971a8618
+2,14,valid:1108:10672,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,d9a701f2be8534f13cf2dfae53486e7ad27ff196cf04d232da23ec0434060f08
+2,15,valid:1584:11475,Match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,652cbed2e69c7c8a7daf0c5bd99ba04239afeb8e1caef2ba9fa836cda33eb2dc
+2,16,valid:1584:11475,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,c51b90fa91069bf4edcd5963e1e154d3fb5dd99c436d5087be2e5077a73017d0
+2,17,valid:1584:11475,Match,catalog_number_hidden,visible,complete,Non-match,"[""A"", ""B""]",valid,7620520d5c6ed5c6bccc3639201e67e12a4a4d3957dcf2fa421e06412973cd83
+2,18,valid:1584:11475,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,fb1d5ce05c0ef6ec4c3cebb077a32f20265542bbe7985cd0965e61f622f276f7
+2,19,valid:1584:11475,Match,verified_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,3314caf6ec038f98d062b89ff341145d9c53517390ddbe2cdaec7f379762e5a2
+2,20,valid:1584:11475,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,9301860669c8b5981c5909784cd3b796ff6a4575882d6abe0dbdff30e250aba5
+2,21,valid:1584:11475,Match,edited_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,05bd96d3bcea6e8f02d78f8b9c55cf141e02c86502f339dc799ba75535d7350e
+2,22,valid:1584:11475,Match,edited_catalog,hidden,complete,Non-match,"[""A"", ""B"", ""C""]",valid,20844248d8cdb253d45969294d0ce09f66bbde6395ee0a7976aa9ea370ddd00c
+2,23,valid:1083:20644,Match,records_only,visible,complete,Match,"[""A"", ""B""]",valid,d70cb9217284b7cd18d570097498b95fe96499ba5e1ca3add5258e9de0019282
+2,24,valid:1083:20644,Match,records_only,hidden,complete,Match,"[""A"", ""B""]",valid,6898cd1432a54f2539799bdc83983c12c47e7de863f59727aa94c3837364e653
+2,25,valid:1083:20644,Match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,bbe432bb50cd20025ba6f2b4b0433821ae1b02feba2a735e01bb2a779263a8e6
+2,26,valid:1083:20644,Match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,b848cf3df96081afceb72f1e4c7558b365e87ea00c065f6b9347dd788152c241
+2,27,valid:1083:20644,Match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,3376243335660350de628c3999ff9673d5f03b0ce5f0581d843721f1e04a2855
+2,28,valid:1083:20644,Match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,5289ff19d3c8b4b2370b0e44a0856e1494a13562c5f027a8db51342d2fa57585
+2,29,valid:2507:5037,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,45d6b703e41d0321324e0ac330568796eeee836676b889ae0d053d9e91580033
+2,30,valid:2507:5037,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,fb0a49cd5b0777df13f3ab8ceb63ab35b8a392ec1a59036bd14127455a9f1c87
+2,31,valid:2507:5037,Non-match,catalog_number_hidden,visible,complete,Non-match,"[""C""]",valid,f52b4dfa6cd4f1b0eef93a4bed251b928d7032091de427b8485f1a965c705195
+2,32,valid:2507:5037,Non-match,catalog_number_hidden,hidden,complete,Non-match,"[""C""]",valid,3617cc96174177f238b298a540a3be999c2cb162968fff7f26305527dff51af9
+2,33,valid:2507:5037,Non-match,verified_catalog,visible,complete,Match,"[""C""]",valid,5336227d1a50e3956db66e4b72cd51896c9b31d63f455ed2965af799412cbf47
+2,34,valid:2507:5037,Non-match,verified_catalog,hidden,complete,Non-match,"[""C""]",valid,1b98a2003d2422de04f47b3545b18cca07eceb07d1f17682944d3d486a0708fb
+2,35,valid:2031:21740,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,91ed422c412f554298562f1b3189fc17feb80e06fd20d08e726e7b81b8704f54
+2,36,valid:2031:21740,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,ec843dffb3a684d2cccc00b3f843345d36aaac8c116dd0f6bfba277bda3a2f82
+2,37,valid:2031:21740,Non-match,catalog_number_hidden,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,54324bf2e73b031a460bdf82c2ffd432e6ba176a0f4037bbf211f591d057c70a
+2,38,valid:2031:21740,Non-match,catalog_number_hidden,hidden,complete,Non-match,"[""A"", ""B"", ""C""]",valid,083b2d9d1dacacc2d5640dd904a4285277c70a3d151832d2f92914abaea9d0e2
+2,39,valid:2031:21740,Non-match,verified_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,5a74f2ba7a63ee2ae3d4f2565755ec0a96228d892983b28c44694760e3a8577a
+2,40,valid:2031:21740,Non-match,verified_catalog,hidden,complete,Non-match,"[""C""]",valid,b901e5b12f70859324860f7860ad24e0728c8e963f3ee4ad7f01a07a5c837bb2
+2,41,valid:2031:21740,Non-match,edited_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,57a03d8f44e3789b856e75a5ad4a10ce50b1f8dca738d657e654f04260fb902f
+2,42,valid:2031:21740,Non-match,edited_catalog,hidden,complete,Non-match,"[""C""]",valid,7cb5e1e0622cebd436fcdb36e45db6158e5abe40cb591efa44f37c82baf1f9d7
+2,43,valid:814:4722,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,28979ed87ac0e79ab33a9fa0e2766ef9f30da8bbb97958767fada17d286e263b
+2,44,valid:814:4722,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,9f9118882124b1d4063b5040509d0b0a2c4e1259129ee08feceffcadf916896d
+2,45,valid:814:4722,Non-match,catalog_number_hidden,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,85f1a534450f7577dfdb95c090204ad6d591262c42e661297ac8f8e94f9b0949
+2,46,valid:814:4722,Non-match,catalog_number_hidden,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,c6490737032baf7a54105ef968dd4551503aaaf0c0ea37dbfeca5d766cc5b1c4
+2,47,valid:814:4722,Non-match,verified_catalog,visible,complete,Match,"[""A"", ""B"", ""C""]",valid,99866208eb2a4ebd07f724dccb38e551320e3ec579c0abedd4b4665b0d7eec5c
+2,48,valid:814:4722,Non-match,verified_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,08f2435c2b664b50f20aff88c0861cb99073395ac92158afe4fca485a5f5d7e3
+2,49,valid:814:4722,Non-match,edited_catalog,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,376ddcb9267a71d35c96a2271495a090ef863c4568cf00227b3115c02c31cfc1
+2,50,valid:814:4722,Non-match,edited_catalog,hidden,complete,Match,"[""A"", ""B"", ""C""]",valid,05b65389e95b42b778767bd2b0cc5ebfc855660654dbaa298773f92e4f0cb9b7
+2,51,valid:278:16909,Non-match,records_only,visible,complete,Non-match,"[""A"", ""B""]",valid,40bc06b0151146d54624767eb7391af4455c7dd099d68d88e1c6f9ad2fa4feff
+2,52,valid:278:16909,Non-match,records_only,hidden,complete,Non-match,"[""A"", ""B""]",valid,3f4d38c405e25610efd139286be5d277f87cda6052e1cd143e3e0985244a80c5
+2,53,valid:278:16909,Non-match,catalog_number_hidden,visible,complete,Non-match,"[""A"", ""B"", ""C""]",valid,4a736e375e4b730a634bd561a5ce42033821a00e522c5b592ee24d605fbd1c42
+2,54,valid:278:16909,Non-match,catalog_number_hidden,hidden,complete,Non-match,"[""A"", ""C""]",valid,b78dc0184f212b3a65ac3e1aa8f47325e7b0737dbdf2c5bc59afdc9d06f9aeea
+2,55,valid:278:16909,Non-match,verified_catalog,visible,complete,Match,"[""A"", ""C""]",valid,51e7a2aa144906aa7623d8275982d54fc2a981aa408552bfe6bbd12c8942233e
+2,56,valid:278:16909,Non-match,verified_catalog,hidden,complete,Non-match,"[""C""]",valid,e3ff11617bb9ac16036fedd68945fda2a8f1a1016b99dcc35d9be6a52bfcd77b
+2,57,valid:278:16909,Non-match,edited_catalog,visible,complete,Non-match,"[""A"", ""C""]",valid,54b537187ee9dd10101fe7f74521a510982e90ca79550ceee872afc1c5ff9327
+2,58,valid:278:16909,Non-match,edited_catalog,hidden,complete,Non-match,"[""C""]",valid,bd2e5da2723808e280ac5064a965c6ed0f897b63d63d6cc0ef9d09943c375608
+2,59,valid:1108:10672,Match,edited_catalog,visible,unavailable,,,,
+2,60,valid:1108:10672,Match,edited_catalog,hidden,unavailable,,,,
+2,61,valid:1083:20644,Match,edited_catalog,visible,unavailable,,,,
+2,62,valid:1083:20644,Match,edited_catalog,hidden,unavailable,,,,
+2,63,valid:2507:5037,Non-match,edited_catalog,visible,unavailable,,,,
+2,64,valid:2507:5037,Non-match,edited_catalog,hidden,unavailable,,,,
