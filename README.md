@@ -1,0 +1,15 @@
+# EECS 6415 Catalog Evidence Audit
+
+This project checks whether a language model uses catalog evidence when deciding if two store listings describe the same product. The study uses the DeepMatcher Structured Walmart–Amazon benchmark. The target is eight practice pairs and 20 held-out pairs.
+
+## Prepare the benchmark
+
+Run from the project folder with Python 3 and curl installed.
+
+```sh
+python3 scripts/prepare_benchmark.py
+```
+
+The command downloads the two listing files and the official validation and test pair files into `data/raw/`. It checks that each pair's left and right IDs point to real listings and that its label is 0 or 1. It saves the source URLs, SHA-256 checksums, row counts, and label counts in `data/benchmark_manifest.json`.
+
+Run the same command to check the saved files again. The manifest pins their checksums. Raw CSV files stay local and can be downloaded from the [official DeepMatcher distribution](https://pages.cs.wisc.edu/~anhai/data1/deepmatcher_data/Structured/Walmart-Amazon/exp_data/).
