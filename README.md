@@ -31,3 +31,16 @@ python3 -m scripts.preview_prompts --pair valid:838:715
 ```
 
 The command prints eight JSON Lines records for the Motorola K301 pair. Omit `--pair` to preview all 58 questions in one practice pass. The `messages` field contains the chat input. The other fields identify the local preview record. This command runs offline.
+
+## Run the two-pass practice pilot
+
+Start local Ollama with the 4B checkpoint named in the [model comparison](results/model-comparison/README.md). Run from the repository root.
+
+```sh
+python3 -m scripts.practice_pilot check
+python3 -m scripts.practice_pilot plan
+python3 -m scripts.practice_pilot run
+python3 -m scripts.practice_pilot export
+```
+
+The runner checks the checkpoint digest, Ollama version, and practice input checksums against the model comparison. Use `--port` for a server on a different port. Use `--pass-number 1` or `--pass-number 2` to run or resume one pass. Run the same command to resume the local SQLite log, or use `--database` with a new path for a fresh pilot. The default log is `runs/practice-pilot/pilot.sqlite3`. The [pilot results](results/practice-pilot/README.md) link to the report exports.

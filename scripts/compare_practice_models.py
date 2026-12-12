@@ -74,30 +74,33 @@ def score(reply, allowed_ids):
     return verdict, sources, status
 
 
+def call_once(port, payload):
+    started = time.monotonic()
+    at = now()
+    retryable = False
+    try:
+        reply = api(port, "chat", payload, timeout=CALL_TIMEOUT_SECONDS)
+    except HTTPError as exc:
+        with exc:
+            detail = exc.read().decode(errors="replace")
+        outcome = {"error": f"HTTP {exc.code}: {detail}"}
+    except (URLError, TimeoutError, ConnectionError) as exc:
+        outcome = {"error": str(exc)}
+        retryable = True
+    except (ValueError, OSError) as exc:
+        outcome = {"error": str(exc)}
+    else:
+        outcome = {"reply": reply}
+    return {"started_at": at, "seconds": time.monotonic() - started, **outcome}, retryable
+
+
 def try_question(port, payload):
     attempts = []
     for _ in range(2):
-        started = time.monotonic()
-        at = now()
-        try:
-            reply = api(port, "chat", payload, timeout=CALL_TIMEOUT_SECONDS)
-        except HTTPError as exc:
-            with exc:
-                error = exc.read().decode(errors="replace")
-            attempts.append({"started_at": at, "seconds": time.monotonic() - started,
-                             "error": f"HTTP {exc.code}: {error}"})
-            break
-        except (URLError, TimeoutError, ConnectionError) as exc:
-            attempts.append({"started_at": at, "seconds": time.monotonic() - started,
-                             "error": str(exc)})
-        except (ValueError, OSError) as exc:
-            attempts.append({"started_at": at, "seconds": time.monotonic() - started,
-                             "error": str(exc)})
-            break
-        else:
-            attempts.append({"started_at": at, "seconds": time.monotonic() - started,
-                             "reply": reply})
-            return reply, attempts
+        attempt, retryable = call_once(port, payload)
+        attempts.append(attempt)
+        if not retryable:
+            return attempt.get("reply"), attempts
     return None, attempts
 
 

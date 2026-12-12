@@ -4,6 +4,12 @@ This Milestone 1 protocol fixes the practice and held-out rosters and the planne
 
 The [Milestone 2 model and prompt plan](docs/model-and-prompt-rationale.md) records the agreed prompt and selection rule. The [practice-only model comparison](results/model-comparison/README.md) selected `qwen3:4b-instruct-2507-q4_K_M` for the formal two-pass practice pilot.
 
+## Milestone 2 configuration
+
+The [completed practice pilot](results/practice-pilot/README.md) passed the handout's completion check with all eight practice pairs complete. Use the same [agreed prompt](docs/model-and-prompt-rationale.md#agreed-prompt) and the [pilot settings](results/practice-pilot/run_manifest.json) for the held-out audit. The manifest pins the 4B model digest, Ollama 0.40.22, temperature zero, seed 6415, a 4,096-token context limit, a 128-token response limit, and the JSON schema. The held-out roster and catalog text are pinned in the input checksums below.
+
+Score `Match` and `Non-match` against the supplied labels. Keep a valid verdict when its source list is missing or invalid, and record the citation status separately. Count an unparseable reply or invalid verdict as missing. Retry a temporary connection failure once and keep each attempt in the log. Count unavailable edits separately from failed requests.
+
 ## Pair rosters
 
 | Split | Match IDs | Non-match IDs |
