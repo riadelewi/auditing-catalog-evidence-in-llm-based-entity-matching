@@ -1,0 +1,9 @@
+screening_id,pair_id,split,valid_csv_line,left_id,right_id,label,anchor_side,anchor_field,anchor_identifier,visible_copies_after_both_removals,edited_available
+M01,valid:838:715,valid,1769,838,715,1,left,modelno,k301,right.title|right.modelno,true
+M03,valid:1108:10672,valid,214,1108,10672,1,left,modelno,rvf-00001,right.modelno,false
+M04,valid:1584:11475,valid,298,1584,11475,1,left,modelno,mdrxb40ex,left.title|right.title|right.modelno,true
+M07,valid:1083:20644,valid,1372,1083,20644,1,left,modelno,4310-01,right.title|right.modelno,false
+N01,valid:2507:5037,valid,899,2507,5037,0,left,modelno,gb01957,,false
+N02,valid:2031:21740,valid,1429,2031,21740,0,left,modelno,3dpw30r2h,,true
+N03,valid:814:4722,valid,1113,814,4722,0,left,modelno,84986,,true
+N04,valid:278:16909,valid,1569,278,16909,0,left,modelno,89939,,true

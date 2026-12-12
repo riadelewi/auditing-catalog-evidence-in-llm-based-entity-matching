@@ -13,3 +13,7 @@ python3 scripts/prepare_benchmark.py
 The command downloads the two listing files and the official validation and test pair files into `data/raw/`. It checks that each pair's left and right IDs point to real listings and that its label is 0 or 1. It saves the source URLs, SHA-256 checksums, row counts, and label counts in `data/benchmark_manifest.json`.
 
 Run the same command to check the saved files again. The manifest pins their checksums. Raw CSV files stay local and can be downloaded from the [official DeepMatcher distribution](https://pages.cs.wisc.edu/~anhai/data1/deepmatcher_data/Structured/Walmart-Amazon/exp_data/).
+
+## Practice pairs
+
+The [screening record](data/practice/provenance.md) documents the 24 validation candidates, the eight selected pairs, and the catalog sources and passage versions.
