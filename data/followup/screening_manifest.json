@@ -1,0 +1,31 @@
+{
+  "dataset": "DeepMatcher Structured Walmart\u2013Amazon",
+  "split": "test",
+  "seed": 6415,
+  "ordering": "Read test.csv in source order, then shuffle each label separately with random.Random(seed). Retain that rank after flagging or excluding earlier examples.",
+  "python_version": "3.14.7",
+  "benchmark_input_sha256": {
+    "tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+    "valid.csv": "cd3de90dcf2a9b319c1870cdd82c54985fc437173a33f95295e4178eb1e1ac6e",
+    "test.csv": "ad23487a5c7f9e719e9b7cbea38b07d05940466b4bf040cd1cbc8fb251a53883"
+  },
+  "prior_roster_sha256": {
+    "practice": "13df0ac2983dc3d41a20847467fd8a6ebad310c467e8fc3b65d7058ad6ba4f64",
+    "heldout": "58b643633c223bd9ef3575ad2145df8f16f0f8d15a19e4682dd085b77cb99295"
+  },
+  "excluded_listing_ids": 63,
+  "counts_by_label": {
+    "1": {
+      "excluded_prior_listing": 11,
+      "pending_screening": 182
+    },
+    "0": {
+      "excluded_prior_listing": 81,
+      "pending_screening": 1773,
+      "excluded_prior_identity": 2
+    }
+  },
+  "roster_pairs": 0,
+  "model_calls": 0
+}

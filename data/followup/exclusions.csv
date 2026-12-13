@@ -1,0 +1,64 @@
+side,listing_id,source,reference
+left,838,practice,valid:838:715
+right,715,practice,valid:838:715
+left,1108,practice,valid:1108:10672
+right,10672,practice,valid:1108:10672
+left,1584,practice,valid:1584:11475
+right,11475,practice,valid:1584:11475
+left,1083,practice,valid:1083:20644
+right,20644,practice,valid:1083:20644
+left,2507,practice,valid:2507:5037
+right,5037,practice,valid:2507:5037
+left,2031,practice,valid:2031:21740
+right,21740,practice,valid:2031:21740
+left,814,practice,valid:814:4722
+right,4722,practice,valid:814:4722
+left,278,practice,valid:278:16909
+right,16909,practice,valid:278:16909
+left,903,heldout,test:903:16989
+right,16989,heldout,test:903:16989
+left,630,heldout,test:630:12817
+right,12817,heldout,test:630:12817
+left,1484,heldout,test:1484:15558
+right,15558,heldout,test:1484:15558
+left,992,heldout,test:992:19592
+right,19592,heldout,test:992:19592
+left,784,heldout,test:784:21196
+right,21196,heldout,test:784:21196
+left,39,heldout,test:39:10872
+right,10872,heldout,test:39:10872
+left,1632,heldout,test:1632:20070
+right,20070,heldout,test:1632:20070
+left,1475,heldout,test:1475:12654
+right,12654,heldout,test:1475:12654
+left,1107,heldout,test:1107:12700
+right,12700,heldout,test:1107:12700
+left,428,heldout,test:428:6990
+right,6990,heldout,test:428:6990
+left,1242,heldout,test:1242:8450
+right,8450,heldout,test:1242:8450
+left,1295,heldout,test:1295:20642
+right,20642,heldout,test:1295:20642
+left,195,heldout,test:195:539
+right,539,heldout,test:195:539
+left,625,heldout,test:625:18507
+right,18507,heldout,test:625:18507
+left,1933,heldout,test:1933:21961
+right,21961,heldout,test:1933:21961
+left,74,heldout,test:74:2656
+right,2656,heldout,test:74:2656
+left,1656,heldout,test:1656:797
+right,797,heldout,test:1656:797
+left,41,heldout,test:41:8856
+right,8856,heldout,test:41:8856
+left,1225,heldout,test:1225:5261
+right,5261,heldout,test:1225:5261
+left,887,heldout,test:887:16320
+right,16320,heldout,test:887:16320
+left,10,presentation,LaCie ForMoa black 130935
+left,219,presentation,"Microsoft Wireless Mobile Mouse 4000, Komen edition"
+right,729,presentation,"Microsoft Wireless Mobile Mouse 4000, nearby Berry Pink variant"
+right,2429,presentation,Adesso black iPad case ACS-100FB
+right,6666,presentation,"Microsoft Wireless Mobile Mouse 4000, Ruby Pink edition"
+right,8696,presentation,"Microsoft Wireless Mobile Mouse 4000, Komen edition"
+right,16186,presentation,"Adesso black iPad case, nearby ACS-110GB variant"

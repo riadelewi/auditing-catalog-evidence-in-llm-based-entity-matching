@@ -48,3 +48,7 @@ The runner checks the checkpoint digest, Ollama version, and practice input chec
 ## Held-out evaluation
 
 See the [validated schedule and execution commands](docs/heldout-run/README.md).
+
+## Follow-up candidate screening
+
+The [follow-up screening log](data/followup/README.md) records the seeded candidate order and overlap exclusions. It is separate from the completed practice and held-out rosters.
