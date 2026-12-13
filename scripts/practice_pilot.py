@@ -82,8 +82,8 @@ def initialize(db, reference, plan, port):
         "plan_sha256": sha256(json.dumps(plan, sort_keys=True).encode()).hexdigest(),
         "request_timeout_seconds": CALL_TIMEOUT_SECONDS,
         "passes": list(PASSES),
-        "planned_questions_per_pass": 58,
-        "unavailable_questions_per_pass": 6,
+        "planned_questions_per_pass": sum(entry[-1] == "pending" for entry in plan),
+        "unavailable_questions_per_pass": sum(entry[-1] == "unavailable" for entry in plan),
     }
     db.executescript(DB_SCHEMA)
     with db:
@@ -92,7 +92,7 @@ def initialize(db, reference, plan, port):
             saved = json.loads(existing[0])
             saved.pop("started_at")
             if saved != manifest:
-                raise ValueError("Saved pilot inputs or settings differ from the current plan.")
+                raise ValueError("Saved run inputs or settings differ from the current plan.")
             return
         db.execute("INSERT INTO manifest VALUES (1, ?)", (json.dumps({**manifest, "started_at": now()}),))
         db.executemany(
@@ -155,9 +155,12 @@ def run_pass(db, port, pass_no, settings):
     pending = db.execute(
         "SELECT * FROM questions WHERE pass=? AND status='pending' ORDER BY number", (pass_no,),
     ).fetchall()
+    total = db.execute(
+        "SELECT count(*) FROM questions WHERE pass=? AND status != 'unavailable'", (pass_no,),
+    ).fetchone()[0]
     for row in pending:
         verdict = run_question(db, port, row, settings)
-        print(f"Pass {pass_no} {row['number']}/58  {verdict or 'no usable verdict'}", flush=True)
+        print(f"Pass {pass_no} {row['number']}/{total}  {verdict or 'no usable verdict'}", flush=True)
 
 
 def write_csv(path, rows):

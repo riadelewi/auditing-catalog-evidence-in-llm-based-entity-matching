@@ -44,3 +44,7 @@ python3 -m scripts.practice_pilot export
 ```
 
 The runner checks the checkpoint digest, Ollama version, and practice input checksums against the model comparison. Use `--port` for a server on a different port. Use `--pass-number 1` or `--pass-number 2` to run or resume one pass. Run the same command to resume the local SQLite log, or use `--database` with a new path for a fresh pilot. The default log is `runs/practice-pilot/pilot.sqlite3`. The [pilot results](results/practice-pilot/README.md) link to the report exports.
+
+## Held-out evaluation
+
+See the [validated schedule and execution commands](docs/heldout-run/README.md).

@@ -44,13 +44,13 @@ def index_rows(rows, key, filename):
     return indexed
 
 
-def load_practice_inputs(data_dir):
-    folder = data_dir / "practice"
+def load_practice_inputs(data_dir, split="practice"):
+    folder = data_dir / split
     pairs = index_rows(read_rows(folder / "pairs.csv", PAIR_COLUMNS), "pair_id", "pairs.csv")
     with (folder / "evidence.jsonl").open(encoding="utf-8") as source:
         evidence = index_rows(map(json.loads, source), "pair_id", "evidence.jsonl")
     if pairs.keys() != evidence.keys():
-        raise ValueError("Practice pair IDs and catalog evidence IDs differ.")
+        raise ValueError("Pair IDs and catalog evidence IDs differ.")
 
     columns = {"id"} | {field for field, _ in LISTING_FIELDS}
     listings = {}
