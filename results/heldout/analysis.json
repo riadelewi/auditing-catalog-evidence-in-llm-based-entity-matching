@@ -1,0 +1,230 @@
+{
+  "accuracy": [
+    {
+      "pass": 1,
+      "condition": "records_only",
+      "listing_field_state": "visible",
+      "correct": 15,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "records_only",
+      "listing_field_state": "hidden",
+      "correct": 17,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "visible",
+      "correct": 16,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "hidden",
+      "correct": 17,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "listing_field_state": "visible",
+      "correct": 14,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "listing_field_state": "hidden",
+      "correct": 16,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "edited_catalog",
+      "listing_field_state": "visible",
+      "correct": 5,
+      "usable": 9
+    },
+    {
+      "pass": 1,
+      "condition": "edited_catalog",
+      "listing_field_state": "hidden",
+      "correct": 5,
+      "usable": 9
+    },
+    {
+      "pass": 2,
+      "condition": "records_only",
+      "listing_field_state": "visible",
+      "correct": 15,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "records_only",
+      "listing_field_state": "hidden",
+      "correct": 17,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "visible",
+      "correct": 16,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "hidden",
+      "correct": 17,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "listing_field_state": "visible",
+      "correct": 14,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "listing_field_state": "hidden",
+      "correct": 16,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "edited_catalog",
+      "listing_field_state": "visible",
+      "correct": 5,
+      "usable": 9
+    },
+    {
+      "pass": 2,
+      "condition": "edited_catalog",
+      "listing_field_state": "hidden",
+      "correct": 5,
+      "usable": 9
+    }
+  ],
+  "repeat_agreement": {
+    "agree": 138,
+    "comparable": 138
+  },
+  "joint_removal": {
+    "total_pairs": 20,
+    "repeatable": 20,
+    "joint_only": 0,
+    "incomplete": 0,
+    "unstable": 0
+  },
+  "citation_status": {
+    "valid": 276
+  },
+  "reported_catalog_citations": [
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "visible",
+      "listed_c": 17,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "hidden",
+      "listed_c": 17,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "listing_field_state": "visible",
+      "listed_c": 20,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "listing_field_state": "hidden",
+      "listed_c": 19,
+      "usable": 20
+    },
+    {
+      "pass": 1,
+      "condition": "edited_catalog",
+      "listing_field_state": "visible",
+      "listed_c": 8,
+      "usable": 9
+    },
+    {
+      "pass": 1,
+      "condition": "edited_catalog",
+      "listing_field_state": "hidden",
+      "listed_c": 8,
+      "usable": 9
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "visible",
+      "listed_c": 17,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "listing_field_state": "hidden",
+      "listed_c": 17,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "listing_field_state": "visible",
+      "listed_c": 20,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "listing_field_state": "hidden",
+      "listed_c": 19,
+      "usable": 20
+    },
+    {
+      "pass": 2,
+      "condition": "edited_catalog",
+      "listing_field_state": "visible",
+      "listed_c": 8,
+      "usable": 9
+    },
+    {
+      "pass": 2,
+      "condition": "edited_catalog",
+      "listing_field_state": "hidden",
+      "listed_c": 8,
+      "usable": 9
+    }
+  ],
+  "cost": {
+    "1": {
+      "calls": 138,
+      "retryable_failures": 0,
+      "interrupted_attempts": 0,
+      "api_seconds": 83.861
+    },
+    "2": {
+      "calls": 138,
+      "retryable_failures": 0,
+      "interrupted_attempts": 0,
+      "api_seconds": 82.517
+    }
+  }
+}

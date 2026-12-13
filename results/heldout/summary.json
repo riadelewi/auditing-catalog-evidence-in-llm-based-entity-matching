@@ -1,0 +1,40 @@
+{
+  "passes": {
+    "1": {
+      "planned": 138,
+      "unavailable_edits": 22,
+      "usable": 138,
+      "missing_verdicts": 0,
+      "correct": 105,
+      "citation_status": {
+        "valid": 138
+      },
+      "actual_calls": 138,
+      "question_api_seconds": 83.861,
+      "resume_events": []
+    },
+    "2": {
+      "planned": 138,
+      "unavailable_edits": 22,
+      "usable": 138,
+      "missing_verdicts": 0,
+      "correct": 105,
+      "citation_status": {
+        "valid": 138
+      },
+      "actual_calls": 138,
+      "question_api_seconds": 82.517,
+      "resume_events": []
+    }
+  },
+  "repeat_agreement": {
+    "agree": 138,
+    "comparable": 138
+  },
+  "complete_pairs_for_main_comparisons": 20,
+  "complete_by_class": {
+    "Match": 10,
+    "Non-match": 10
+  },
+  "incomplete_pairs": []
+}
