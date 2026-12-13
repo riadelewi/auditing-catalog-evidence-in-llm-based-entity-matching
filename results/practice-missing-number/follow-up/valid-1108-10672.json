@@ -1,0 +1,336 @@
+{
+  "pair_id": "valid:1108:10672",
+  "product": "Microsoft Arc Touch Mouse",
+  "identifier": "RVF-00001",
+  "catalog_source": {
+    "publisher": "B&H",
+    "url": "https://www.bhphotovideo.com/c/product/754761-REG/Microsoft_RVF_00001_Arc_Touch_Mouse.html",
+    "locator": "Product heading and manufacturer part number",
+    "checked_on": "2026-12-12"
+  },
+  "masked_fields": {
+    "A.modelno": 1,
+    "B.modelno": 1
+  },
+  "benchmark_label": "Match",
+  "questions": [
+    {
+      "condition": "listings_only",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: microsoft arc touch mouse\nCategory: mice\nBrand: microsoft\nModel number: [hidden]\nPrice: 57.88\n\nListing B [B]\nTitle: microsoft arc touch mouse - black\nCategory: mice\nBrand: microsoft\nModel number: [hidden]\nPrice: 35.36"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B"
+      ],
+      "prompt_sha256": "8c3ea48c666abcce1f31119d45ea9de31adb65f8677cab600e9819df2e568aa8"
+    },
+    {
+      "condition": "catalog_number_hidden",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: microsoft arc touch mouse\nCategory: mice\nBrand: microsoft\nModel number: [hidden]\nPrice: 57.88\n\nListing B [B]\nTitle: microsoft arc touch mouse - black\nCategory: mice\nBrand: microsoft\nModel number: [hidden]\nPrice: 35.36\n\nCatalog excerpt [C]\nMicrosoft Arc Touch Mouse - Laser Wireless (Black)\nMFR #[hidden]"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "3fb054f00e5f592d61a0121a5ba693e8d3d0d18e76687c0c99ef85c7e7a1640e"
+    },
+    {
+      "condition": "verified_catalog",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: microsoft arc touch mouse\nCategory: mice\nBrand: microsoft\nModel number: [hidden]\nPrice: 57.88\n\nListing B [B]\nTitle: microsoft arc touch mouse - black\nCategory: mice\nBrand: microsoft\nModel number: [hidden]\nPrice: 35.36\n\nCatalog excerpt [C]\nMicrosoft Arc Touch Mouse - Laser Wireless (Black)\nMFR #RVF-00001"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "970482ede3f6687800e2a29f768c9bc00a5a6ecf5cfd53c50fee435df4b53388"
+    }
+  ],
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "modified_at": "2026-12-12T16:38:15.969760168+03:00",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "ollama_version": "0.40.22",
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Match",
+            "Non-match"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "verdict",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 6415,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "keep_alive": "10m"
+  },
+  "input_sha256": {
+    "raw/tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "raw/tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+    "practice/pairs.csv": "13df0ac2983dc3d41a20847467fd8a6ebad310c467e8fc3b65d7058ad6ba4f64",
+    "practice/evidence.jsonl": "db6c856512c879ac4887b72b61ae9a6bd113bfee3d10913f8b44c77c1c173ec5"
+  },
+  "results": [
+    {
+      "pass": 1,
+      "condition": "listings_only",
+      "prompt_sha256": "8c3ea48c666abcce1f31119d45ea9de31adb65f8677cab600e9819df2e568aa8",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "Listing A",
+        "Listing B"
+      ],
+      "citation_status": "invalid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:48.047767+00:00",
+          "seconds": 1.3296502500015777,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:49.376635Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"Listing A\", \"Listing B\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 1328479042,
+            "load_duration": 525373792,
+            "prompt_eval_count": 172,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 237608000,
+            "eval_count": 24,
+            "eval_duration": 562677000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "3fb054f00e5f592d61a0121a5ba693e8d3d0d18e76687c0c99ef85c7e7a1640e",
+      "verdict": "Non-match",
+      "correct": false,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:49.377521+00:00",
+          "seconds": 0.5842832079943037,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:49.961204Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 582796875,
+            "load_duration": 1304583,
+            "prompt_eval_count": 193,
+            "prompt_eval_cached_count": 167,
+            "prompt_eval_duration": 113312000,
+            "eval_count": 20,
+            "eval_duration": 465246000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "prompt_sha256": "970482ede3f6687800e2a29f768c9bc00a5a6ecf5cfd53c50fee435df4b53388",
+      "verdict": "Non-match",
+      "correct": false,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:49.961860+00:00",
+          "seconds": 0.545459083004971,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:50.506487Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 543680916,
+            "load_duration": 1165041,
+            "prompt_eval_count": 199,
+            "prompt_eval_cached_count": 185,
+            "prompt_eval_duration": 63346000,
+            "eval_count": 20,
+            "eval_duration": 476097000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "listings_only",
+      "prompt_sha256": "8c3ea48c666abcce1f31119d45ea9de31adb65f8677cab600e9819df2e568aa8",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "Listing A",
+        "Listing B"
+      ],
+      "citation_status": "invalid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:50.507371+00:00",
+          "seconds": 0.6088791670044884,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:51.115864Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"Listing A\", \"Listing B\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 607814417,
+            "load_duration": 1239667,
+            "prompt_eval_count": 172,
+            "prompt_eval_cached_count": 167,
+            "prompt_eval_duration": 37817000,
+            "eval_count": 24,
+            "eval_duration": 565962000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "3fb054f00e5f592d61a0121a5ba693e8d3d0d18e76687c0c99ef85c7e7a1640e",
+      "verdict": "Non-match",
+      "correct": false,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:51.116288+00:00",
+          "seconds": 0.5767510419973405,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:51.692444Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 575701375,
+            "load_duration": 709750,
+            "prompt_eval_count": 193,
+            "prompt_eval_cached_count": 167,
+            "prompt_eval_duration": 108751000,
+            "eval_count": 20,
+            "eval_duration": 463390000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "prompt_sha256": "970482ede3f6687800e2a29f768c9bc00a5a6ecf5cfd53c50fee435df4b53388",
+      "verdict": "Non-match",
+      "correct": false,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:51.693091+00:00",
+          "seconds": 0.545868083005189,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:52.237743Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 543779458,
+            "load_duration": 1229750,
+            "prompt_eval_count": 199,
+            "prompt_eval_cached_count": 185,
+            "prompt_eval_duration": 63334000,
+            "eval_count": 20,
+            "eval_duration": 476301000
+          }
+        }
+      ]
+    }
+  ]
+}

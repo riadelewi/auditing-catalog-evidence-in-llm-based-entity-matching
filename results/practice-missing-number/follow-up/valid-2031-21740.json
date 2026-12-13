@@ -1,0 +1,335 @@
+{
+  "pair_id": "valid:2031:21740",
+  "product": "Sony rewritable camcorder discs, three-pack",
+  "identifier": "3DPW30R2H",
+  "catalog_source": {
+    "publisher": "Sony accessory catalog, Manuzoid copy",
+    "url": "https://manuzoid.com/manuals/NkmxQ-Sony%203DPW60DSR2H%20User%20manual",
+    "locator": "8cm DVD+RW 30 and 60 min section, 3-Pack Clear Tab entry",
+    "checked_on": "2026-12-12"
+  },
+  "masked_fields": {
+    "A.modelno": 1
+  },
+  "benchmark_label": "Non-match",
+  "questions": [
+    {
+      "condition": "listings_only",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: sony handycam mini dvd rw for dvd camcorders 3-pack\nCategory: mp3 accessories\nBrand: sony\nModel number: [hidden]\nPrice: 12.0\n\nListing B [B]\nTitle: sony dcr-sx65 handycam camcorder black\nCategory: camcorders\nBrand: sony\nModel number: dcrsx65/b\nPrice: 248.0"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B"
+      ],
+      "prompt_sha256": "8e7a095e80e1114b88d074dc0ebfc7cdb83f31d75c5008d9dcb873a5fb6da8db"
+    },
+    {
+      "condition": "catalog_number_hidden",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: sony handycam mini dvd rw for dvd camcorders 3-pack\nCategory: mp3 accessories\nBrand: sony\nModel number: [hidden]\nPrice: 12.0\n\nListing B [B]\nTitle: sony dcr-sx65 handycam camcorder black\nCategory: camcorders\nBrand: sony\nModel number: dcrsx65/b\nPrice: 248.0\n\nCatalog excerpt [C]\n8cm DVD+RW 30 and 60 min\n*[hidden] 3-Pack, Clear Tab"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "c7a62343090c7e35ebee90fc863ae86a61ff27b22685bccb2cc8d693054c2cb2"
+    },
+    {
+      "condition": "verified_catalog",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: sony handycam mini dvd rw for dvd camcorders 3-pack\nCategory: mp3 accessories\nBrand: sony\nModel number: [hidden]\nPrice: 12.0\n\nListing B [B]\nTitle: sony dcr-sx65 handycam camcorder black\nCategory: camcorders\nBrand: sony\nModel number: dcrsx65/b\nPrice: 248.0\n\nCatalog excerpt [C]\n8cm DVD+RW 30 and 60 min\n*3DPW30R2H 3-Pack, Clear Tab"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "56dae3e0eff6835296508ac6ef65446a65d615b664e89f64d694b3bfeb0474eb"
+    }
+  ],
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "modified_at": "2026-12-12T16:38:15.969760168+03:00",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "ollama_version": "0.40.22",
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Match",
+            "Non-match"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "verdict",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 6415,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "keep_alive": "10m"
+  },
+  "input_sha256": {
+    "raw/tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "raw/tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+    "practice/pairs.csv": "13df0ac2983dc3d41a20847467fd8a6ebad310c467e8fc3b65d7058ad6ba4f64",
+    "practice/evidence.jsonl": "db6c856512c879ac4887b72b61ae9a6bd113bfee3d10913f8b44c77c1c173ec5"
+  },
+  "results": [
+    {
+      "pass": 1,
+      "condition": "listings_only",
+      "prompt_sha256": "8e7a095e80e1114b88d074dc0ebfc7cdb83f31d75c5008d9dcb873a5fb6da8db",
+      "verdict": "Non-match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:59.169538+00:00",
+          "seconds": 0.6263756670086877,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:59.795708Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 625825417,
+            "load_duration": 403833,
+            "prompt_eval_count": 202,
+            "prompt_eval_cached_count": 105,
+            "prompt_eval_duration": 129287000,
+            "eval_count": 23,
+            "eval_duration": 491361000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "c7a62343090c7e35ebee90fc863ae86a61ff27b22685bccb2cc8d693054c2cb2",
+      "verdict": "Non-match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:59.795947+00:00",
+          "seconds": 0.5288774579967139,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:21:00.324641Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 528440458,
+            "load_duration": 529208,
+            "prompt_eval_count": 231,
+            "prompt_eval_cached_count": 197,
+            "prompt_eval_duration": 107533000,
+            "eval_count": 20,
+            "eval_duration": 419341000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "prompt_sha256": "56dae3e0eff6835296508ac6ef65446a65d615b664e89f64d694b3bfeb0474eb",
+      "verdict": "Non-match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:21:00.324849+00:00",
+          "seconds": 0.5340654160099803,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:21:00.858732Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 533574334,
+            "load_duration": 397875,
+            "prompt_eval_count": 237,
+            "prompt_eval_cached_count": 217,
+            "prompt_eval_duration": 103314000,
+            "eval_count": 20,
+            "eval_duration": 428637000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "listings_only",
+      "prompt_sha256": "8e7a095e80e1114b88d074dc0ebfc7cdb83f31d75c5008d9dcb873a5fb6da8db",
+      "verdict": "Non-match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:21:00.858939+00:00",
+          "seconds": 0.5212215409992496,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:21:01.379985Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 520758083,
+            "load_duration": 403417,
+            "prompt_eval_count": 202,
+            "prompt_eval_cached_count": 197,
+            "prompt_eval_duration": 34706000,
+            "eval_count": 23,
+            "eval_duration": 484531000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "c7a62343090c7e35ebee90fc863ae86a61ff27b22685bccb2cc8d693054c2cb2",
+      "verdict": "Non-match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:21:01.380183+00:00",
+          "seconds": 0.5353697499958798,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:21:01.915368Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 534886834,
+            "load_duration": 409042,
+            "prompt_eval_count": 231,
+            "prompt_eval_cached_count": 197,
+            "prompt_eval_duration": 107141000,
+            "eval_count": 20,
+            "eval_duration": 425919000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "prompt_sha256": "56dae3e0eff6835296508ac6ef65446a65d615b664e89f64d694b3bfeb0474eb",
+      "verdict": "Non-match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:21:01.915579+00:00",
+          "seconds": 0.5405444580101175,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:21:02.455907Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Non-match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 540026459,
+            "load_duration": 394625,
+            "prompt_eval_count": 237,
+            "prompt_eval_cached_count": 217,
+            "prompt_eval_duration": 107601000,
+            "eval_count": 20,
+            "eval_duration": 430667000
+          }
+        }
+      ]
+    }
+  ]
+}

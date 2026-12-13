@@ -13,3 +13,5 @@ Each pass compared the same masked listings with three evidence conditions. Betw
 All six requests returned usable verdicts and valid source IDs without retries. The listings alone were sufficient for a correct verdict on this pair. Adding the excerpt and restoring its model number each changed the reported source IDs while the verdict remained correct. This pair had no accuracy gain and did not provide an example where the verified passage fixes a decision. A single already-correct practice pair cannot estimate the effect on other pairs.
 
 The [experiment record](experiment.json) includes the exact prompts, prompt hashes, checkpoint, catalog provenance, and raw replies. To preview the inputs, run `python3 -m scripts.practice_missing_number`. Add `--run` to query the local Ollama server with the pilot checkpoint. This run queried only the practice pair.
+
+See the [follow-up on the rest of the practice roster and the Sony case](follow-up/README.md).

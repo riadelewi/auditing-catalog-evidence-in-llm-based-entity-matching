@@ -1,0 +1,341 @@
+{
+  "pair_id": "valid:1083:20644",
+  "product": "Discgear Browser 50, black with gray trim",
+  "identifier": "4310-01",
+  "catalog_source": {
+    "publisher": "B&H",
+    "url": "https://www.bhphotovideo.com/c/product/743103-REG/Discgear_4310_01_Browser_50_for_Up.html",
+    "locator": "Product heading and manufacturer part number",
+    "checked_on": "2026-12-12"
+  },
+  "masked_fields": {
+    "A.modelno": 1,
+    "B.title": 1,
+    "B.modelno": 1
+  },
+  "benchmark_label": "Match",
+  "questions": [
+    {
+      "condition": "listings_only",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: discgear 50-disc browser black gray\nCategory: electronics - general\nBrand: discgear\nModel number: [hidden]\nPrice: 37.88\n\nListing B [B]\nTitle: discgear [hidden] browser 50 black gray\nCategory: selector boxes\nBrand: discgear\nModel number: [hidden]\nPrice: 34.99"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B"
+      ],
+      "prompt_sha256": "f74b50833ab2e95e15c6743d5c758d30534fece208e277371fb9e786f388d380"
+    },
+    {
+      "condition": "catalog_number_hidden",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: discgear 50-disc browser black gray\nCategory: electronics - general\nBrand: discgear\nModel number: [hidden]\nPrice: 37.88\n\nListing B [B]\nTitle: discgear [hidden] browser 50 black gray\nCategory: selector boxes\nBrand: discgear\nModel number: [hidden]\nPrice: 34.99\n\nCatalog excerpt [C]\nDiscgear Browser 50 for Up to 50 Game or CD/DVD/Blu-Ray Discs (Black with Gray Trim)\nMFR #[hidden]"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "3271ce5f307d6ff16f181d4ac6e4588d80426ac6d40ba00e316624825e66528a"
+    },
+    {
+      "condition": "verified_catalog",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: discgear 50-disc browser black gray\nCategory: electronics - general\nBrand: discgear\nModel number: [hidden]\nPrice: 37.88\n\nListing B [B]\nTitle: discgear [hidden] browser 50 black gray\nCategory: selector boxes\nBrand: discgear\nModel number: [hidden]\nPrice: 34.99\n\nCatalog excerpt [C]\nDiscgear Browser 50 for Up to 50 Game or CD/DVD/Blu-Ray Discs (Black with Gray Trim)\nMFR #4310-01"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "aafea43f86ce5696e97524815ee168f210ef80934d5484b167e4fe8459fb165c"
+    }
+  ],
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "modified_at": "2026-12-12T16:38:15.969760168+03:00",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "ollama_version": "0.40.22",
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Match",
+            "Non-match"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "verdict",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 6415,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "keep_alive": "10m"
+  },
+  "input_sha256": {
+    "raw/tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "raw/tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+    "practice/pairs.csv": "13df0ac2983dc3d41a20847467fd8a6ebad310c467e8fc3b65d7058ad6ba4f64",
+    "practice/evidence.jsonl": "db6c856512c879ac4887b72b61ae9a6bd113bfee3d10913f8b44c77c1c173ec5"
+  },
+  "results": [
+    {
+      "pass": 1,
+      "condition": "listings_only",
+      "prompt_sha256": "f74b50833ab2e95e15c6743d5c758d30534fece208e277371fb9e786f388d380",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:17.501342+00:00",
+          "seconds": 2.28927345800912,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:19.789075Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 2287160292,
+            "load_duration": 1526941833,
+            "prompt_eval_count": 187,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 246082000,
+            "eval_count": 22,
+            "eval_duration": 509376000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "3271ce5f307d6ff16f181d4ac6e4588d80426ac6d40ba00e316624825e66528a",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:19.790762+00:00",
+          "seconds": 0.7124106249975739,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:20.502743Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\", \"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 710870708,
+            "load_duration": 985916,
+            "prompt_eval_count": 227,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 116002000,
+            "eval_count": 25,
+            "eval_duration": 590739000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "prompt_sha256": "aafea43f86ce5696e97524815ee168f210ef80934d5484b167e4fe8459fb165c",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:20.503220+00:00",
+          "seconds": 0.5188552920008078,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:21.021495Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 517548917,
+            "load_duration": 1162000,
+            "prompt_eval_count": 232,
+            "prompt_eval_cached_count": 219,
+            "prompt_eval_duration": 62423000,
+            "eval_count": 19,
+            "eval_duration": 451287000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "listings_only",
+      "prompt_sha256": "f74b50833ab2e95e15c6743d5c758d30534fece208e277371fb9e786f388d380",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:21.022122+00:00",
+          "seconds": 0.5402333749952959,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:21.561803Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 538805584,
+            "load_duration": 1203250,
+            "prompt_eval_count": 187,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 35521000,
+            "eval_count": 22,
+            "eval_duration": 499069000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "3271ce5f307d6ff16f181d4ac6e4588d80426ac6d40ba00e316624825e66528a",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:21.562405+00:00",
+          "seconds": 0.7000549160002265,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:22.26192Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\", \"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 698581083,
+            "load_duration": 1089583,
+            "prompt_eval_count": 227,
+            "prompt_eval_cached_count": 182,
+            "prompt_eval_duration": 113252000,
+            "eval_count": 25,
+            "eval_duration": 581650000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "prompt_sha256": "aafea43f86ce5696e97524815ee168f210ef80934d5484b167e4fe8459fb165c",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:20:22.262514+00:00",
+          "seconds": 0.5190414170065196,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:20:22.781146Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 517689000,
+            "load_duration": 1345834,
+            "prompt_eval_count": 232,
+            "prompt_eval_cached_count": 219,
+            "prompt_eval_duration": 63094000,
+            "eval_count": 19,
+            "eval_duration": 450714000
+          }
+        }
+      ]
+    }
+  ]
+}
