@@ -23,4 +23,4 @@ A pair qualifies when it passes all five checks.
 - If fewer than ten genuinely qualify in either class within the documented screening scope, keep the largest balanced subset from the screened candidates. Retain the earliest eligible pairs in each class and record the stopping point, the unused eligible pairs, and the reason for the smaller set. Confirm the final count and save the roster and evidence before inference.
 - Choose pairs from source and listing evidence alone. Save all model predictions for after the roster and evidence are frozen. Keep the original 20-pair evaluation and the selected Sony practice case identified separately in the report.
 
-Start at `F-M0005` for matches and `F-N0003` for non-matches. This decision sets the screening rules. The fresh roster remains empty until candidate screening.
+Start at `F-M0005` for matches and `F-N0003` for non-matches. This decision sets the screening rules. The [screening record](README.md) reports which candidates qualified under these rules.
