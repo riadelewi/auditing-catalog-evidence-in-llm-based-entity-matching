@@ -28,7 +28,7 @@ Four exclusions lacked sufficient independent verification of the exact variant.
 
 The selected pairs include matches supported by shared SKUs and closely related non-matches. For example, the Sunpak circular filters differ in diameter, and the Transcend and Samsung 640 GB portable drives differ in interface and product family. Some candidates rejected during the original held-out screening qualified here because the follow-up allows an exact identifier verified from a title and newer source checks confirmed the required detail. Those candidates were outside the original selected roster.
 
-The selected roster records the precise listing strings to mask, including retailer prefixes and alternate separators. The screening notes retain source locators, verified extra attributes, and reasons. The next evidence task is to produce and check the final brief and fuller excerpts. The source and eligibility notes are already saved.
+The selected roster records the precise listing strings to mask, including retailer prefixes and alternate separators. The [catalog verification report](source_verification.md) confirms 20 exact anchor products and 37 source-located details. The [structured source records](source_verification.jsonl) state what each source supports and what to leave out. The next task is to apply and validate the listing masks before building the two excerpt versions.
 
 - [Screening log](screening.csv) contains all candidate IDs, labels, source CSV lines, ranks, statuses, and reasons. Reviewed rows also contain the decision order, source locators, and added detail.
 - [Exclusion list](exclusions.csv) records reused listing IDs, the benchmark side, and their origins.
