@@ -1,0 +1,33 @@
+{
+  "pairs": 20,
+  "listings_checked": 40,
+  "displayed_fields_checked": 200,
+  "fields_changed": 38,
+  "occurrences_masked": 41,
+  "occurrences_by_field": {
+    "modelno": 22,
+    "title": 19
+  },
+  "pairs_changed_on_both_sides": 9,
+  "pairs_changed_on_one_side": 11,
+  "sides_changed_by_label": {
+    "match": {
+      "one_side": 1,
+      "both_sides": 9
+    },
+    "non_match": {
+      "one_side": 10,
+      "both_sides": 0
+    }
+  },
+  "remaining_designated_aliases": 0,
+  "roster_sha256": "49786e2e25afb3590b0a28078bce30357cfcd3d79298b76c8e8ed1b489369072",
+  "listing_table_sha256": {
+    "tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169"
+  },
+  "output_sha256": {
+    "masked_listings.jsonl": "31b0fd425c71690f5ce0b6191caab97d80f6af6fb8c86ce969112fb042c15e70",
+    "listing_mask_audit.jsonl": "f520dc1957f4b3746ab1a11b36b2ea80a2d45f587c2133b70bbdd9e8d6a3d41c"
+  }
+}
