@@ -16,6 +16,8 @@ For rows with different IDs, the initializer also looked for the same normalized
 
 ## Where to resume
 
+The [sample size and eligibility rules](eligibility.md) define the 20-pair target and the evidence required for screening.
+
 Evidence screening starts at `F-M0005` for matches and `F-N0003` for non-matches. Review candidates in the saved order within each class. All 1,955 pending rows still need evidence screening. The selected roster has zero pairs, and no model requests were made.
 
 - [Screening log](screening.csv) contains all candidate IDs, labels, source CSV lines, ranks, statuses, and reasons. Source and evidence fields are ready for the next step.
