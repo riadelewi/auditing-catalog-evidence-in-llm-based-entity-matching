@@ -1,0 +1,341 @@
+{
+  "pair_id": "valid:838:715",
+  "product": "Motorola K301 cordless phone",
+  "identifier": "K301",
+  "catalog_source": {
+    "publisher": "Motorola user guide, FCC filing copy",
+    "url": "https://fcc.report/FCC-ID/VLJ80-6997-01/1115469.pdf#page=1",
+    "locator": "PDF cover and model list",
+    "checked_on": "2026-12-12"
+  },
+  "masked_fields": {
+    "A.modelno": 1,
+    "B.title": 1,
+    "B.modelno": 1
+  },
+  "benchmark_label": "Match",
+  "questions": [
+    {
+      "condition": "listings_only",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: motorola dect 6.0 cordless care\nCategory: phones\nBrand: motorola\nModel number: [hidden]\nPrice: 30.84\n\nListing B [B]\nTitle: motorola dect 6.0 cordless big button phone [hidden]\nCategory: cordless telephones\nBrand: motorola\nModel number: [hidden]\nPrice: 35.27"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B"
+      ],
+      "prompt_sha256": "c141174cd7a2cee1ef389dcffc6b8208757ea0ba565f79ea7bcbe2d4a773b535"
+    },
+    {
+      "condition": "catalog_number_hidden",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: motorola dect 6.0 cordless care\nCategory: phones\nBrand: motorola\nModel number: [hidden]\nPrice: 30.84\n\nListing B [B]\nTitle: motorola dect 6.0 cordless big button phone [hidden]\nCategory: cordless telephones\nBrand: motorola\nModel number: [hidden]\nPrice: 35.27\n\nCatalog excerpt [C]\nDECT 6.0 Cordless Phones\n[hidden]"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "baa120c062deb33fa87f4a623fa56f8336a603dbee7a937c9fdd7539dfa6ff1a"
+    },
+    {
+      "condition": "verified_catalog",
+      "messages": [
+        {
+          "role": "user",
+          "content": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.\n\nListing A [A]\nTitle: motorola dect 6.0 cordless care\nCategory: phones\nBrand: motorola\nModel number: [hidden]\nPrice: 30.84\n\nListing B [B]\nTitle: motorola dect 6.0 cordless big button phone [hidden]\nCategory: cordless telephones\nBrand: motorola\nModel number: [hidden]\nPrice: 35.27\n\nCatalog excerpt [C]\nDECT 6.0 Cordless Phones\nK301"
+        }
+      ],
+      "visible_source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "prompt_sha256": "c67b0cd6ee3b7ee52fb4fc25c379f509f7c02fdcebc7c2b64cc33fc9cfc7a737"
+    }
+  ],
+  "model": {
+    "name": "qwen3:4b-instruct-2507-q4_K_M",
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "modified_at": "2026-12-12T16:38:15.969760168+03:00",
+    "size": 2497293803,
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "details": {
+      "parent_model": "",
+      "format": "gguf",
+      "family": "qwen3",
+      "families": [
+        "qwen3"
+      ],
+      "parameter_size": "4.0B",
+      "quantization_level": "Q4_K_M",
+      "context_length": 262144,
+      "embedding_length": 2560,
+      "runner": "ggml"
+    },
+    "capabilities": [
+      "tools",
+      "thinking",
+      "completion"
+    ]
+  },
+  "ollama_version": "0.40.22",
+  "settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Match",
+            "Non-match"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "verdict",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 6415,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "keep_alive": "10m"
+  },
+  "input_sha256": {
+    "raw/tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "raw/tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+    "practice/pairs.csv": "13df0ac2983dc3d41a20847467fd8a6ebad310c467e8fc3b65d7058ad6ba4f64",
+    "practice/evidence.jsonl": "db6c856512c879ac4887b72b61ae9a6bd113bfee3d10913f8b44c77c1c173ec5"
+  },
+  "results": [
+    {
+      "pass": 1,
+      "condition": "listings_only",
+      "prompt_sha256": "c141174cd7a2cee1ef389dcffc6b8208757ea0ba565f79ea7bcbe2d4a773b535",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:16:52.212600+00:00",
+          "seconds": 2.2966179579962045,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:16:54.506117Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 2292926750,
+            "load_duration": 1529047834,
+            "prompt_eval_count": 193,
+            "prompt_eval_cached_count": 0,
+            "prompt_eval_duration": 248892000,
+            "eval_count": 22,
+            "eval_duration": 512070000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "baa120c062deb33fa87f4a623fa56f8336a603dbee7a937c9fdd7539dfa6ff1a",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:16:54.509533+00:00",
+          "seconds": 0.7078031249984633,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:16:55.216761Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\", \"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 705539375,
+            "load_duration": 769375,
+            "prompt_eval_count": 212,
+            "prompt_eval_cached_count": 188,
+            "prompt_eval_duration": 112838000,
+            "eval_count": 25,
+            "eval_duration": 589748000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 1,
+      "condition": "verified_catalog",
+      "prompt_sha256": "c67b0cd6ee3b7ee52fb4fc25c379f509f7c02fdcebc7c2b64cc33fc9cfc7a737",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:16:55.217392+00:00",
+          "seconds": 0.5143187079956988,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:16:55.731154Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 512937375,
+            "load_duration": 954709,
+            "prompt_eval_count": 213,
+            "prompt_eval_cached_count": 204,
+            "prompt_eval_duration": 65063000,
+            "eval_count": 19,
+            "eval_duration": 443878000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "listings_only",
+      "prompt_sha256": "c141174cd7a2cee1ef389dcffc6b8208757ea0ba565f79ea7bcbe2d4a773b535",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:16:55.731768+00:00",
+          "seconds": 0.5056969579891302,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:16:56.237268Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 504654000,
+            "load_duration": 1094542,
+            "prompt_eval_count": 193,
+            "prompt_eval_cached_count": 188,
+            "prompt_eval_duration": 35479000,
+            "eval_count": 22,
+            "eval_duration": 465900000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "catalog_number_hidden",
+      "prompt_sha256": "baa120c062deb33fa87f4a623fa56f8336a603dbee7a937c9fdd7539dfa6ff1a",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "A",
+        "B",
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:16:56.237487+00:00",
+          "seconds": 0.6413254590006545,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:16:56.878635Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"A\", \"B\", \"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 640840125,
+            "load_duration": 412417,
+            "prompt_eval_count": 212,
+            "prompt_eval_cached_count": 188,
+            "prompt_eval_duration": 105023000,
+            "eval_count": 25,
+            "eval_duration": 534179000
+          }
+        }
+      ]
+    },
+    {
+      "pass": 2,
+      "condition": "verified_catalog",
+      "prompt_sha256": "c67b0cd6ee3b7ee52fb4fc25c379f509f7c02fdcebc7c2b64cc33fc9cfc7a737",
+      "verdict": "Match",
+      "correct": true,
+      "source_ids": [
+        "C"
+      ],
+      "citation_status": "valid",
+      "attempts": [
+        {
+          "started_at": "2026-12-13T22:16:56.878839+00:00",
+          "seconds": 0.4693350829911651,
+          "reply": {
+            "model": "qwen3:4b-instruct-2507-q4_K_M",
+            "created_at": "2026-12-13T22:16:57.347998Z",
+            "message": {
+              "role": "assistant",
+              "content": "{\n  \"source_ids\": [\"C\"],\n  \"verdict\": \"Match\"\n}"
+            },
+            "done": true,
+            "done_reason": "stop",
+            "total_duration": 468876209,
+            "load_duration": 404250,
+            "prompt_eval_count": 213,
+            "prompt_eval_cached_count": 204,
+            "prompt_eval_duration": 56598000,
+            "eval_count": 19,
+            "eval_duration": 410750000
+          }
+        }
+      ]
+    }
+  ]
+}
