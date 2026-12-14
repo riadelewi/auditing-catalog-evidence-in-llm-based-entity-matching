@@ -1,0 +1,13 @@
+pass,prompt_variant,condition,scheduled,usable,correct,accuracy_pct,missing_verdicts,citations_valid,citations_valid_empty,citations_missing,citations_invalid,citations_unreadable,citations_request_failed
+1,approved,listings_only,20,20,13,65.0,0,20,0,0,0,0,0
+2,approved,listings_only,20,20,13,65.0,0,20,0,0,0,0,0
+1,approved,catalog_brief,20,20,15,75.0,0,20,0,0,0,0,0
+2,approved,catalog_brief,20,20,15,75.0,0,20,0,0,0,0,0
+1,approved,catalog_fuller,20,20,16,80.0,0,20,0,0,0,0,0
+2,approved,catalog_fuller,20,20,16,80.0,0,20,0,0,0,0,0
+1,part_number_first,listings_only,20,20,12,60.0,0,20,0,0,0,0,0
+2,part_number_first,listings_only,20,20,12,60.0,0,20,0,0,0,0,0
+1,part_number_first,catalog_brief,20,20,12,60.0,0,20,0,0,0,0,0
+2,part_number_first,catalog_brief,20,20,12,60.0,0,20,0,0,0,0,0
+1,part_number_first,catalog_fuller,20,20,15,75.0,0,20,0,0,0,0,0
+2,part_number_first,catalog_fuller,20,20,15,75.0,0,20,0,0,0,0,0

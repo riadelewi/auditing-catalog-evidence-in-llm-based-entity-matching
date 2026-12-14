@@ -1,0 +1,7 @@
+prompt_variant,condition,scheduled_counterparts,usable_in_both,agree,disagree,missing_in_one_or_both
+approved,listings_only,20,20,20,0,0
+approved,catalog_brief,20,20,20,0,0
+approved,catalog_fuller,20,20,20,0,0
+part_number_first,listings_only,20,20,20,0,0
+part_number_first,catalog_brief,20,20,20,0,0
+part_number_first,catalog_fuller,20,20,20,0,0
