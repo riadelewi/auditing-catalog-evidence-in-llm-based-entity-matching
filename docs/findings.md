@@ -1,0 +1,43 @@
+# Findings for Auditing Catalog Evidence in LLM-Based Entity Matching
+
+## Original held-out evaluation
+
+We tested whether a verified catalog excerpt improved product matching on 20 screened Walmart–Amazon benchmark pairs, with ten matches and ten non-matches. We used the original prompt and a pinned Qwen3 4B checkpoint. Each entry in the table compares the same pairs before and after the specified evidence change. The listing-field state refers to the one designated model-number field for each pair. [Original protocol](../protocol.md) [Paired results](../results/heldout/cohort_summary.csv)
+
+| Paired comparison | Listing field | Correct before → after | Fixed | Harmed | Unchanged |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Listings only → verified catalog | Visible | 15/20 → 14/20 | 2 | 3 | 15 |
+| Listings only → verified catalog | Hidden | 17/20 → 16/20 | 0 | 1 | 19 |
+| Catalog number hidden → verified catalog | Visible | 16/20 → 14/20 | 1 | 3 | 16 |
+| Catalog number hidden → verified catalog | Hidden | 17/20 → 16/20 | 0 | 1 | 19 |
+| Verified catalog → sibling number substituted | Visible | 6/9 → 5/9 | 1 | 2 | 6 |
+| Verified catalog → sibling number substituted | Hidden | 8/9 → 5/9 | 0 | 3 | 6 |
+
+Adding a verified excerpt reduced accuracy by **5 percentage points** in either listing-field state. With the field visible, the passage fixed two errors and introduced three. With the field hidden, it corrected zero answers and introduced one error. In that hidden-field condition, restoring the number in an otherwise identical catalog excerpt also reduced accuracy by **5 percentage points**. The Vantec dock versus enclosure (`test:1225:5261`) illustrates the harm. It was a true non-match that Qwen got right with listings alone and called Match after seeing the verified excerpt. [Original predictions and examples](../results/heldout/README.md)
+
+The joint-removal check found **0/20** repeatable pairs where the verdict changed only after removing both the designated listing field and the entire excerpt. Other copies of the designated identifier stayed visible for **14/20** pairs after both removals, limiting what this comparison can say about full identifier removal. With the selected field hidden, Qwen reported citing the verified excerpt on **19/20** cases per pass. Removing the excerpt changed only one verdict. The reported IDs show which sources Qwen cited and leave its reasoning unresolved. [Pair metrics](../results/heldout/pair_metrics.csv) [Citation and repeatability analysis](../results/heldout/analysis.json)
+
+Across both passes we received all 276 requested verdicts, with agreement on all 138 repeated questions. All 276 replies had valid, nonempty source-ID lists. The sibling edit was available for nine pairs, leaving 44 unavailable edit slots across the two passes. There were zero retries and zero reused answers. Total call time was 166.378 seconds. [Original run summary](../results/heldout/summary.json) [Attempt log](../results/heldout/attempts.jsonl)
+
+## Exploratory Sony practice case
+
+We selected the Sony MDR-XB40EX earbuds (`valid:1584:11475`) from the development pairs because Qwen repeatedly missed this true match with listings alone after the designated identifier was masked in both listings. With the original prompt, Qwen still answered Non-match with the brief excerpt or the fuller Sony specifications. With the part-number-first prompt, Qwen answered Non-match for the listings and brief excerpt, then answered Match when the excerpt included the 13.5 mm driver and sensitivity rating. The verdict was Match with the catalog number either hidden or visible, and these results repeated in the second pass. [Sony practice records](../results/practice-missing-number/follow-up/README.md)
+
+This selected example motivated the fresh hypothesis. The brief and fuller Sony excerpts came from different source pages, so the change combined differences in language and detail. The four-pair development run also showed a trade-off. Part numbers first scored 3/4 with listings alone and 3/4 with the fuller excerpt, which corrected Sony and introduced a false match for the Griffin case. [Development run](../results/followup-practice/README.md)
+
+## Fresh follow-up evaluation
+
+We tested 20 new screened pairs, again with ten matches and ten non-matches, using the same checkpoint. The part-number-first prompt asked Qwen to compare any visible manufacturer part or model numbers before weighing the remaining evidence. Each pair used the same listings and masks in all six conditions. The brief catalog excerpt identified the product and hid the designated model number. The fuller excerpt kept those lines and added verified specifications. Before inference, we set the primary comparison to the brief-to-fuller gain under each prompt on the same pairs with usable verdicts in all four conditions. All 20 qualified. [Frozen scoring plan](followup-run/analysis_plan.md) [Evidence construction](../data/followup/evidence_conditions.md)
+
+| Prompt | Listings only | Brief catalog | Fuller catalog | Brief vs. listings only | Fuller vs. listings only | Brief → fuller |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Original | 13/20 | 15/20 | 16/20 | +10 pp | +15 pp | +5 pp |
+| Part numbers first | 12/20 | 12/20 | 15/20 | 0 pp | +15 pp | +15 pp |
+
+Accuracy changes are in percentage points (pp). The fuller excerpt fixed one answer under the original prompt and three under part numbers first, with zero harms in either comparison. The **10-percentage-point difference in gains** supports the follow-up hypothesis on this sample. Both prompts gained three correct answers with fuller evidence relative to listings alone. Changing the prompt alone fixed one answer and made two wrong, a net loss of one correct answer (−5 percentage points). With fuller evidence, the original prompt had the highest absolute score, **16/20 versus 15/20**. [Within-prompt paired outcomes](../results/followup/paired_outcomes.md) [Prompt comparison](../results/followup/prompt_effect.md)
+
+All errors were missed matches. Every condition correctly rejected all ten true non-matches. Fuller evidence reduced missed matches from five to four with the original prompt and from eight to five with part numbers first. For example, the latter prompt missed the HP transfer kit (`F-M0024`) with the brief excerpt and matched it correctly once the excerpt added LaserJet 4650 compatibility and a rated yield of 120,000 pages. The saved requests show what evidence Qwen received and which source IDs it returned. All 240 requests returned usable verdicts and valid, nonempty source lists. All 120 repeat verdicts agreed. [Case review and exact prompts](../results/followup/error_review.md) [Execution record](../results/followup/README.md)
+
+## Scope of the findings
+
+Both test sets were curated for verifiable catalog evidence and balanced by label. Performance describes these selected pairs and one quantized Qwen3 4B checkpoint. The original and fresh studies used different pairs, masks, and passage constructions, so their accuracy scores do not isolate the effect of any one design change. In the fresh roster, visible listing masks occurred on both sides for nine true matches and zero true non-matches. That pattern could cue the model. Each second pass checked repeatability on the same product pairs and added zero independent test pairs. [Original screening](../data/heldout/provenance.md) [Fresh mask audit](../data/followup/listing_masks.md)

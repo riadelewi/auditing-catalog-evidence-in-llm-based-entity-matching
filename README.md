@@ -52,3 +52,7 @@ See the [validated schedule and execution commands](docs/heldout-run/README.md).
 ## Follow-up candidate screening
 
 The [follow-up screening log](data/followup/README.md) records the seeded candidate order and overlap exclusions. It is separate from the completed practice and held-out rosters.
+
+## Findings
+
+The [findings draft](docs/findings.md) brings together the original held-out evaluation, the exploratory Sony practice case, and the fresh follow-up. It links each comparison to the saved predictions and analysis.
