@@ -1,0 +1,47 @@
+{
+  "primary_pass": 1,
+  "listings_only": {
+    "scheduled_pairs": 20,
+    "eligible_pairs": 20,
+    "fixed": 1,
+    "harmed": 2,
+    "stayed_correct": 11,
+    "stayed_wrong": 6,
+    "missing": 0,
+    "before_correct": 13,
+    "after_correct": 12,
+    "net_correct": -1,
+    "accuracy_change_pp": -5.0
+  },
+  "brief_to_fuller": {
+    "approved": {
+      "scheduled_pairs": 20,
+      "eligible_pairs": 20,
+      "fixed": 1,
+      "harmed": 0,
+      "stayed_correct": 15,
+      "stayed_wrong": 4,
+      "missing": 0,
+      "before_correct": 15,
+      "after_correct": 16,
+      "net_correct": 1,
+      "accuracy_change_pp": 5.0
+    },
+    "part_number_first": {
+      "scheduled_pairs": 20,
+      "eligible_pairs": 20,
+      "fixed": 3,
+      "harmed": 0,
+      "stayed_correct": 12,
+      "stayed_wrong": 5,
+      "missing": 0,
+      "before_correct": 12,
+      "after_correct": 15,
+      "net_correct": 3,
+      "accuracy_change_pp": 15.0
+    }
+  },
+  "shared_eligible_pairs": 20,
+  "gain_difference_pp": 10.0,
+  "supports_directional_hypothesis": true
+}
