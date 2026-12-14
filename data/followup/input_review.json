@@ -1,0 +1,26 @@
+{
+  "pairs": 20,
+  "labels_verified": 20,
+  "class_counts": {
+    "Match": 10,
+    "Non-match": 10
+  },
+  "fact_source_refs_verified": 36,
+  "prompt_previews": 120,
+  "previews_by_prompt": {
+    "approved": 60,
+    "part_number_first": 60
+  },
+  "previews_by_condition": {
+    "listings_only": 40,
+    "catalog_brief": 40,
+    "catalog_fuller": 40
+  },
+  "instruction_sha256": {
+    "approved": "c007b4e5a10dc5213cd9f582865f1f03f16bb71cf2746327889b1c75e1003913",
+    "part_number_first": "302d6b0dcc2df96b13711d2fcf9ec461f958e31dfb9da35c72344709de01527e"
+  },
+  "test_csv_sha256": "ad23487a5c7f9e719e9b7cbea38b07d05940466b4bf040cd1cbc8fb251a53883",
+  "model_calls": 0,
+  "preview_file_sha256": "13d1a945ae6f49fcf9cef1821dc26972d8d42ba4b6023fc88af6f7ce29db53de"
+}
