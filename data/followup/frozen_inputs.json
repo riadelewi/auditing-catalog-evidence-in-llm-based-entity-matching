@@ -1,0 +1,62 @@
+{
+  "manifest_version": 1,
+  "dataset": "DeepMatcher Structured Walmart\u2013Amazon",
+  "split": "test",
+  "screening_seed": 6415,
+  "pairs": 20,
+  "class_counts": {
+    "Match": 10,
+    "Non-match": 10
+  },
+  "facts_used_in_fuller_excerpts": 36,
+  "masked_occurrences": 41,
+  "mask_sides_by_label": {
+    "match": {
+      "one_side": 1,
+      "both_sides": 9
+    },
+    "non_match": {
+      "one_side": 10,
+      "both_sides": 0
+    }
+  },
+  "conditions": [
+    "listings_only",
+    "catalog_brief",
+    "catalog_fuller"
+  ],
+  "prompt_variants": [
+    "approved",
+    "part_number_first"
+  ],
+  "instruction_sha256": {
+    "approved": "c007b4e5a10dc5213cd9f582865f1f03f16bb71cf2746327889b1c75e1003913",
+    "part_number_first": "302d6b0dcc2df96b13711d2fcf9ec461f958e31dfb9da35c72344709de01527e"
+  },
+  "reviewed_prompt_previews": 120,
+  "planned_passes": 2,
+  "planned_calls_before_retries": 240,
+  "model_calls_at_freeze": 0,
+  "file_sha256": {
+    "data/benchmark_manifest.json": "fa438afbef9e6db209cf824db33fd19fae39279e12b86246c64324572dd65ae6",
+    "data/raw/tableA.csv": "29046fe92f842041117d803094ee028c30510d8844d90008c0fefeef8af5c119",
+    "data/raw/tableB.csv": "922963a71b42c3964c261d5e5bae98a82b46761c81a68b7cb16d962cb81fe169",
+    "data/raw/test.csv": "ad23487a5c7f9e719e9b7cbea38b07d05940466b4bf040cd1cbc8fb251a53883",
+    "data/followup/eligibility.md": "c5ee40f8fb02af62d24b1e4f699bf836e301f6fdbea0c6a75db0dd61bdd70343",
+    "data/followup/exclusions.csv": "9f66be79a090c1b86e2c1a6f949c1375303904d18c938662116f372d636c8118",
+    "data/followup/screening_manifest.json": "ff7f1ba2f11d87113c6a0279ecab4512a4af4aad2a58078f3fbe590c501480b9",
+    "data/followup/screening.csv": "da5b7b6553af62e6271e158edafac2ad128a2121efee240a028051b71570c0ff",
+    "data/followup/screening_review.json": "c3e840c8a17895c9cd35254a02295d737aefdca889cb3cba9ecc26084a734d36",
+    "data/followup/pairs.csv": "49786e2e25afb3590b0a28078bce30357cfcd3d79298b76c8e8ed1b489369072",
+    "data/followup/source_verification.jsonl": "3095f0f14061405322b0ede9efc0e93fb11444f4f756d02c2a88d76ac9ff8040",
+    "data/followup/masked_listings.jsonl": "31b0fd425c71690f5ce0b6191caab97d80f6af6fb8c86ce969112fb042c15e70",
+    "data/followup/listing_mask_audit.jsonl": "f520dc1957f4b3746ab1a11b36b2ea80a2d45f587c2133b70bbdd9e8d6a3d41c",
+    "data/followup/listing_mask_summary.json": "bb33ddbc74f032a231b0db56cf120d88c8359cce849ae206ae2f980814cd2810",
+    "data/followup/excerpt_content.jsonl": "4d386ea6c9276a997441e1e899ff099ff8952138bb5886683651f0e8a1fd05bf",
+    "data/followup/evidence.jsonl": "a1ba273806750b1237d81119f4f27f0a5554c14023c595609d06cc5ca200c090",
+    "data/followup/evidence_conditions.jsonl": "83840071ae5db39f5658f031aca58e1d6bed3aa00bc8ac709270843126214edf",
+    "data/followup/evidence_summary.json": "d64e52239a02a97bc5893b73f95e708dbb545a802ac786b2eb388673431fa8d4",
+    "data/followup/input_review.json": "5f0fd94d885c0f0184f151634122c00675a0dae1fbcd2d637725894a3faf5c25",
+    "data/followup/prompt_preview.jsonl": "13d1a945ae6f49fcf9cef1821dc26972d8d42ba4b6023fc88af6f7ce29db53de"
+  }
+}

@@ -28,7 +28,7 @@ Four exclusions lacked sufficient independent verification of the exact variant.
 
 The selected pairs include matches supported by shared SKUs and closely related non-matches. For example, the Sunpak circular filters differ in diameter, and the Transcend and Samsung 640 GB portable drives differ in interface and product family. Some candidates rejected during the original held-out screening qualified here because the follow-up allows an exact identifier verified from a title and newer source checks confirmed the required detail. Those candidates were outside the original selected roster.
 
-The selected roster records the precise listing strings to mask, including retailer prefixes and alternate separators. The [catalog verification report](source_verification.md) confirms 20 exact anchor products and 37 source-located details. The [structured source records](source_verification.jsonl) state what each source supports and what to leave out. The [listing-mask checks](listing_masks.md) document 41 replacements across 40 checked listings and link to the saved masked inputs. The [evidence conditions](evidence_conditions.md) pair those listings with the brief excerpt, fuller excerpt, or no excerpt. The [input review](input_review.md) checks all 120 prompt previews and confirms the inputs are ready to freeze.
+The selected roster records the precise listing strings to mask, including retailer prefixes and alternate separators. The [catalog verification report](source_verification.md) confirms 20 exact anchor products and 37 source-located details. The [structured source records](source_verification.jsonl) state what each source supports and what to leave out. The [listing-mask checks](listing_masks.md) document 41 replacements across 40 checked listings and link to the saved masked inputs. The [evidence conditions](evidence_conditions.md) pair those listings with the brief excerpt, fuller excerpt, or no excerpt. The [input review](input_review.md) checks all 120 prompt previews. The reviewed inputs are now frozen.
 
 - [Screening log](screening.csv) contains all candidate IDs, labels, source CSV lines, ranks, statuses, and reasons. Reviewed rows also contain the decision order, source locators, and added detail.
 - [Exclusion list](exclusions.csv) records reused listing IDs, the benchmark side, and their origins.
@@ -36,3 +36,11 @@ The selected roster records the precise listing strings to mask, including retai
 - [Screening manifest](screening_manifest.json) records the initial ordering and overlap checks. [Review manifest](screening_review.json) records the final screening counts, stopping points, and file hashes.
 
 Run `python3 -m scripts.prepare_followup_screening --output /path/to/new-folder` from the repo root to reproduce the initial seeded screening queue in a new folder. The initializer protects an existing screening folder from being overwritten.
+
+## Frozen input handoff
+
+The [freeze manifest](frozen_inputs.json) records the final 10 Match and 10 Non-match pairs, both prompt variants, the three evidence conditions, and SHA-256 checksums for the roster, screening and source records, masked listings, exact excerpts, prompt previews, and benchmark inputs. The freeze was completed with zero follow-up model calls.
+
+From the repo root, run `python3 -m scripts.freeze_followup_inputs check`. The checker compares the local files against the saved checksums. The raw benchmark tables stay under the Git-ignored `data/raw/` folder. A clean checkout can retrieve them with the existing benchmark setup command.
+
+Use the frozen records to build the follow-up runner. The reviewed 120 distinct inputs give 240 planned calls over two passes, before retries. The [mask distribution caveat](listing_masks.md) remains part of the study record.

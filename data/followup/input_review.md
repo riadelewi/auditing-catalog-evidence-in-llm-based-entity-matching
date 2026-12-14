@@ -44,4 +44,4 @@ In every row below, the listings-only condition has no excerpt. The brief excerp
 
 The [exact prompt previews](prompt_preview.jsonl) include all six variants for each pair. The [review summary](input_review.json) records counts and hashes. Run `python3 -m scripts.preview_followup_prompts --check` from the repo root to rebuild and compare the preview files.
 
-No model calls were made. This review is complete and the inputs are ready for the freeze in Task 1.8.
+No model calls were made. Task 1.8 pinned the reviewed files in the [freeze manifest](frozen_inputs.json).
