@@ -34,7 +34,7 @@ python3 -m scripts.followup_runner check
 python3 -m scripts.followup_runner export
 ```
 
-The commands are offline. They initialize or check `runs/followup/evaluation.sqlite3` under run ID `followup-evaluation-01` and write provisional exports under `runs/followup/exports/followup-evaluation-01/`. The database and pending exports stay local. The [storage validation record](storage_validation.json) documents the initial 240 pending rows and zero attempts.
+The three commands above run offline. They initialize or check `runs/followup/evaluation.sqlite3` under run ID `followup-evaluation-01` and write provisional exports under `runs/followup/exports/followup-evaluation-01/`. The database and pending exports stay local. The [storage validation record](storage_validation.json) documents the initial 240 pending rows and zero attempts.
 
 The database retains the run and schedule IDs, distinct request ID, pass, pair, prompt variant, evidence condition, visible source IDs, and hash for each exact prompt. The benchmark answer is an analysis field separate from the stored messages. Exports use the same request IDs when joining attempts to questions. Reinitialization checks the existing plan and preserves results and attempts. The offline check verified this using a simulated result in a temporary database and rejected a changed stored prompt hash.
 
@@ -52,3 +52,40 @@ Replay with `python3 -m scripts.check_followup_inputs check` while the evaluatio
 ## Practice validation
 
 The [practice validation run](../../results/followup-practice/README.md) exercised the same payload builder, reply parser, retry and resume logic, and export format planned for the follow-up. All 48 practice verdicts were usable and all 24 paired repeats agreed. The separate fresh-pair database still contains only pending questions. See the practice results for the exploratory accuracy comparisons and reproduction instructions.
+
+## Final run handoff
+
+The [launch validation record](launch_validation.json) pins the roster and schedule hashes, the two exact instructions by hash, the Qwen3 checkpoint digest, Ollama version, and expected call counts. The [settings file](settings.json) contains the exact prompt text and response format. The evaluation still has 120 pending requests per pass and zero attempts.
+
+Run the offline checks from the repository root.
+
+```sh
+python3 -m scripts.freeze_followup_inputs check
+python3 -m scripts.prepare_followup_schedule check
+python3 -m scripts.followup_runner init
+python3 -m scripts.check_followup_inputs check
+```
+
+Start the confirmed local Ollama installation in a separate terminal from the repository root if it is stopped.
+
+```sh
+OLLAMA_HOST=127.0.0.1:11467 OLLAMA_MODELS="$PWD/runs/model-comparison/models" \
+  runs/model-comparison/runtime/ollama serve
+```
+
+Check the installed version and checkpoint digest without generating replies.
+
+```sh
+python3 -m scripts.followup_runner preflight --port 11467
+```
+
+After the comparison rules are recorded in Task 3.1, the following commands run the two fresh-pair passes and export the results.
+
+```sh
+python3 -m scripts.followup_runner run --port 11467
+python3 -m scripts.followup_runner export
+```
+
+Expect 120 new requests per pass, 240 overall before retries. To run one pass, add `--pass-number 1` or `--pass-number 2` to the run command. If interrupted, repeat the run command with the same database. It keeps finished records and makes calls for pending requests. The export goes to `runs/followup/exports/followup-evaluation-01/`.
+
+The handoff was tested with live metadata and simulated generation in a temporary database. The simulated launch verified single-pass execution, resuming the remaining pass, and a complete export. The real evaluation database was unchanged.

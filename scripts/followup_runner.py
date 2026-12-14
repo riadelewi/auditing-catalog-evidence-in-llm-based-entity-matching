@@ -1,4 +1,4 @@
-"""Initialize, check, and export the follow-up request records offline."""
+"""Prepare, preflight, run, and export the frozen follow-up evaluation."""
 
 import argparse
 from collections import Counter
@@ -123,9 +123,8 @@ def initialize_storage(db, manifest, requests):
         check_storage(db, manifest, requests)
 
 
-def execute_passes(db, port, manifest, requests, passes=None):
-    """Send pending questions through the shared request and retry logic."""
-    check_storage(db, manifest, requests)
+def verify_runtime(port, manifest):
+    """Check the local Ollama metadata before sending any model requests."""
     model = manifest["model"]
     version = api(port, "version")["version"]
     models = api(port, "tags")["models"]
@@ -135,6 +134,12 @@ def execute_passes(db, port, manifest, requests, passes=None):
     require(manifest["settings"]["model"] == model["tag"] and
             manifest["request_timeout_seconds"] == CALL_TIMEOUT_SECONDS,
             "The request settings differ from the configured runner")
+
+
+def execute_passes(db, port, manifest, requests, passes=None):
+    """Send pending questions through the shared request and retry logic."""
+    check_storage(db, manifest, requests)
+    verify_runtime(port, manifest)
     selected_passes = manifest["passes"] if passes is None else passes
     require(all(number in manifest["passes"] for number in selected_passes), "Unexpected follow-up pass number")
     for number in selected_passes:
@@ -172,10 +177,14 @@ def export(db, output, manifest, requests):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("init", "check", "export"))
+    parser.add_argument("action", choices=("init", "check", "preflight", "run", "export"))
     parser.add_argument("--database", type=Path, default=DATABASE)
     parser.add_argument("--run-id", default=RUN_ID)
+    parser.add_argument("--port", type=int, default=11434)
+    parser.add_argument("--pass-number", type=int, choices=(1, 2), help="Run only the given pass")
     args = parser.parse_args()
+    if args.pass_number is not None and args.action != "run":
+        parser.error("--pass-number applies to run")
     try:
         require(args.run_id == Path(args.run_id).name and args.run_id not in ("", ".", ".."),
                 "Run ID is not a valid directory name")
@@ -184,19 +193,33 @@ def main():
             args.database.parent.mkdir(parents=True, exist_ok=True)
         with args.database.with_suffix(".lock").open("a") as lock:
             flock(lock, LOCK_EX | LOCK_NB)
-            mode = "rwc" if args.action == "init" else "ro"
+            mode = {"init": "rwc", "run": "rw"}.get(args.action, "ro")
             with closing(sqlite3.connect(args.database.resolve().as_uri() + f"?mode={mode}", uri=True)) as db:
                 db.row_factory = sqlite3.Row
                 db.execute("PRAGMA foreign_keys = ON")
                 if args.action == "init":
                     initialize_storage(db, manifest, requests)
+                elif args.action == "preflight":
+                    check_storage(db, manifest, requests)
+                    verify_runtime(args.port, manifest)
+                elif args.action == "run":
+                    passes = None if args.pass_number is None else (args.pass_number,)
+                    execute_passes(db, args.port, manifest, requests, passes)
                 elif args.action == "export":
                     # Keep separate exports for a separately identified run.
                     export(db, EXPORTS / args.run_id, manifest, requests)
                 else:
                     check_storage(db, manifest, requests)
                 attempts = db.execute("SELECT count(*) FROM attempts").fetchone()[0]
-        print(f"Verified {len(requests)} requests for {args.run_id}. Existing attempts: {attempts}. No model calls.")
+        if args.action == "run":
+            print(f"Run {args.run_id} has {attempts} logged attempts across its {len(requests)} scheduled requests.")
+        elif args.action == "preflight":
+            print(f"Verified {len(requests)} requests, the installed checkpoint, and Ollama version. "
+                  f"Existing attempts: {attempts}. No model calls.")
+        else:
+            print(f"Verified {len(requests)} requests for {args.run_id}. Existing attempts: {attempts}. No model calls.")
+    except KeyboardInterrupt:
+        parser.exit(130, "Follow-up interrupted. Repeat the run command to resume pending requests.\n")
     except (OSError, ValueError, KeyError, sqlite3.Error) as exc:
         parser.exit(1, f"Follow-up runner {args.action} failed: {exc}\n")
 

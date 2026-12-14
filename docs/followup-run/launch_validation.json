@@ -1,0 +1,37 @@
+{
+  "run_id": "followup-evaluation-01",
+  "schedule_id": "followup-01",
+  "status": "preflight_passed",
+  "schedule_csv_sha256": "04d91ba0a539a4a4a6bfb62379b81f034a9c48ee79b3bc92866934351fc718b9",
+  "roster_sha256": "49786e2e25afb3590b0a28078bce30357cfcd3d79298b76c8e8ed1b489369072",
+  "settings_file_sha256": "ce1fa79a92a83cae9e1f2745d3fb1da75c98f22bdad577963f7c58ad58a5234f",
+  "input_freeze_sha256": "8d1dc4c48d24b754fc7f9daede8d435d62f2a3f40691de1940ddab5772aefdf8",
+  "instruction_sha256": {
+    "approved": "c007b4e5a10dc5213cd9f582865f1f03f16bb71cf2746327889b1c75e1003913",
+    "part_number_first": "302d6b0dcc2df96b13711d2fcf9ec461f958e31dfb9da35c72344709de01527e"
+  },
+  "expected_model": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama_version": "0.40.22"
+  },
+  "pairs": 20,
+  "class_counts": {
+    "Match": 10,
+    "Non-match": 10
+  },
+  "planned_requests_per_pass": 120,
+  "planned_total_before_retries": 240,
+  "pending_per_pass_at_handoff": {
+    "1": 120,
+    "2": 120
+  },
+  "logged_attempts_at_handoff": 0,
+  "generation_requests_during_handoff": 0,
+  "checks": {
+    "live_ollama_version_and_checkpoint_metadata": "passed",
+    "frozen_input_payloads_and_schedule": "passed",
+    "simulated_cli_preflight_pass_selection_resume_and_export": "passed",
+    "practice_runner_tests": "passed"
+  }
+}
