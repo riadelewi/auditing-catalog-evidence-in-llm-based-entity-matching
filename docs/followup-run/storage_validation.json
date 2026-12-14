@@ -1,0 +1,29 @@
+{
+  "run_id": "followup-evaluation-01",
+  "planned_requests": 240,
+  "request_statuses": {
+    "pending": 240
+  },
+  "logged_attempts": 0,
+  "schedule_id": "followup-01",
+  "schedule_sha256": "04d91ba0a539a4a4a6bfb62379b81f034a9c48ee79b3bc92866934351fc718b9",
+  "database_path": "runs/followup/evaluation.sqlite3",
+  "export_path": "runs/followup/exports/followup-evaluation-01",
+  "pending_rows_per_pass": {
+    "1": 120,
+    "2": 120
+  },
+  "pending_export_sha256": {
+    "predictions.csv": "8313d8000d72ff967874da0efb785e62fa167e303a51d3784b09489b20aaff21",
+    "attempts.jsonl": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "checks": {
+    "sqlite_integrity": "passed",
+    "foreign_key_check": "passed",
+    "request_ids_and_prompt_hashes_match_schedule": "passed",
+    "reinitialization_preserved_simulated_result_and_attempt": "passed",
+    "attempt_export_preserved_request_and_run_ids": "passed",
+    "altered_question_row_rejected": "passed"
+  },
+  "model_calls": 0
+}

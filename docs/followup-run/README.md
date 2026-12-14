@@ -22,4 +22,18 @@ The checkpoint digest, runtime version, and request settings matched the saved p
 
 The [schedule](schedule.csv) has 240 planned requests before retries. Each pass has 120 requests, one for each of the 20 pairs under two prompts and three evidence conditions. Both passes follow the roster acceptance order, then the evidence condition order and the prompt order recorded in the input freeze. Each request has a unique pass-specific ID. Its counterpart in the other pass uses the same prompt hash and visible sources.
 
-Run `python3 -m scripts.prepare_followup_schedule check` from the repository root to rebuild and compare the schedule. The [plan manifest](plan_manifest.json) records the schedule checksum and identifies the exact frozen inputs, settings, and previews. The offline check confirmed both passes cover all conditions and rejected a modified schedule in a temporary test. No model calls were made. Use a separate run database and results folder when wiring the schedule into the runner.
+Run `python3 -m scripts.prepare_followup_schedule check` from the repository root to rebuild and compare the schedule. The [plan manifest](plan_manifest.json) records the schedule checksum and identifies the exact frozen inputs, settings, and previews. The offline check confirmed both passes cover all conditions and rejected a modified schedule in a temporary test. No model calls were made. The follow-up uses a separate run database and export directory.
+
+## Request storage
+
+Run these commands from the repo root.
+
+```sh
+python3 -m scripts.followup_runner init
+python3 -m scripts.followup_runner check
+python3 -m scripts.followup_runner export
+```
+
+The commands are offline. They initialize or check `runs/followup/evaluation.sqlite3` under run ID `followup-evaluation-01` and write provisional exports under `runs/followup/exports/followup-evaluation-01/`. The database and pending exports stay local. The [storage validation record](storage_validation.json) documents the initial 240 pending rows and zero attempts.
+
+The database retains the run and schedule IDs, distinct request ID, pass, pair, prompt variant, evidence condition, visible source IDs, and hash for each exact prompt. The benchmark answer is an analysis field separate from the stored messages. Exports use the same request IDs when joining attempts to questions. Reinitialization checks the existing plan and preserves results and attempts. The offline check verified this using a simulated result in a temporary database and rejected a changed stored prompt hash.
