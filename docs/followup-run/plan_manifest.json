@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "schedule_id": "followup-01",
+  "status": "validated_offline",
+  "order": "Roster acceptance order, then evidence condition, then prompt variant. Repeat the order in both passes.",
+  "pairs": 20,
+  "passes": [
+    1,
+    2
+  ],
+  "evidence_conditions": [
+    "listings_only",
+    "catalog_brief",
+    "catalog_fuller"
+  ],
+  "prompt_variants": [
+    "approved",
+    "part_number_first"
+  ],
+  "planned_requests_per_pair_per_pass": 6,
+  "planned_requests_per_pass": 120,
+  "total_planned_requests_before_retries": 240,
+  "model_calls_during_schedule_validation": 0,
+  "input_sha256": {
+    "data/followup/frozen_inputs.json": "8d1dc4c48d24b754fc7f9daede8d435d62f2a3f40691de1940ddab5772aefdf8",
+    "docs/followup-run/settings.json": "ce1fa79a92a83cae9e1f2745d3fb1da75c98f22bdad577963f7c58ad58a5234f",
+    "data/followup/prompt_preview.jsonl": "13d1a945ae6f49fcf9cef1821dc26972d8d42ba4b6023fc88af6f7ce29db53de"
+  },
+  "schedule_sha256": "04d91ba0a539a4a4a6bfb62379b81f034a9c48ee79b3bc92866934351fc718b9"
+}

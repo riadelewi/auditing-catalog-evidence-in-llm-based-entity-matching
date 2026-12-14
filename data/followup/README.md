@@ -43,4 +43,4 @@ The [freeze manifest](frozen_inputs.json) records the final 10 Match and 10 Non-
 
 From the repo root, run `python3 -m scripts.freeze_followup_inputs check`. The checker compares the local files against the saved checksums. The raw benchmark tables stay under the Git-ignored `data/raw/` folder. A clean checkout can retrieve them with the existing benchmark setup command.
 
-Use the frozen records and the [confirmed runner configuration](../../docs/followup-run/README.md) to build the follow-up runner. The reviewed 120 distinct inputs give 240 planned calls over two passes, before retries. The [mask distribution caveat](listing_masks.md) remains part of the study record.
+Use the frozen records and the [confirmed runner configuration](../../docs/followup-run/README.md) to build the follow-up runner. The [validated schedule](../../docs/followup-run/schedule.csv) uses the 120 distinct inputs for 240 planned calls over two passes, before retries. The [mask distribution caveat](listing_masks.md) remains part of the study record.
