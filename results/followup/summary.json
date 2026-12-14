@@ -1,0 +1,8 @@
+{
+  "run_id": "followup-evaluation-01",
+  "planned_requests": 240,
+  "request_statuses": {
+    "complete": 240
+  },
+  "logged_attempts": 240
+}

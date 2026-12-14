@@ -51,11 +51,11 @@ Replay with `python3 -m scripts.check_followup_inputs check` while the evaluatio
 
 ## Practice validation
 
-The [practice validation run](../../results/followup-practice/README.md) exercised the same payload builder, reply parser, retry and resume logic, and export format planned for the follow-up. All 48 practice verdicts were usable and all 24 paired repeats agreed. The separate fresh-pair database still contains only pending questions. See the practice results for the exploratory accuracy comparisons and reproduction instructions.
+The [practice validation run](../../results/followup-practice/README.md) exercised the same payload builder, reply parser, retry and resume logic, and export format planned for the follow-up. All 48 practice verdicts were usable and all 24 paired repeats agreed. Practice used its own database, separate from the fresh-pair run. See the practice results for the exploratory accuracy comparisons and reproduction instructions.
 
 ## Final run handoff
 
-The [launch validation record](launch_validation.json) pins the roster and schedule hashes, the two exact instructions by hash, the Qwen3 checkpoint digest, Ollama version, and expected call counts. The [settings file](settings.json) contains the exact prompt text and response format. The evaluation still has 120 pending requests per pass and zero attempts.
+The [launch validation record](launch_validation.json) pins the roster and schedule hashes, the two exact instructions by hash, the Qwen3 checkpoint digest, Ollama version, and expected call counts. The [settings file](settings.json) contains the exact prompt text and response format. At the handoff, the evaluation had 120 pending requests per pass and zero attempts. See the [completed run and export verification](../../results/followup/README.md).
 
 Run the offline checks from the repository root.
 

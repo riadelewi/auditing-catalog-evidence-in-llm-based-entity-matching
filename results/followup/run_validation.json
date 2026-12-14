@@ -1,0 +1,51 @@
+{
+  "run_id": "followup-evaluation-01",
+  "schedule_sha256": "04d91ba0a539a4a4a6bfb62379b81f034a9c48ee79b3bc92866934351fc718b9",
+  "planned_requests": 240,
+  "prediction_rows_verified": 240,
+  "passes": {
+    "1": {
+      "scheduled": 120,
+      "usable_verdicts": 120,
+      "missing_verdicts": 0,
+      "citation_status": {
+        "valid": 120
+      },
+      "logged_attempts": 120,
+      "retryable_failures": 0,
+      "interrupted_attempts": 0,
+      "attempt_status": {
+        "reply": 120
+      },
+      "api_seconds": 74.367
+    },
+    "2": {
+      "scheduled": 120,
+      "usable_verdicts": 120,
+      "missing_verdicts": 0,
+      "citation_status": {
+        "valid": 120
+      },
+      "logged_attempts": 120,
+      "retryable_failures": 0,
+      "interrupted_attempts": 0,
+      "attempt_status": {
+        "reply": 120
+      },
+      "api_seconds": 77.295
+    }
+  },
+  "repeatability": {
+    "scheduled_counterparts": 120,
+    "usable_in_both": 120,
+    "agree": 120,
+    "disagree": 0,
+    "missing_in_one_or_both": 0
+  },
+  "export_sha256": {
+    "predictions.csv": "199935f964d7d50b9da278ee01c18078f4553cc65308de6321bb120574b8d41c",
+    "attempts.jsonl": "df734b959f37653456ca28e41d1beadd0b1ff2f5d045a206d813e620569b785f",
+    "run_manifest.json": "0be0b54062d64fb0d2b690462e167fa0cf9e0d4d813dee51e06a6ec9b5f9af00",
+    "summary.json": "c63a8bf5a295fb7ab2e154795ed1f2a046ccaeb46b60d75cac599c9af7179739"
+  }
+}
