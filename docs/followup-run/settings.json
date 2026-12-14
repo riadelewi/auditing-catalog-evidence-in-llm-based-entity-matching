@@ -1,0 +1,78 @@
+{
+  "schema_version": 1,
+  "model": {
+    "tag": "qwen3:4b-instruct-2507-q4_K_M",
+    "digest": "0edcdef34593eac1aa2be9c7d06c432dcf81945adca5eca2f27662c18f168ba0",
+    "ollama_version": "0.40.22"
+  },
+  "request_settings": {
+    "model": "qwen3:4b-instruct-2507-q4_K_M",
+    "stream": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "verdict": {
+          "type": "string",
+          "enum": [
+            "Match",
+            "Non-match"
+          ]
+        },
+        "source_ids": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "required": [
+        "verdict",
+        "source_ids"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "seed": 6415,
+      "num_ctx": 4096,
+      "num_predict": 128
+    },
+    "keep_alive": "10m"
+  },
+  "request_timeout_seconds": 45,
+  "prompts": {
+    "approved": {
+      "role": "user",
+      "instruction": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.",
+      "sha256": "c007b4e5a10dc5213cd9f582865f1f03f16bb71cf2746327889b1c75e1003913"
+    },
+    "part_number_first": {
+      "role": "user",
+      "instruction": "Decide whether Listing A and Listing B refer to the same exact product version. Compare the evidence shown in the listings and use the catalog excerpt if one is provided. First, compare any visible manufacturer part or model numbers for Listing A and Listing B, checking the catalog excerpt if provided. Then consider the remaining evidence. An omitted or hidden field means that value is unavailable. Return only a JSON object with two keys. Set `verdict` to `Match` or `Non-match`. Set `source_ids` to the IDs of the displayed sources you relied on, or an empty list if you relied on none.",
+      "sha256": "302d6b0dcc2df96b13711d2fcf9ec461f958e31dfb9da35c72344709de01527e"
+    }
+  },
+  "visible_source_ids_by_condition": {
+    "listings_only": [
+      "A",
+      "B"
+    ],
+    "catalog_brief": [
+      "A",
+      "B",
+      "C"
+    ],
+    "catalog_fuller": [
+      "A",
+      "B",
+      "C"
+    ]
+  },
+  "frozen_inputs_manifest_sha256": "8d1dc4c48d24b754fc7f9daede8d435d62f2a3f40691de1940ddab5772aefdf8",
+  "reference_runs": [
+    "results/practice-pilot/run_manifest.json",
+    "results/heldout/run_manifest.json",
+    "results/practice-missing-number/follow-up/valid-1584-11475.json",
+    "results/practice-missing-number/follow-up/sony-part-number-sony-specifications.json"
+  ]
+}
