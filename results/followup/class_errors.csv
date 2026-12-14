@@ -1,0 +1,13 @@
+pass,prompt_variant,condition,benchmark_class,error_type,scheduled,usable,errors,error_rate_pct,missing,error_screening_ids
+1,approved,listings_only,Match,false_non_match,10,10,7,70.0,0,F-M0015|F-M0016|F-M0019|F-M0021|F-M0022|F-M0023|F-M0024
+1,approved,listings_only,Non-match,false_match,10,10,0,0.0,0,
+1,approved,catalog_brief,Match,false_non_match,10,10,5,50.0,0,F-M0016|F-M0019|F-M0021|F-M0022|F-M0023
+1,approved,catalog_brief,Non-match,false_match,10,10,0,0.0,0,
+1,approved,catalog_fuller,Match,false_non_match,10,10,4,40.0,0,F-M0019|F-M0021|F-M0022|F-M0023
+1,approved,catalog_fuller,Non-match,false_match,10,10,0,0.0,0,
+1,part_number_first,listings_only,Match,false_non_match,10,10,8,80.0,0,F-M0014|F-M0016|F-M0019|F-M0021|F-M0022|F-M0023|F-M0024|F-M0025
+1,part_number_first,listings_only,Non-match,false_match,10,10,0,0.0,0,
+1,part_number_first,catalog_brief,Match,false_non_match,10,10,8,80.0,0,F-M0014|F-M0016|F-M0019|F-M0021|F-M0022|F-M0023|F-M0024|F-M0025
+1,part_number_first,catalog_brief,Non-match,false_match,10,10,0,0.0,0,
+1,part_number_first,catalog_fuller,Match,false_non_match,10,10,5,50.0,0,F-M0016|F-M0019|F-M0021|F-M0022|F-M0023
+1,part_number_first,catalog_fuller,Non-match,false_match,10,10,0,0.0,0,

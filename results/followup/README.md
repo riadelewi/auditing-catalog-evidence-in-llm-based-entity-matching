@@ -11,7 +11,7 @@ The execution check matched every exported request ID, prompt hash, condition, a
 
 ## Headline comparison from pass 1
 
-The [report-ready condition tables](condition_summary.md) give all six accuracies, coverage and citation checks, and repeatability by condition. The [paired outcomes](paired_outcomes.md) show which individual pairs were fixed, harmed, or unchanged for every evidence comparison. The [prompt comparison](prompt_effect.md) measures the effect of changing the prompt with listings alone and compares the two gains from fuller evidence.
+The [report-ready condition tables](condition_summary.md) give all six accuracies, coverage and citation checks, and repeatability by condition. The [paired outcomes](paired_outcomes.md) show which individual pairs were fixed, harmed, or unchanged for every evidence comparison. The [prompt comparison](prompt_effect.md) measures the effect of changing the prompt with listings alone and compares the two gains from fuller evidence. The [error and evidence review](error_review.md) breaks down mistakes by benchmark class and traces examples to the exact model messages.
 
 The [frozen scoring plan](../../docs/followup-run/analysis_plan.md) uses the same pairs with usable brief and fuller answers under both prompts. All 20 qualified.
 
