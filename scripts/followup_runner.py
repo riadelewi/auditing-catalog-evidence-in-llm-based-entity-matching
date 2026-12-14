@@ -79,6 +79,12 @@ def load_storage_plan(run_id):
     return manifest, requests
 
 
+def build_request_payload(row, settings):
+    """Construct the API body using only the pinned settings and model message."""
+    question = json.loads(row["question"])
+    return {**settings, "messages": question["messages"]}
+
+
 def table_names(db):
     return {row["name"] for row in db.execute(
         "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"

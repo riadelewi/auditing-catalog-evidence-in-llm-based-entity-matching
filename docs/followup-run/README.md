@@ -37,3 +37,14 @@ python3 -m scripts.followup_runner export
 The commands are offline. They initialize or check `runs/followup/evaluation.sqlite3` under run ID `followup-evaluation-01` and write provisional exports under `runs/followup/exports/followup-evaluation-01/`. The database and pending exports stay local. The [storage validation record](storage_validation.json) documents the initial 240 pending rows and zero attempts.
 
 The database retains the run and schedule IDs, distinct request ID, pass, pair, prompt variant, evidence condition, visible source IDs, and hash for each exact prompt. The benchmark answer is an analysis field separate from the stored messages. Exports use the same request IDs when joining attempts to questions. Reinitialization checks the existing plan and preserves results and attempts. The offline check verified this using a simulated result in a temporary database and rejected a changed stored prompt hash.
+
+## Stored request input validation
+
+The [offline validation record](request_input_validation.json) covers the exact payloads constructed from the 240 stored questions. It checks 120 paired prompt comparisons, 80 groups of three evidence conditions, and all 120 counterpart requests across the two passes. The checker reads the SQLite database in read-only mode.
+
+- Within each prompt and pair, the listings are identical. The two catalog variants add the expected excerpt, and the fuller excerpt adds only the specifications line.
+- For a given evidence condition, the part-number-first prompt differs from the approved prompt by its saved instruction alone.
+- Only the expected request options and message are sent through the payload builder. Benchmark answers, source verification notes, and designated model-number aliases do not appear in the message content.
+- Both passes have identical prompt text and hashes at each question number. Unlike the prompt content, the request IDs are distinct across passes.
+
+Replay with `python3 -m scripts.check_followup_inputs check` while the evaluation database is in its pre-run state. Temporary negative checks rejected an added benchmark answer and an unexpected catalog excerpt. No model requests were made. Practice testing is the next task.

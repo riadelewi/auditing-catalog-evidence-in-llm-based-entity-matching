@@ -1,0 +1,18 @@
+{
+  "run_id": "followup-evaluation-01",
+  "schedule_id": "followup-01",
+  "schedule_sha256": "04d91ba0a539a4a4a6bfb62379b81f034a9c48ee79b3bc92866934351fc718b9",
+  "request_inputs_checked": 240,
+  "requests_per_pass": {
+    "1": 120,
+    "2": 120
+  },
+  "prompt_wording_comparisons": 120,
+  "three_condition_comparisons": 80,
+  "identical_pass_counterparts": 120,
+  "benchmark_labels_or_provenance_in_model_inputs": 0,
+  "requests_with_unmasked_designated_aliases": 0,
+  "existing_attempts": 0,
+  "model_calls_during_check": 0,
+  "request_payloads_sha256": "410862795458ba376109345bc608fc773f1b46adc267345bf1479f557ba60759"
+}
