@@ -48,3 +48,7 @@ The [offline validation record](request_input_validation.json) covers the exact 
 - Both passes have identical prompt text and hashes at each question number. Unlike the prompt content, the request IDs are distinct across passes.
 
 Replay with `python3 -m scripts.check_followup_inputs check` while the evaluation database is in its pre-run state. Temporary negative checks rejected an added benchmark answer and an unexpected catalog excerpt. No model requests were made. Practice testing is the next task.
+
+## Practice validation
+
+The [practice validation run](../../results/followup-practice/README.md) exercised the same payload builder, reply parser, retry and resume logic, and export format planned for the follow-up. All 48 practice verdicts were usable and all 24 paired repeats agreed. The separate fresh-pair database still contains only pending questions. See the practice results for the exploratory accuracy comparisons and reproduction instructions.

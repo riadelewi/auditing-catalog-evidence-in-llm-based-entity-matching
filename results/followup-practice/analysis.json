@@ -1,0 +1,63 @@
+{
+  "scope": "practice",
+  "pairs": 4,
+  "model_calls": 48,
+  "usable_verdicts": 48,
+  "valid_source_id_lists": 48,
+  "repeat_agreement": {
+    "agree": 24,
+    "comparable": 24
+  },
+  "accuracy_correct_by_condition_pass_1": {
+    "approved": {
+      "listings_only": 3,
+      "catalog_brief": 3,
+      "catalog_fuller": 2
+    },
+    "part_number_first": {
+      "listings_only": 3,
+      "catalog_brief": 2,
+      "catalog_fuller": 3
+    }
+  },
+  "paired_changes_pass_1": {
+    "approved": {
+      "listings_only_to_fuller": {
+        "stayed_right": 2,
+        "stayed_wrong": 1,
+        "harmed": 1
+      },
+      "catalog_brief_to_fuller": {
+        "stayed_right": 2,
+        "stayed_wrong": 1,
+        "harmed": 1
+      }
+    },
+    "part_number_first": {
+      "listings_only_to_fuller": {
+        "stayed_right": 2,
+        "fixed": 1,
+        "harmed": 1
+      },
+      "catalog_brief_to_fuller": {
+        "fixed": 2,
+        "harmed": 1,
+        "stayed_right": 1
+      }
+    }
+  },
+  "brief_to_fuller_net_correct": {
+    "approved": -1,
+    "part_number_first": 1
+  },
+  "simulated_checks": [
+    "valid and empty citation lists",
+    "missing and invalid citations scored separately",
+    "malformed JSON",
+    "temporary failure retry limit",
+    "unretryable API error",
+    "interruption and resume",
+    "traceable exports",
+    "wrong checkpoint rejected before generation"
+  ]
+}

@@ -104,8 +104,9 @@ def initialize(db, reference, plan, port):
         )
 
 
-def run_question(db, port, row, settings):
+def run_question(db, port, row, settings, *, payload_builder=None):
     question = json.loads(row["question"])
+    payload = (payload_builder(row, settings) if payload_builder else {**settings, "messages": question["messages"]})
     identity = (row["pass"], row["number"])
     with db:
         db.execute(
@@ -121,7 +122,7 @@ def run_question(db, port, row, settings):
                 "INSERT INTO attempts (pass, number, started_at, status) VALUES (?, ?, ?, 'started')",
                 (*identity, now()),
             ).lastrowid
-        attempt, retryable = call_once(port, {**settings, "messages": question["messages"]})
+        attempt, retryable = call_once(port, payload)
         reply = attempt.get("reply")
         retry = retryable and retries == 0
         status = "reply" if "reply" in attempt else ("retryable" if retry else "error")
@@ -145,7 +146,7 @@ def run_question(db, port, row, settings):
         retries += 1
 
 
-def run_pass(db, port, pass_no, settings):
+def run_pass(db, port, pass_no, settings, *, payload_builder=None):
     with db:
         retained = db.execute(
             "SELECT count(*) FROM questions WHERE pass=? AND status IN ('complete', 'failed')", (pass_no,),
@@ -159,7 +160,7 @@ def run_pass(db, port, pass_no, settings):
         "SELECT count(*) FROM questions WHERE pass=? AND status != 'unavailable'", (pass_no,),
     ).fetchone()[0]
     for row in pending:
-        verdict = run_question(db, port, row, settings)
+        verdict = run_question(db, port, row, settings, payload_builder=payload_builder)
         print(f"Pass {pass_no} {row['number']}/{total}  {verdict or 'no usable verdict'}", flush=True)
 
 

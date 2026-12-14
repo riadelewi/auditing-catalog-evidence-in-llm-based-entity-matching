@@ -8,12 +8,12 @@ import json
 from pathlib import Path
 import sqlite3
 
-from scripts.compare_practice_models import now, save
+from scripts.compare_practice_models import CALL_TIMEOUT_SECONDS, api, now, save
 from scripts.prepare_benchmark import read_rows
 from scripts.prepare_followup_schedule import (
     COLUMNS, FOLLOWUP, ROOT, SCHEDULE, SETTINGS, check_saved_schedule, require,
 )
-from scripts.practice_pilot import write_csv
+from scripts.practice_pilot import run_pass, write_csv
 
 
 RUN_ID = "followup-evaluation-01"
@@ -121,6 +121,24 @@ def initialize_storage(db, manifest, requests):
             check_storage(db, manifest, requests)
     else:
         check_storage(db, manifest, requests)
+
+
+def execute_passes(db, port, manifest, requests, passes=None):
+    """Send pending questions through the shared request and retry logic."""
+    check_storage(db, manifest, requests)
+    model = manifest["model"]
+    version = api(port, "version")["version"]
+    models = api(port, "tags")["models"]
+    require(model["ollama_version"] == version and any(
+        entry["name"] == model["tag"] and entry["digest"] == model["digest"] for entry in models
+    ), "Local Ollama version or checkpoint differs from the confirmed follow-up settings")
+    require(manifest["settings"]["model"] == model["tag"] and
+            manifest["request_timeout_seconds"] == CALL_TIMEOUT_SECONDS,
+            "The request settings differ from the configured runner")
+    selected_passes = manifest["passes"] if passes is None else passes
+    require(all(number in manifest["passes"] for number in selected_passes), "Unexpected follow-up pass number")
+    for number in selected_passes:
+        run_pass(db, port, number, manifest["settings"], payload_builder=build_request_payload)
 
 
 def export(db, output, manifest, requests):
