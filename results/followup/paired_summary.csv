@@ -1,0 +1,7 @@
+pass,prompt_variant,before_condition,after_condition,scheduled_pairs,eligible_pairs,fixed,harmed,stayed_correct,stayed_wrong,missing,before_correct,after_correct,net_correct,accuracy_change_pp
+1,approved,listings_only,catalog_brief,20,20,2,0,13,5,0,13,15,2,10.0
+1,approved,listings_only,catalog_fuller,20,20,3,0,13,4,0,13,16,3,15.0
+1,approved,catalog_brief,catalog_fuller,20,20,1,0,15,4,0,15,16,1,5.0
+1,part_number_first,listings_only,catalog_brief,20,20,0,0,12,8,0,12,12,0,0.0
+1,part_number_first,listings_only,catalog_fuller,20,20,3,0,12,5,0,12,15,3,15.0
+1,part_number_first,catalog_brief,catalog_fuller,20,20,3,0,12,5,0,12,15,3,15.0

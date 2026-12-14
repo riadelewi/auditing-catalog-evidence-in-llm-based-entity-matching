@@ -1,0 +1,121 @@
+pass,prompt_variant,before_condition,after_condition,pair_id,screening_id,anchor_product,benchmark_label,before_request_id,after_request_id,before_verdict,after_verdict,outcome
+1,approved,listings_only,catalog_brief,test:345:8386,F-M0014,Apple iPad USB wall adapter,Match,followup-01:p1:q001,followup-01:p1:q003,Match,Match,stayed_correct
+1,approved,listings_only,catalog_brief,test:2077:21346,F-N0003,Wintec FileMate Pro USB flash drive,Non-match,followup-01:p1:q007,followup-01:p1:q009,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:1717:17261,F-M0015,TOPS daily attendance record cards,Match,followup-01:p1:q013,followup-01:p1:q015,Non-match,Match,fixed
+1,approved,listings_only,catalog_brief,test:51:16399,F-N0012,Wilson Jones white D-ring view binder,Non-match,followup-01:p1:q019,followup-01:p1:q021,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:781:17483,F-M0016,Ampad brown letter-size file folders,Match,followup-01:p1:q025,followup-01:p1:q027,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_brief,test:720:20978,F-N0013,Sunpak circular polarizing lens filter,Non-match,followup-01:p1:q031,followup-01:p1:q033,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:2186:13583,F-M0018,Sabrent USB-to-dual-PS/2 adapter,Match,followup-01:p1:q037,followup-01:p1:q039,Match,Match,stayed_correct
+1,approved,listings_only,catalog_brief,test:1430:9404,F-N0015,Ten One Design Pogo Sketch capacitive stylus,Non-match,followup-01:p1:q043,followup-01:p1:q045,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:615:17519,F-M0019,TP-Link 24-port Gigabit Ethernet switch,Match,followup-01:p1:q049,followup-01:p1:q051,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_brief,test:2063:3140,F-N0016,Gear Head wireless optical mouse,Non-match,followup-01:p1:q055,followup-01:p1:q057,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:88:3269,F-M0021,Balt/Best-Rite Wheasel adjustable white dry-erase easel,Match,followup-01:p1:q061,followup-01:p1:q063,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_brief,test:2470:14500,F-N0017,LD Products Canon-compatible yellow inkjet cartridge,Non-match,followup-01:p1:q067,followup-01:p1:q069,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:1559:14553,F-M0022,Paper Mate MegaLead mechanical pencil starter set,Match,followup-01:p1:q073,followup-01:p1:q075,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_brief,test:2093:20757,F-N0018,Epson standard-capacity black ink cartridge,Non-match,followup-01:p1:q079,followup-01:p1:q081,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:1010:15003,F-M0023,Griffin iPad screen protector kit,Match,followup-01:p1:q085,followup-01:p1:q087,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_brief,test:296:13803,F-N0019,Belkin black neoprene netbook sleeve,Non-match,followup-01:p1:q091,followup-01:p1:q093,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:1624:5013,F-M0024,HP Color LaserJet image transfer kit,Match,followup-01:p1:q097,followup-01:p1:q099,Non-match,Match,fixed
+1,approved,listings_only,catalog_brief,test:672:3098,F-N0020,HP portable external hard drive,Non-match,followup-01:p1:q103,followup-01:p1:q105,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_brief,test:2441:21373,F-M0025,"Samsung ST65 compact digital camera, Indigo Blue",Match,followup-01:p1:q109,followup-01:p1:q111,Match,Match,stayed_correct
+1,approved,listings_only,catalog_brief,test:896:8080,F-N0021,Transcend StoreJet 25 mobile external hard drive,Non-match,followup-01:p1:q115,followup-01:p1:q117,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:345:8386,F-M0014,Apple iPad USB wall adapter,Match,followup-01:p1:q001,followup-01:p1:q005,Match,Match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:2077:21346,F-N0003,Wintec FileMate Pro USB flash drive,Non-match,followup-01:p1:q007,followup-01:p1:q011,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:1717:17261,F-M0015,TOPS daily attendance record cards,Match,followup-01:p1:q013,followup-01:p1:q017,Non-match,Match,fixed
+1,approved,listings_only,catalog_fuller,test:51:16399,F-N0012,Wilson Jones white D-ring view binder,Non-match,followup-01:p1:q019,followup-01:p1:q023,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:781:17483,F-M0016,Ampad brown letter-size file folders,Match,followup-01:p1:q025,followup-01:p1:q029,Non-match,Match,fixed
+1,approved,listings_only,catalog_fuller,test:720:20978,F-N0013,Sunpak circular polarizing lens filter,Non-match,followup-01:p1:q031,followup-01:p1:q035,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:2186:13583,F-M0018,Sabrent USB-to-dual-PS/2 adapter,Match,followup-01:p1:q037,followup-01:p1:q041,Match,Match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:1430:9404,F-N0015,Ten One Design Pogo Sketch capacitive stylus,Non-match,followup-01:p1:q043,followup-01:p1:q047,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:615:17519,F-M0019,TP-Link 24-port Gigabit Ethernet switch,Match,followup-01:p1:q049,followup-01:p1:q053,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_fuller,test:2063:3140,F-N0016,Gear Head wireless optical mouse,Non-match,followup-01:p1:q055,followup-01:p1:q059,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:88:3269,F-M0021,Balt/Best-Rite Wheasel adjustable white dry-erase easel,Match,followup-01:p1:q061,followup-01:p1:q065,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_fuller,test:2470:14500,F-N0017,LD Products Canon-compatible yellow inkjet cartridge,Non-match,followup-01:p1:q067,followup-01:p1:q071,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:1559:14553,F-M0022,Paper Mate MegaLead mechanical pencil starter set,Match,followup-01:p1:q073,followup-01:p1:q077,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_fuller,test:2093:20757,F-N0018,Epson standard-capacity black ink cartridge,Non-match,followup-01:p1:q079,followup-01:p1:q083,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:1010:15003,F-M0023,Griffin iPad screen protector kit,Match,followup-01:p1:q085,followup-01:p1:q089,Non-match,Non-match,stayed_wrong
+1,approved,listings_only,catalog_fuller,test:296:13803,F-N0019,Belkin black neoprene netbook sleeve,Non-match,followup-01:p1:q091,followup-01:p1:q095,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:1624:5013,F-M0024,HP Color LaserJet image transfer kit,Match,followup-01:p1:q097,followup-01:p1:q101,Non-match,Match,fixed
+1,approved,listings_only,catalog_fuller,test:672:3098,F-N0020,HP portable external hard drive,Non-match,followup-01:p1:q103,followup-01:p1:q107,Non-match,Non-match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:2441:21373,F-M0025,"Samsung ST65 compact digital camera, Indigo Blue",Match,followup-01:p1:q109,followup-01:p1:q113,Match,Match,stayed_correct
+1,approved,listings_only,catalog_fuller,test:896:8080,F-N0021,Transcend StoreJet 25 mobile external hard drive,Non-match,followup-01:p1:q115,followup-01:p1:q119,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:345:8386,F-M0014,Apple iPad USB wall adapter,Match,followup-01:p1:q003,followup-01:p1:q005,Match,Match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:2077:21346,F-N0003,Wintec FileMate Pro USB flash drive,Non-match,followup-01:p1:q009,followup-01:p1:q011,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:1717:17261,F-M0015,TOPS daily attendance record cards,Match,followup-01:p1:q015,followup-01:p1:q017,Match,Match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:51:16399,F-N0012,Wilson Jones white D-ring view binder,Non-match,followup-01:p1:q021,followup-01:p1:q023,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:781:17483,F-M0016,Ampad brown letter-size file folders,Match,followup-01:p1:q027,followup-01:p1:q029,Non-match,Match,fixed
+1,approved,catalog_brief,catalog_fuller,test:720:20978,F-N0013,Sunpak circular polarizing lens filter,Non-match,followup-01:p1:q033,followup-01:p1:q035,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:2186:13583,F-M0018,Sabrent USB-to-dual-PS/2 adapter,Match,followup-01:p1:q039,followup-01:p1:q041,Match,Match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:1430:9404,F-N0015,Ten One Design Pogo Sketch capacitive stylus,Non-match,followup-01:p1:q045,followup-01:p1:q047,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:615:17519,F-M0019,TP-Link 24-port Gigabit Ethernet switch,Match,followup-01:p1:q051,followup-01:p1:q053,Non-match,Non-match,stayed_wrong
+1,approved,catalog_brief,catalog_fuller,test:2063:3140,F-N0016,Gear Head wireless optical mouse,Non-match,followup-01:p1:q057,followup-01:p1:q059,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:88:3269,F-M0021,Balt/Best-Rite Wheasel adjustable white dry-erase easel,Match,followup-01:p1:q063,followup-01:p1:q065,Non-match,Non-match,stayed_wrong
+1,approved,catalog_brief,catalog_fuller,test:2470:14500,F-N0017,LD Products Canon-compatible yellow inkjet cartridge,Non-match,followup-01:p1:q069,followup-01:p1:q071,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:1559:14553,F-M0022,Paper Mate MegaLead mechanical pencil starter set,Match,followup-01:p1:q075,followup-01:p1:q077,Non-match,Non-match,stayed_wrong
+1,approved,catalog_brief,catalog_fuller,test:2093:20757,F-N0018,Epson standard-capacity black ink cartridge,Non-match,followup-01:p1:q081,followup-01:p1:q083,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:1010:15003,F-M0023,Griffin iPad screen protector kit,Match,followup-01:p1:q087,followup-01:p1:q089,Non-match,Non-match,stayed_wrong
+1,approved,catalog_brief,catalog_fuller,test:296:13803,F-N0019,Belkin black neoprene netbook sleeve,Non-match,followup-01:p1:q093,followup-01:p1:q095,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:1624:5013,F-M0024,HP Color LaserJet image transfer kit,Match,followup-01:p1:q099,followup-01:p1:q101,Match,Match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:672:3098,F-N0020,HP portable external hard drive,Non-match,followup-01:p1:q105,followup-01:p1:q107,Non-match,Non-match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:2441:21373,F-M0025,"Samsung ST65 compact digital camera, Indigo Blue",Match,followup-01:p1:q111,followup-01:p1:q113,Match,Match,stayed_correct
+1,approved,catalog_brief,catalog_fuller,test:896:8080,F-N0021,Transcend StoreJet 25 mobile external hard drive,Non-match,followup-01:p1:q117,followup-01:p1:q119,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:345:8386,F-M0014,Apple iPad USB wall adapter,Match,followup-01:p1:q002,followup-01:p1:q004,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:2077:21346,F-N0003,Wintec FileMate Pro USB flash drive,Non-match,followup-01:p1:q008,followup-01:p1:q010,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:1717:17261,F-M0015,TOPS daily attendance record cards,Match,followup-01:p1:q014,followup-01:p1:q016,Match,Match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:51:16399,F-N0012,Wilson Jones white D-ring view binder,Non-match,followup-01:p1:q020,followup-01:p1:q022,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:781:17483,F-M0016,Ampad brown letter-size file folders,Match,followup-01:p1:q026,followup-01:p1:q028,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:720:20978,F-N0013,Sunpak circular polarizing lens filter,Non-match,followup-01:p1:q032,followup-01:p1:q034,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:2186:13583,F-M0018,Sabrent USB-to-dual-PS/2 adapter,Match,followup-01:p1:q038,followup-01:p1:q040,Match,Match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:1430:9404,F-N0015,Ten One Design Pogo Sketch capacitive stylus,Non-match,followup-01:p1:q044,followup-01:p1:q046,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:615:17519,F-M0019,TP-Link 24-port Gigabit Ethernet switch,Match,followup-01:p1:q050,followup-01:p1:q052,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:2063:3140,F-N0016,Gear Head wireless optical mouse,Non-match,followup-01:p1:q056,followup-01:p1:q058,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:88:3269,F-M0021,Balt/Best-Rite Wheasel adjustable white dry-erase easel,Match,followup-01:p1:q062,followup-01:p1:q064,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:2470:14500,F-N0017,LD Products Canon-compatible yellow inkjet cartridge,Non-match,followup-01:p1:q068,followup-01:p1:q070,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:1559:14553,F-M0022,Paper Mate MegaLead mechanical pencil starter set,Match,followup-01:p1:q074,followup-01:p1:q076,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:2093:20757,F-N0018,Epson standard-capacity black ink cartridge,Non-match,followup-01:p1:q080,followup-01:p1:q082,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:1010:15003,F-M0023,Griffin iPad screen protector kit,Match,followup-01:p1:q086,followup-01:p1:q088,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:296:13803,F-N0019,Belkin black neoprene netbook sleeve,Non-match,followup-01:p1:q092,followup-01:p1:q094,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:1624:5013,F-M0024,HP Color LaserJet image transfer kit,Match,followup-01:p1:q098,followup-01:p1:q100,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:672:3098,F-N0020,HP portable external hard drive,Non-match,followup-01:p1:q104,followup-01:p1:q106,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_brief,test:2441:21373,F-M0025,"Samsung ST65 compact digital camera, Indigo Blue",Match,followup-01:p1:q110,followup-01:p1:q112,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_brief,test:896:8080,F-N0021,Transcend StoreJet 25 mobile external hard drive,Non-match,followup-01:p1:q116,followup-01:p1:q118,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:345:8386,F-M0014,Apple iPad USB wall adapter,Match,followup-01:p1:q002,followup-01:p1:q006,Non-match,Match,fixed
+1,part_number_first,listings_only,catalog_fuller,test:2077:21346,F-N0003,Wintec FileMate Pro USB flash drive,Non-match,followup-01:p1:q008,followup-01:p1:q012,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:1717:17261,F-M0015,TOPS daily attendance record cards,Match,followup-01:p1:q014,followup-01:p1:q018,Match,Match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:51:16399,F-N0012,Wilson Jones white D-ring view binder,Non-match,followup-01:p1:q020,followup-01:p1:q024,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:781:17483,F-M0016,Ampad brown letter-size file folders,Match,followup-01:p1:q026,followup-01:p1:q030,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_fuller,test:720:20978,F-N0013,Sunpak circular polarizing lens filter,Non-match,followup-01:p1:q032,followup-01:p1:q036,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:2186:13583,F-M0018,Sabrent USB-to-dual-PS/2 adapter,Match,followup-01:p1:q038,followup-01:p1:q042,Match,Match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:1430:9404,F-N0015,Ten One Design Pogo Sketch capacitive stylus,Non-match,followup-01:p1:q044,followup-01:p1:q048,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:615:17519,F-M0019,TP-Link 24-port Gigabit Ethernet switch,Match,followup-01:p1:q050,followup-01:p1:q054,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_fuller,test:2063:3140,F-N0016,Gear Head wireless optical mouse,Non-match,followup-01:p1:q056,followup-01:p1:q060,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:88:3269,F-M0021,Balt/Best-Rite Wheasel adjustable white dry-erase easel,Match,followup-01:p1:q062,followup-01:p1:q066,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_fuller,test:2470:14500,F-N0017,LD Products Canon-compatible yellow inkjet cartridge,Non-match,followup-01:p1:q068,followup-01:p1:q072,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:1559:14553,F-M0022,Paper Mate MegaLead mechanical pencil starter set,Match,followup-01:p1:q074,followup-01:p1:q078,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_fuller,test:2093:20757,F-N0018,Epson standard-capacity black ink cartridge,Non-match,followup-01:p1:q080,followup-01:p1:q084,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:1010:15003,F-M0023,Griffin iPad screen protector kit,Match,followup-01:p1:q086,followup-01:p1:q090,Non-match,Non-match,stayed_wrong
+1,part_number_first,listings_only,catalog_fuller,test:296:13803,F-N0019,Belkin black neoprene netbook sleeve,Non-match,followup-01:p1:q092,followup-01:p1:q096,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:1624:5013,F-M0024,HP Color LaserJet image transfer kit,Match,followup-01:p1:q098,followup-01:p1:q102,Non-match,Match,fixed
+1,part_number_first,listings_only,catalog_fuller,test:672:3098,F-N0020,HP portable external hard drive,Non-match,followup-01:p1:q104,followup-01:p1:q108,Non-match,Non-match,stayed_correct
+1,part_number_first,listings_only,catalog_fuller,test:2441:21373,F-M0025,"Samsung ST65 compact digital camera, Indigo Blue",Match,followup-01:p1:q110,followup-01:p1:q114,Non-match,Match,fixed
+1,part_number_first,listings_only,catalog_fuller,test:896:8080,F-N0021,Transcend StoreJet 25 mobile external hard drive,Non-match,followup-01:p1:q116,followup-01:p1:q120,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:345:8386,F-M0014,Apple iPad USB wall adapter,Match,followup-01:p1:q004,followup-01:p1:q006,Non-match,Match,fixed
+1,part_number_first,catalog_brief,catalog_fuller,test:2077:21346,F-N0003,Wintec FileMate Pro USB flash drive,Non-match,followup-01:p1:q010,followup-01:p1:q012,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:1717:17261,F-M0015,TOPS daily attendance record cards,Match,followup-01:p1:q016,followup-01:p1:q018,Match,Match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:51:16399,F-N0012,Wilson Jones white D-ring view binder,Non-match,followup-01:p1:q022,followup-01:p1:q024,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:781:17483,F-M0016,Ampad brown letter-size file folders,Match,followup-01:p1:q028,followup-01:p1:q030,Non-match,Non-match,stayed_wrong
+1,part_number_first,catalog_brief,catalog_fuller,test:720:20978,F-N0013,Sunpak circular polarizing lens filter,Non-match,followup-01:p1:q034,followup-01:p1:q036,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:2186:13583,F-M0018,Sabrent USB-to-dual-PS/2 adapter,Match,followup-01:p1:q040,followup-01:p1:q042,Match,Match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:1430:9404,F-N0015,Ten One Design Pogo Sketch capacitive stylus,Non-match,followup-01:p1:q046,followup-01:p1:q048,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:615:17519,F-M0019,TP-Link 24-port Gigabit Ethernet switch,Match,followup-01:p1:q052,followup-01:p1:q054,Non-match,Non-match,stayed_wrong
+1,part_number_first,catalog_brief,catalog_fuller,test:2063:3140,F-N0016,Gear Head wireless optical mouse,Non-match,followup-01:p1:q058,followup-01:p1:q060,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:88:3269,F-M0021,Balt/Best-Rite Wheasel adjustable white dry-erase easel,Match,followup-01:p1:q064,followup-01:p1:q066,Non-match,Non-match,stayed_wrong
+1,part_number_first,catalog_brief,catalog_fuller,test:2470:14500,F-N0017,LD Products Canon-compatible yellow inkjet cartridge,Non-match,followup-01:p1:q070,followup-01:p1:q072,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:1559:14553,F-M0022,Paper Mate MegaLead mechanical pencil starter set,Match,followup-01:p1:q076,followup-01:p1:q078,Non-match,Non-match,stayed_wrong
+1,part_number_first,catalog_brief,catalog_fuller,test:2093:20757,F-N0018,Epson standard-capacity black ink cartridge,Non-match,followup-01:p1:q082,followup-01:p1:q084,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:1010:15003,F-M0023,Griffin iPad screen protector kit,Match,followup-01:p1:q088,followup-01:p1:q090,Non-match,Non-match,stayed_wrong
+1,part_number_first,catalog_brief,catalog_fuller,test:296:13803,F-N0019,Belkin black neoprene netbook sleeve,Non-match,followup-01:p1:q094,followup-01:p1:q096,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:1624:5013,F-M0024,HP Color LaserJet image transfer kit,Match,followup-01:p1:q100,followup-01:p1:q102,Non-match,Match,fixed
+1,part_number_first,catalog_brief,catalog_fuller,test:672:3098,F-N0020,HP portable external hard drive,Non-match,followup-01:p1:q106,followup-01:p1:q108,Non-match,Non-match,stayed_correct
+1,part_number_first,catalog_brief,catalog_fuller,test:2441:21373,F-M0025,"Samsung ST65 compact digital camera, Indigo Blue",Match,followup-01:p1:q112,followup-01:p1:q114,Non-match,Match,fixed
+1,part_number_first,catalog_brief,catalog_fuller,test:896:8080,F-N0021,Transcend StoreJet 25 mobile external hard drive,Non-match,followup-01:p1:q118,followup-01:p1:q120,Non-match,Non-match,stayed_correct
