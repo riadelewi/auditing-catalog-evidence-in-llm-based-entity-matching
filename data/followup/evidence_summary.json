@@ -1,0 +1,19 @@
+{
+  "pairs": 20,
+  "conditions": {
+    "listings_only": 20,
+    "catalog_brief": 20,
+    "catalog_fuller": 20
+  },
+  "added_details": 36,
+  "input_sha256": {
+    "pairs.csv": "49786e2e25afb3590b0a28078bce30357cfcd3d79298b76c8e8ed1b489369072",
+    "source_verification.jsonl": "3095f0f14061405322b0ede9efc0e93fb11444f4f756d02c2a88d76ac9ff8040",
+    "excerpt_content.jsonl": "4d386ea6c9276a997441e1e899ff099ff8952138bb5886683651f0e8a1fd05bf",
+    "masked_listings.jsonl": "31b0fd425c71690f5ce0b6191caab97d80f6af6fb8c86ce969112fb042c15e70"
+  },
+  "output_sha256": {
+    "evidence.jsonl": "a1ba273806750b1237d81119f4f27f0a5554c14023c595609d06cc5ca200c090",
+    "evidence_conditions.jsonl": "83840071ae5db39f5658f031aca58e1d6bed3aa00bc8ac709270843126214edf"
+  }
+}
