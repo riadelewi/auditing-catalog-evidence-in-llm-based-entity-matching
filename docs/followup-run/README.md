@@ -79,7 +79,7 @@ Check the installed version and checkpoint digest without generating replies.
 python3 -m scripts.followup_runner preflight --port 11467
 ```
 
-After the comparison rules are recorded in Task 3.1, the following commands run the two fresh-pair passes and export the results.
+The [frozen scoring and comparison plan](analysis_plan.md) specifies how to assess the primary hypothesis, compare each prompt to its listings-only baseline, and handle failures. The following commands run the two fresh-pair passes and export the results.
 
 ```sh
 python3 -m scripts.followup_runner run --port 11467
