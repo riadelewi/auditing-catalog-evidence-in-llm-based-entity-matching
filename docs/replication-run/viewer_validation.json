@@ -1,0 +1,16 @@
+{
+  "status": "passed",
+  "pairs": 210,
+  "saved_verdicts_checked": 2520,
+  "featured_pairs": [
+    "test:1147:16211",
+    "test:2126:17202",
+    "test:819:10176"
+  ],
+  "featured_evidence_selections_checked": 18,
+  "prior_studies_checked": [
+    "Original held-out evaluation",
+    "Sony practice case",
+    "Fresh follow-up evaluation"
+  ]
+}

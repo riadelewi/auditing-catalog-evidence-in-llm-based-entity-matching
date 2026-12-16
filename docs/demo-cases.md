@@ -1,6 +1,22 @@
-# Three use cases for the catalog evidence demo
+# Catalog evidence demo
 
 Open the [local results viewer](http://127.0.0.1:8501) using the [launch instructions](../README.md#open-the-local-results-viewer). Choose the study and product pair given for each use case. Use **Inspect evidence for** to see the inputs for a condition. The table below the evidence shows both saved verdicts and the source IDs Qwen reported.
+
+## Featured cases from the 210-pair replication
+
+Select **210-pair replication** and **Featured cases**. For each pair, switch **Inspect evidence for** between **Brief catalog** and **Fuller catalog** under the same prompt. The table shows listings-only results as well as both saved passes. Select **All 210 pairs** to browse the full roster by product or screening ID.
+
+| Featured case | Pair and benchmark | What to show |
+| --- | --- | --- |
+| Quality Park mailers | F-N0203, `test:1147:16211`, Non-match | The fuller passage gives dimensions of 11 × 13 × 2 inches. The other listing describes 13 × 16 × 2 inches. Both prompts switch from Match to Non-match. |
+| PNY memory cards | F-N0771, `test:2126:17202`, Non-match | The fuller passage repeats the first card's Class 4 rating. The other card is Class 2. Both prompts switch from Non-match to Match. |
+| RCA portable DVD players | F-N0264, `test:819:10176`, Non-match | The fuller passage gives a 9-inch screen. The other player has a 7-inch screen. The original prompt switches from Match to Non-match. Part numbers first switches from Non-match to Match. |
+
+These cases are drawn from `uniform-mask-replication-01`. The verdicts shown above repeated in both passes. [Saved pair review](../results/replication/uniform-mask-replication-01/pair_review.csv)
+
+With Ollama stopped, the viewer check verified the displayed input hashes against all 2,520 saved verdicts, exercised all six evidence and prompt selections for each featured case, and opened the full roster and the three earlier studies. Reproduce it with `.venv/bin/python -m scripts.check_replication_viewer`. [Saved validation](replication-run/viewer_validation.json)
+
+## Earlier demo cases
 
 ## 1. Fuller evidence recovers a missed match for the Apple adapter
 

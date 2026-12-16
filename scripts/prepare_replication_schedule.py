@@ -45,6 +45,14 @@ def load_inputs():
     return roster, sources, inputs
 
 
+def render_evidence_body(item, condition):
+    listings = "\n\n".join(format_listing(letter, item[side], None)
+                            for letter, side in (("A", "left"), ("B", "right")))
+    if condition == "listings_only":
+        return listings, ["A", "B"]
+    return listings + "\n\n" + CATALOG_HEADER + item[condition], ["A", "B", "C"]
+
+
 def render_payloads():
     roster, sources, inputs = load_inputs()
     settings = json.loads(SETTINGS.read_text(encoding="utf-8"))
@@ -71,14 +79,10 @@ def render_payloads():
         require(item["catalog_brief"] == brief and
                 item["catalog_fuller"] == brief + "\nSpecifications: " + source["detail"],
                 f"Catalog variants differ from the frozen source record in {pair_id}")
-        listings = "\n\n".join(format_listing(letter, item[side], None)
-                                for letter, side in (("A", "left"), ("B", "right")))
         aliases = {normalize(alias) for side in ("left", "right")
                    for alias in source[side + "_aliases"].split("|")}
         for condition in CONDITIONS:
-            excerpt = item.get(condition)
-            body = listings if excerpt is None else listings + "\n\n" + CATALOG_HEADER + excerpt
-            visible = ["A", "B"] if excerpt is None else ["A", "B", "C"]
+            body, visible = render_evidence_body(item, condition)
             normalized_body = normalize(body)
             require(not any(alias in normalized_body for alias in aliases),
                     f"A masked identifier survived in {pair_id} / {condition}")

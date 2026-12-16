@@ -6,12 +6,13 @@ import json
 import streamlit as st
 
 from scripts.viewer_records import (
-    CONDITIONS, FOLLOW_UP, HELD_OUT, PROMPTS, SONY,
-    compare_passes, load_evaluation, load_sony, saved_inputs,
+    CONDITIONS, FOLLOW_UP, HELD_OUT, PROMPTS, REPLICATION, REPLICATION_CASES, REPLICATION_CONDITIONS, SONY,
+    compare_passes, load_evaluation, load_replication, load_sony, saved_inputs,
 )
 
 
 DEFAULT_INPUTS = {
+    REPLICATION: ("approved", "catalog_fuller", ""),
     HELD_OUT: ("approved", "verified_catalog", "hidden"),
     SONY: ("part_number_first", "catalog_number_hidden", "Fuller"),
     FOLLOW_UP: ("part_number_first", "catalog_fuller", ""),
@@ -91,7 +92,7 @@ def render_evidence(study, pair_id, record, comparisons):
     options = list(comparisons)
     default = DEFAULT_INPUTS[study]
     selected = st.selectbox("Inspect evidence for", options, index=options.index(default) if default in options else 0,
-                            format_func=lambda key: comparison_label(key, study))
+                            format_func=lambda key: comparison_label(key, study), key=f"evidence:{study}:{pair_id}")
     passes = comparisons[selected]
     left, right, excerpt, source, note, target = saved_inputs(study, pair_id, record, selected, passes)
     column_a, column_b, catalog = st.columns([1, 1, 1.25], gap="medium")
@@ -111,6 +112,8 @@ def render_evidence(study, pair_id, record, comparisons):
         if excerpt or note:
             st.link_button(source["publisher"], source["url"])
             st.caption(source.get("locator") or source["identity_locator"])
+            if source.get("verified_url") and source["verified_url"] != source["url"]:
+                st.link_button("Corroborating catalog source", source["verified_url"])
         if note:
             st.write(note)
 
@@ -119,17 +122,46 @@ def main():
     st.set_page_config(page_title="Catalog Evidence Audit", layout="wide")
     st.title("Catalog Evidence Audit")
     study_column, pair_column = st.columns([1, 2], gap="medium")
-    study = study_column.selectbox("Study", [HELD_OUT, SONY, FOLLOW_UP])
+    study = study_column.selectbox("Study", [REPLICATION, HELD_OUT, SONY, FOLLOW_UP])
     try:
-        pairs = load_sony() if study == SONY else load_evaluation(study)
-        pair_id = pair_column.selectbox("Product pair", list(pairs),
-                                       format_func=lambda key: f"{pairs[key][0]} ({key})")
+        if study == REPLICATION:
+            pairs = load_replication()
+            scope = pair_column.radio("Browse replication", ["Featured cases", f"All {len(pairs)} pairs"],
+                                      horizontal=True)
+            featured = scope == "Featured cases"
+            options = list(REPLICATION_CASES) if featured else list(pairs)
+
+            def replication_label(pair_id):
+                if featured:
+                    effect, name, _ = REPLICATION_CASES[pair_id]
+                    return f"{effect} · {name}"
+                product, record, _ = pairs[pair_id]
+                return f"{product} ({record['screening_id']})"
+
+            pair_id = pair_column.selectbox("Product pair", options, format_func=replication_label,
+                                           key=f"replication-pair:{scope}")
+        else:
+            pairs = load_sony() if study == SONY else load_evaluation(study)
+            pair_id = pair_column.selectbox("Product pair", list(pairs),
+                                           format_func=lambda key: f"{pairs[key][0]} ({key})", key=f"pair:{study}")
         product, record, results = pairs[pair_id]
         answer, = set(row["known_answer"] for row in results)
         st.header(product)
-        st.caption(f"{study} · {pair_id}")
+        if study == REPLICATION:
+            st.caption(f"{record['screening_id']} · {pair_id} · Run {results[0]['run_id']}")
+            if pair_id in REPLICATION_CASES:
+                effect, _, explanation = REPLICATION_CASES[pair_id]
+                st.markdown(f"**{effect}**")
+                st.write(explanation)
+        else:
+            st.caption(f"{study} · {pair_id}")
         st.badge(f"Benchmark answer · {answer}", color="blue")
         comparisons = compare_passes(results)
+        if study == REPLICATION:
+            comparisons = dict(sorted(comparisons.items(), key=lambda item: (
+                list(PROMPTS).index(item[0][0]),
+                REPLICATION_CONDITIONS.index(item[0][1]),
+            )))
         render_evidence(study, pair_id, record, comparisons)
         st.subheader("Saved verdicts")
         st.caption("Cited IDs are the sources Qwen reported in each reply.")

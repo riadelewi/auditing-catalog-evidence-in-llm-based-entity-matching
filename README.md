@@ -1,6 +1,6 @@
 # Auditing Catalog Evidence in LLM-Based Entity Matching
 
-This repository is for the experiment code, results viewer, and report. The project checks whether a language model uses catalog evidence when deciding if two store listings describe the same product. The study uses the DeepMatcher Structured Walmart–Amazon benchmark. The target is eight practice pairs and 20 held-out pairs.
+This repository is for the experiment code, results viewer, and report. The project checks whether a language model uses catalog evidence when deciding if two store listings describe the same product. The study uses the DeepMatcher Structured Walmart–Amazon benchmark. The project includes practice, an initial held-out evaluation, and a 210-pair replication.
 
 ## Prepare the benchmark
 
@@ -72,11 +72,11 @@ Launch the viewer from the same directory.
 .venv/bin/python -m streamlit run viewer.py --server.address 127.0.0.1 --browser.gatherUsageStats false
 ```
 
-Open [the local viewer](http://127.0.0.1:8501) and choose a study and product pair. The page reads the committed [original evaluation](results/heldout/predictions.csv), [Sony practice runs](results/practice-missing-number/follow-up/README.md#sony-case-with-fuller-evidence), and [fresh follow-up](results/followup/predictions.csv). Ollama can stay off. The original evaluation includes rows for unavailable sibling edits, shown as **Unavailable**.
+Open [the local viewer](http://127.0.0.1:8501). The default study is the [210-pair replication](docs/replication-run/README.md#results-and-pair-review). Start with a featured case or select **All 210 pairs** to browse the full roster. Use the study picker for the earlier runs. The page reads the committed [original evaluation](results/heldout/predictions.csv), [Sony practice runs](results/practice-missing-number/follow-up/README.md#sony-case-with-fuller-evidence), and [fresh follow-up](results/followup/predictions.csv). Ollama can stay off. The original evaluation includes rows for unavailable sibling edits, shown as **Unavailable**.
 
 Use **Inspect evidence for** to switch between the exact listing and excerpt variants for the selected pair. Catalog links give the provenance of the excerpt. The results table shows both saved verdicts and each pass's reported source IDs side by side. The original evaluation uses a [snapshot of the 20 listing pairs](data/heldout/viewer_listings.jsonl) verified against all 276 logged prompts. The viewer uses the files in the repository.
 
-The [three demo use cases](docs/demo-cases.md) give the pair IDs, viewer steps, and verified verdicts for each comparison.
+The [demo walkthrough](docs/demo-cases.md) gives pair IDs, viewer steps, and verified verdicts for the three featured cases and the earlier examples.
 
 ## Catalog search and validity checks
 
