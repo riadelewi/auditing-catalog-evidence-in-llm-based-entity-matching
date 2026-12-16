@@ -1,100 +1,140 @@
 """Browse saved entity-matching verdicts without a model server."""
 
-from collections import defaultdict
+from html import escape
 import json
-from pathlib import Path
 
 import streamlit as st
 
-from scripts.prepare_benchmark import read_rows
-from scripts.prepare_followup_evidence import load_index
+from scripts.viewer_records import (
+    CONDITIONS, FOLLOW_UP, HELD_OUT, PROMPTS, SONY,
+    compare_passes, load_evaluation, load_sony, saved_inputs,
+)
 
 
-ROOT = Path(__file__).resolve().parent
-HELD_OUT = "Original held-out evaluation"
-SONY = "Sony practice case"
-FOLLOW_UP = "Fresh follow-up evaluation"
-EVALUATIONS = {
-    HELD_OUT: ("heldout", "evidence.jsonl", "product"),
-    FOLLOW_UP: ("followup", "source_verification.jsonl", "product_identity"),
-}
-SONY_RECORDS = {
-    ("approved", "Brief"): "valid-1584-11475.json",
-    ("approved", "Fuller"): "sony-approved-sony-specifications.json",
-    ("part_number_first", "Brief"): "sony-part-number-original.json",
-    ("part_number_first", "Fuller"): "sony-part-number-sony-specifications.json",
-}
-PROMPTS = {"approved": "Original", "part_number_first": "Part numbers first"}
-CONDITIONS = {
-    "records_only": "Listings only",
-    "listings_only": "Listings only",
-    "catalog_number_hidden": "Catalog number hidden",
-    "verified_catalog": "Verified catalog",
-    "edited_catalog": "Sibling number substituted",
-    "catalog_brief": "Brief catalog",
-    "catalog_fuller": "Fuller catalog",
+DEFAULT_INPUTS = {
+    HELD_OUT: ("approved", "verified_catalog", "hidden"),
+    SONY: ("part_number_first", "catalog_number_hidden", "Fuller"),
+    FOLLOW_UP: ("part_number_first", "catalog_fuller", ""),
 }
 
 
-def load_evaluation(study):
-    folder, evidence_file, title_field = EVALUATIONS[study]
-    evidence = load_index(ROOT / "data" / folder / evidence_file, "pair_id")
-    required = {"pair_id", "pass", "condition", "status", "verdict"}
-    required.add("field_state" if study == HELD_OUT else "prompt_variant")
-    predictions = read_rows(ROOT / "results" / folder / "predictions.csv", required)
-
-    rows = defaultdict(list)
-    for prediction in predictions:
-        rows[prediction["pair_id"]].append(prediction)
-    if rows.keys() != evidence.keys():
-        raise ValueError(f"{study} has different pair IDs in its evidence and predictions.")
-    return {pair_id: (evidence[pair_id][title_field], results) for pair_id, results in rows.items()}
-
-
-def load_sony():
-    folder = ROOT / "results/practice-missing-number/follow-up"
-    rows = defaultdict(list)
-    titles = {}
-    for (prompt, excerpt), filename in SONY_RECORDS.items():
-        record = json.loads((folder / filename).read_text(encoding="utf-8"))
-        pair_id = record["pair_id"]
-        titles[pair_id] = record["product"]
-        rows[pair_id].extend({**row, "prompt_variant": prompt, "excerpt_setup": excerpt}
-                             for row in record["results"])
-    return {pair_id: (titles[pair_id], results) for pair_id, results in rows.items()}
+def describe_pass(row):
+    if row is None:
+        return "Missing pass", "—"
+    if row.get("status") == "unavailable":
+        return "Unavailable", "—"
+    ids = row["source_ids"]
+    ids = json.loads(ids) if isinstance(ids, str) and ids else ids
+    status = row["citation_status"]
+    if status == "valid":
+        citations = ", ".join(ids)
+    elif status == "valid_empty":
+        citations = "None cited"
+    elif ids:
+        citations = f"{', '.join(map(str, ids))} ({status})"
+    else:
+        citations = "—" if status == "request_failed" else status.replace("_", " ").capitalize()
+    return row["verdict"] or "No valid answer", citations
 
 
-def verdict_table(results, study):
+def verdict_table(comparisons, study):
     table = []
-    for result in results:
-        row = {"Pass": int(result["pass"])}
+    for (prompt, condition, setup), passes in comparisons.items():
+        row = {"Prompt": PROMPTS[prompt], "Evidence": CONDITIONS[condition]}
         if study == HELD_OUT:
-            row["Listing field"] = result["field_state"].capitalize()
+            row["Listing field"] = setup.capitalize()
+        elif study == SONY:
+            row["Catalog setup"] = setup
+        first, first_ids = describe_pass(passes.get(1))
+        second, second_ids = describe_pass(passes.get(2))
+        if first == second == "Unavailable":
+            comparison = "Unavailable"
+        elif {first, second} <= {"Match", "Non-match"}:
+            comparison = "Agree" if first == second else "Disagree"
         else:
-            row["Prompt"] = PROMPTS[result["prompt_variant"]]
-        if study == SONY:
-            row["Catalog setup"] = result["excerpt_setup"]
-        row["Evidence"] = CONDITIONS[result["condition"]]
-        row["Saved verdict"] = result["verdict"] or (
-            "Unavailable" if result.get("status") == "unavailable" else "No valid answer"
-        )
+            comparison = "Incomplete"
+        row.update({
+            "Pass 1": first, "Cited IDs 1": first_ids, "Pass 2": second, "Cited IDs 2": second_ids,
+            "Pass check": comparison,
+        })
         table.append(row)
     return table
+
+
+def comparison_label(comparison, study):
+    prompt, condition, setup = comparison
+    label = f"{PROMPTS[prompt]} · {CONDITIONS[condition]}"
+    if study == HELD_OUT:
+        label += f" · Listing field {setup}"
+    elif study == SONY:
+        label += f" · {setup} catalog setup"
+    return label
+
+
+def render_listing(listing, content, selected_field):
+    st.subheader(f"Listing {listing} [{listing}]")
+    entries = []
+    for line in content.splitlines():
+        title, _, value = line.partition(": ")
+        if title == "Model number" and selected_field:
+            title += " (selected field)"
+        shown = escape(value).replace("[hidden]", "<strong>[hidden]</strong>") if value else "—"
+        entries.append(f"<dt>{escape(title)}</dt><dd>{shown}</dd>")
+    st.html(
+        '<dl style="display:grid;grid-template-columns:minmax(5rem,0.75fr) minmax(0,1.25fr);'
+        'gap:0.35rem 0.65rem;margin:0;overflow-wrap:anywhere">'
+        + "".join(entries) + "</dl>"
+    )
+
+
+def render_evidence(study, pair_id, record, comparisons):
+    options = list(comparisons)
+    default = DEFAULT_INPUTS[study]
+    selected = st.selectbox("Inspect evidence for", options, index=options.index(default) if default in options else 0,
+                            format_func=lambda key: comparison_label(key, study))
+    passes = comparisons[selected]
+    left, right, excerpt, source, note, target = saved_inputs(study, pair_id, record, selected, passes)
+    column_a, column_b, catalog = st.columns([1, 1, 1.25], gap="medium")
+    for column, letter, listing in ((column_a, "A", left), (column_b, "B", right)):
+        with column, st.container(border=True):
+            render_listing(letter, listing, target == letter)
+    with catalog, st.container(border=True):
+        st.subheader("Catalog excerpt [C]")
+        if excerpt:
+            if selected[1] == "edited_catalog":
+                st.badge("Edited for the experiment", color="orange")
+            st.text(excerpt)
+        elif note:
+            st.warning("Unavailable. This condition was skipped.")
+        else:
+            st.caption("Listings only. This prompt contained sources A and B.")
+        if excerpt or note:
+            st.link_button(source["publisher"], source["url"])
+            st.caption(source.get("locator") or source["identity_locator"])
+        if note:
+            st.write(note)
 
 
 def main():
     st.set_page_config(page_title="Catalog Evidence Audit", layout="wide")
     st.title("Catalog Evidence Audit")
-    study = st.selectbox("Study", [HELD_OUT, SONY, FOLLOW_UP])
+    study_column, pair_column = st.columns([1, 2], gap="medium")
+    study = study_column.selectbox("Study", [HELD_OUT, SONY, FOLLOW_UP])
     try:
         pairs = load_sony() if study == SONY else load_evaluation(study)
-        pair_id = st.selectbox("Product pair", list(pairs),
-                               format_func=lambda key: f"{pairs[key][0]} ({key})")
-        product, results = pairs[pair_id]
+        pair_id = pair_column.selectbox("Product pair", list(pairs),
+                                       format_func=lambda key: f"{pairs[key][0]} ({key})")
+        product, record, results = pairs[pair_id]
+        answer, = set(row["known_answer"] for row in results)
         st.header(product)
         st.caption(f"{study} · {pair_id}")
-        st.dataframe(verdict_table(results, study), hide_index=True, width="stretch")
-    except (OSError, ValueError, KeyError) as error:
+        st.badge(f"Benchmark answer · {answer}", color="blue")
+        comparisons = compare_passes(results)
+        render_evidence(study, pair_id, record, comparisons)
+        st.subheader("Saved verdicts")
+        st.caption("Cited IDs are the sources Qwen reported in each reply.")
+        st.dataframe(verdict_table(comparisons, study), hide_index=True, width="stretch")
+    except (OSError, ValueError, KeyError, StopIteration) as error:
         st.error(f"Could not load saved results. {error}")
 
 
