@@ -83,3 +83,5 @@ The [three demo use cases](docs/demo-cases.md) give the pair IDs, viewer steps, 
 After benchmark setup, run `python3 -m scripts.benchmark_matching` from the repository root. It verifies the input files, selects a title similarity threshold on validation data, scores the full labeled test split, searches both catalogs, and computes paired and mask diagnostics from saved follow-up results. The script uses the Python standard library and runs offline. [Results](results/matching_diagnostics.json) and [interpretation](docs/findings.md#post-hoc-checks-on-scale-and-validity).
 
 [Uniform masking pilot](data/uniform_masks/README.md) documents the revised inputs and the mask-placement diagnostic for Task 4.5.1.
+
+[Replication sample size and assumptions](docs/replication-plan.md) covers Task 4.5.2.
