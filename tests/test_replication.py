@@ -19,6 +19,11 @@ class ReplicationTests(unittest.TestCase):
         self.assertEqual(audit["unique_listings"], {"left": 210, "right": 210})
         self.assertEqual(audit["unique_source_codes"], 210)
         self.assertEqual(audit["distinct_source_urls"], 210)
+        self.assertEqual(audit["page_check"], {"page_text": 210})
+        with (OUT / "page_checks.csv").open() as file:
+            for row in csv.DictReader(file):
+                self.assertEqual(row["review"] == "alternate_page",
+                                 row["url"] != row["verified_url"])
 
     def test_inputs(self):
         with (OUT / "sources.csv").open() as file:

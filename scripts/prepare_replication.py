@@ -132,11 +132,14 @@ def build():
         raise ValueError("Update page checks for the chosen roster")
     for source in sources:
         check = checks[source["screening_id"]]
-        if check["status"] == "page_text" and normalize(check["page_code"]) != normalize(source["identifier"]):
+        if (check["status"] != "page_text"
+                or not check["verified_url"].startswith(("https://", "http://"))
+                or normalize(check["page_code"]) != normalize(source["identifier"])):
             raise ValueError("Unexpected code from page text")
         if check["url"] != source["url"] or check["identifier"] != source["identifier"]:
             raise ValueError("Source changed since page check")
     audit = {
+        "verification_route": dict(Counter(r["review"] for r in checks.values())),
         "page_check": dict(Counter(r["status"] for r in checks.values())),
         "screening": dict(Counter(r["status"] for r in log)),
         "class_counts": dict(Counter(r["label"] for r in roster)),
