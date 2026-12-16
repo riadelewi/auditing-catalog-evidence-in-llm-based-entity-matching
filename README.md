@@ -56,3 +56,20 @@ The [follow-up screening log](data/followup/README.md) records the seeded candid
 ## Findings
 
 The [findings draft](docs/findings.md) brings together the original held-out evaluation, the exploratory Sony practice case, and the fresh follow-up. It links each comparison to the saved predictions and analysis.
+
+## Open the local results viewer
+
+Use Python 3.11 or newer. Set up the viewer once from the repository root.
+
+```sh
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements-viewer.txt
+```
+
+Launch the viewer from the same directory.
+
+```sh
+.venv/bin/python -m streamlit run viewer.py --server.address 127.0.0.1 --browser.gatherUsageStats false
+```
+
+Open [the local viewer](http://127.0.0.1:8501) and choose a study and product pair. The page reads the committed [original evaluation](results/heldout/predictions.csv), [Sony practice runs](results/practice-missing-number/follow-up/README.md#sony-case-with-fuller-evidence), and [fresh follow-up](results/followup/predictions.csv). Ollama can stay off. The original evaluation includes rows for unavailable sibling edits, shown as **Unavailable**.
