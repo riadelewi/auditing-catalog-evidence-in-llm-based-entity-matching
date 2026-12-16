@@ -175,11 +175,11 @@ def export(db, output, manifest, requests):
     })
 
 
-def main():
+def main(*, plan_loader=load_storage_plan, database=DATABASE, run_id=RUN_ID, exports=EXPORTS):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("action", choices=("init", "check", "preflight", "run", "export"))
-    parser.add_argument("--database", type=Path, default=DATABASE)
-    parser.add_argument("--run-id", default=RUN_ID)
+    parser.add_argument("--database", type=Path, default=database)
+    parser.add_argument("--run-id", default=run_id)
     parser.add_argument("--port", type=int, default=11434)
     parser.add_argument("--pass-number", type=int, choices=(1, 2), help="Run only the given pass")
     args = parser.parse_args()
@@ -188,7 +188,7 @@ def main():
     try:
         require(args.run_id == Path(args.run_id).name and args.run_id not in ("", ".", ".."),
                 "Run ID is not a valid directory name")
-        manifest, requests = load_storage_plan(args.run_id)
+        manifest, requests = plan_loader(args.run_id)
         if args.action == "init":
             args.database.parent.mkdir(parents=True, exist_ok=True)
         with args.database.with_suffix(".lock").open("a") as lock:
@@ -207,7 +207,7 @@ def main():
                     execute_passes(db, args.port, manifest, requests, passes)
                 elif args.action == "export":
                     # Keep separate exports for a separately identified run.
-                    export(db, EXPORTS / args.run_id, manifest, requests)
+                    export(db, exports / args.run_id, manifest, requests)
                 else:
                     check_storage(db, manifest, requests)
                 attempts = db.execute("SELECT count(*) FROM attempts").fetchone()[0]

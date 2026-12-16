@@ -1,0 +1,25 @@
+{
+  "schedule_sha256": "0256fb481f15703e18ea8873be3a6db0906bbe997ccd06bbf58b0275fe706ee1",
+  "scheduled_requests": 2520,
+  "test_transport": "local HTTP server with scripted Ollama-compatible responses",
+  "real_model_calls": 0,
+  "forced_process_stops": 2,
+  "after_first_stop": {
+    "complete": 1,
+    "pending": 2519
+  },
+  "after_resume_and_second_stop": {
+    "complete": 2,
+    "pending": 2518
+  },
+  "test_server_request_order": [
+    1,
+    2,
+    2,
+    3
+  ],
+  "completed_results_preserved": 1,
+  "interrupted_attempts_recovered": 1,
+  "pass_2_requests_sent": 0,
+  "status": "passed"
+}
