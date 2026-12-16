@@ -75,3 +75,5 @@ Launch the viewer from the same directory.
 Open [the local viewer](http://127.0.0.1:8501) and choose a study and product pair. The page reads the committed [original evaluation](results/heldout/predictions.csv), [Sony practice runs](results/practice-missing-number/follow-up/README.md#sony-case-with-fuller-evidence), and [fresh follow-up](results/followup/predictions.csv). Ollama can stay off. The original evaluation includes rows for unavailable sibling edits, shown as **Unavailable**.
 
 Use **Inspect evidence for** to switch between the exact listing and excerpt variants for the selected pair. Catalog links give the provenance of the excerpt. The results table shows both saved verdicts and each pass's reported source IDs side by side. The original evaluation uses a [snapshot of the 20 listing pairs](data/heldout/viewer_listings.jsonl) verified against all 276 logged prompts. The viewer uses the files in the repository.
+
+The [three demo use cases](docs/demo-cases.md) give the pair IDs, viewer steps, and verified verdicts for each comparison.
