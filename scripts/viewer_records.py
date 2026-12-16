@@ -1,6 +1,7 @@
 """Browse saved entity-matching verdicts without a model server."""
 
 from collections import defaultdict
+from functools import lru_cache
 from hashlib import sha256
 import json
 from pathlib import Path
@@ -36,15 +37,28 @@ CONDITIONS = {
 }
 
 
+def file_version(path):
+    stat = path.stat()
+    return path, stat.st_ino, stat.st_mtime_ns, stat.st_size
+
+
 def load_evaluation(study):
-    folder, evidence_file, title_field = EVALUATIONS[study]
-    evidence = load_index(ROOT / "data" / folder / evidence_file, "pair_id")
+    folder, evidence_file, _ = EVALUATIONS[study]
+    evidence = ROOT / "data" / folder / evidence_file
+    predictions = ROOT / "results" / folder / "predictions.csv"
+    return _evaluation(study, file_version(evidence), file_version(predictions))
+
+
+@lru_cache(maxsize=2)
+def _evaluation(study, evidence_version, prediction_version):
+    title_field = EVALUATIONS[study][2]
+    evidence = load_index(evidence_version[0], "pair_id")
     required = {
         "pair_id", "pass", "condition", "status", "verdict", "source_ids", "citation_status",
         "known_answer", "prompt_sha256",
     }
     required.add("field_state" if study == HELD_OUT else "prompt_variant")
-    predictions = read_rows(ROOT / "results" / folder / "predictions.csv", required)
+    predictions = read_rows(prediction_version[0], required)
 
     rows = defaultdict(list)
     for prediction in predictions:
@@ -86,6 +100,24 @@ def compare_passes(results):
     return comparisons
 
 
+@lru_cache(maxsize=1)
+def _preview_index(version):
+    previews = {}
+    with version[0].open(encoding="utf-8") as handle:
+        for row in map(json.loads, handle):
+            key = (row["pair_id"], row["prompt_variant"], row["condition"])
+            if key in previews:
+                raise ValueError(f"Duplicate preview for {key}")
+            previews[key] = row
+    return previews
+
+
+@lru_cache(maxsize=1)
+def _heldout_inputs(roster_version, listings_version):
+    pairs = index_rows(read_rows(roster_version[0], {"pair_id"}), "pair_id", "pairs.csv")
+    return pairs, load_index(listings_version[0], "pair_id")
+
+
 def saved_inputs(study, pair_id, record, comparison, passes):
     prompt, condition, setup = comparison
     unavailable = all(row.get("status") == "unavailable" for row in passes.values())
@@ -93,9 +125,9 @@ def saved_inputs(study, pair_id, record, comparison, passes):
     target = ""
     if study == HELD_OUT:
         folder = ROOT / "data/heldout"
-        pairs = index_rows(read_rows(folder / "pairs.csv", {"pair_id"}), "pair_id", "pairs.csv")
-        pair = pairs[pair_id]
-        listings = load_index(folder / "viewer_listings.jsonl", "pair_id")[pair_id]
+        pairs, snapshots = _heldout_inputs(file_version(folder / "pairs.csv"),
+                                           file_version(folder / "viewer_listings.jsonl"))
+        pair, listings = pairs[pair_id], snapshots[pair_id]
         # An unavailable edit has no prompt of its own. Its listing state is
         # still shown so it can be compared with the scheduled conditions.
         target_condition = "records_only" if unavailable else condition
@@ -111,10 +143,8 @@ def saved_inputs(study, pair_id, record, comparison, passes):
                 f"{record['replacement_locator_or_unavailability']}"
             )
     elif study == FOLLOW_UP:
-        with (ROOT / "data/followup/prompt_preview.jsonl").open(encoding="utf-8") as handle:
-            previews = (json.loads(line) for line in handle)
-            question = next(q for q in previews if (q["pair_id"], q["prompt_variant"], q["condition"])
-                            == (pair_id, prompt, condition))
+        previews = _preview_index(file_version(ROOT / "data/followup/prompt_preview.jsonl"))
+        question = previews[pair_id, prompt, condition]
         source = record["source"]
     else:
         row = next(iter(passes.values()))

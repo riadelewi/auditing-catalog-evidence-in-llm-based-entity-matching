@@ -77,3 +77,7 @@ Open [the local viewer](http://127.0.0.1:8501) and choose a study and product pa
 Use **Inspect evidence for** to switch between the exact listing and excerpt variants for the selected pair. Catalog links give the provenance of the excerpt. The results table shows both saved verdicts and each pass's reported source IDs side by side. The original evaluation uses a [snapshot of the 20 listing pairs](data/heldout/viewer_listings.jsonl) verified against all 276 logged prompts. The viewer uses the files in the repository.
 
 The [three demo use cases](docs/demo-cases.md) give the pair IDs, viewer steps, and verified verdicts for each comparison.
+
+## Catalog search and validity checks
+
+After benchmark setup, run `python3 -m scripts.benchmark_matching` from the repository root. It verifies the input files, selects a title similarity threshold on validation data, scores the full labeled test split, searches both catalogs, and computes paired and mask diagnostics from saved follow-up results. The script uses the Python standard library and runs offline. [Results](results/matching_diagnostics.json) and [interpretation](docs/findings.md#post-hoc-checks-on-scale-and-validity).
