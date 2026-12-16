@@ -1,0 +1,839 @@
+{
+  "schedule_sha256": "0256fb481f15703e18ea8873be3a6db0906bbe997ccd06bbf58b0275fe706ee1",
+  "requests": 2520,
+  "statuses": {
+    "complete": 2520
+  },
+  "attempt_statuses": {
+    "reply": 2520
+  },
+  "citation_statuses": {
+    "valid": 2512,
+    "invalid": 8
+  },
+  "primary": {
+    "usable_pairs": 210,
+    "gain_pp": 3.3333333333333335,
+    "ci95_pp": [
+      -2.926210421969268,
+      9.592877088635936
+    ],
+    "difference_counts": {
+      "-2": 1,
+      "-1": 16,
+      "0": 168,
+      "1": 25
+    }
+  },
+  "effects_by_pass_and_class": {
+    "1": {
+      "all": {
+        "prompt_results": {
+          "approved": {
+            "fuller_vs_brief": {
+              "usable_pairs": 210,
+              "gain_pp": 5.238095238095238,
+              "ci95_pp": [
+                -0.5610703672233797,
+                11.037260843413856
+              ],
+              "difference_counts": {
+                "-1": 14,
+                "0": 171,
+                "1": 25
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 210,
+              "gain_pp": 7.142857142857142,
+              "ci95_pp": [
+                1.2312279282635528,
+                13.054486357450731
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 169,
+                "1": 28
+              }
+            }
+          },
+          "part_number_first": {
+            "fuller_vs_brief": {
+              "usable_pairs": 210,
+              "gain_pp": 8.571428571428571,
+              "ci95_pp": [
+                2.475488580183516,
+                14.667368562673627
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 166,
+                "1": 31
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 210,
+              "gain_pp": 4.761904761904762,
+              "ci95_pp": [
+                -0.8141247924669832,
+                10.337934316276506
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 174,
+                "1": 23
+              }
+            }
+          }
+        },
+        "interaction": {
+          "usable_pairs": 210,
+          "gain_pp": 3.3333333333333335,
+          "ci95_pp": [
+            -2.926210421969268,
+            9.592877088635936
+          ],
+          "difference_counts": {
+            "-2": 1,
+            "-1": 16,
+            "0": 168,
+            "1": 25
+          }
+        }
+      },
+      "Match": {
+        "prompt_results": {
+          "approved": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": 9.523809523809524,
+              "ci95_pp": [
+                1.7797507966380701,
+                17.267868250980978
+              ],
+              "difference_counts": {
+                "-1": 4,
+                "0": 87,
+                "1": 14
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": 18.095238095238095,
+              "ci95_pp": [
+                8.991034316386122,
+                27.19944187409007
+              ],
+              "difference_counts": {
+                "-1": 4,
+                "0": 78,
+                "1": 23
+              }
+            }
+          },
+          "part_number_first": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": 24.761904761904763,
+              "ci95_pp": [
+                16.46640907355785,
+                33.05740045025168
+              ],
+              "difference_counts": {
+                "0": 79,
+                "1": 26
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": 16.19047619047619,
+              "ci95_pp": [
+                8.178495855420167,
+                24.202456525532213
+              ],
+              "difference_counts": {
+                "-1": 2,
+                "0": 84,
+                "1": 19
+              }
+            }
+          }
+        },
+        "interaction": {
+          "usable_pairs": 105,
+          "gain_pp": 15.238095238095239,
+          "ci95_pp": [
+            6.133891459243266,
+            24.342299016947212
+          ],
+          "difference_counts": {
+            "-1": 5,
+            "0": 79,
+            "1": 21
+          }
+        }
+      },
+      "Non-match": {
+        "prompt_results": {
+          "approved": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": 0.9523809523809524,
+              "ci95_pp": [
+                -7.640680495557946,
+                9.545442400319851
+              ],
+              "difference_counts": {
+                "-1": 10,
+                "0": 84,
+                "1": 11
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": -3.8095238095238098,
+              "ci95_pp": [
+                -10.789024034088325,
+                3.1699764150407046
+              ],
+              "difference_counts": {
+                "-1": 9,
+                "0": 91,
+                "1": 5
+              }
+            }
+          },
+          "part_number_first": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": -7.6190476190476195,
+              "ci95_pp": [
+                -15.440591909641487,
+                0.20249667154624795
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 87,
+                "1": 5
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": -6.666666666666667,
+              "ci95_pp": [
+                -13.81688641324638,
+                0.48355307991304475
+              ],
+              "difference_counts": {
+                "-1": 11,
+                "0": 90,
+                "1": 4
+              }
+            }
+          }
+        },
+        "interaction": {
+          "usable_pairs": 105,
+          "gain_pp": -8.571428571428571,
+          "ci95_pp": [
+            -16.57922619654928,
+            -0.5636309463078657
+          ],
+          "difference_counts": {
+            "-2": 1,
+            "-1": 11,
+            "0": 89,
+            "1": 4
+          }
+        }
+      }
+    },
+    "2": {
+      "all": {
+        "prompt_results": {
+          "approved": {
+            "fuller_vs_brief": {
+              "usable_pairs": 210,
+              "gain_pp": 5.238095238095238,
+              "ci95_pp": [
+                -0.5610703672233797,
+                11.037260843413856
+              ],
+              "difference_counts": {
+                "-1": 14,
+                "0": 171,
+                "1": 25
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 210,
+              "gain_pp": 7.142857142857142,
+              "ci95_pp": [
+                1.2312279282635528,
+                13.054486357450731
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 169,
+                "1": 28
+              }
+            }
+          },
+          "part_number_first": {
+            "fuller_vs_brief": {
+              "usable_pairs": 210,
+              "gain_pp": 8.571428571428571,
+              "ci95_pp": [
+                2.475488580183516,
+                14.667368562673627
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 166,
+                "1": 31
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 210,
+              "gain_pp": 4.761904761904762,
+              "ci95_pp": [
+                -0.8141247924669832,
+                10.337934316276506
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 174,
+                "1": 23
+              }
+            }
+          }
+        },
+        "interaction": {
+          "usable_pairs": 210,
+          "gain_pp": 3.3333333333333335,
+          "ci95_pp": [
+            -2.926210421969268,
+            9.592877088635936
+          ],
+          "difference_counts": {
+            "-2": 1,
+            "-1": 16,
+            "0": 168,
+            "1": 25
+          }
+        }
+      },
+      "Match": {
+        "prompt_results": {
+          "approved": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": 9.523809523809524,
+              "ci95_pp": [
+                1.7797507966380701,
+                17.267868250980978
+              ],
+              "difference_counts": {
+                "-1": 4,
+                "0": 87,
+                "1": 14
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": 18.095238095238095,
+              "ci95_pp": [
+                8.991034316386122,
+                27.19944187409007
+              ],
+              "difference_counts": {
+                "-1": 4,
+                "0": 78,
+                "1": 23
+              }
+            }
+          },
+          "part_number_first": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": 24.761904761904763,
+              "ci95_pp": [
+                16.46640907355785,
+                33.05740045025168
+              ],
+              "difference_counts": {
+                "0": 79,
+                "1": 26
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": 16.19047619047619,
+              "ci95_pp": [
+                8.178495855420167,
+                24.202456525532213
+              ],
+              "difference_counts": {
+                "-1": 2,
+                "0": 84,
+                "1": 19
+              }
+            }
+          }
+        },
+        "interaction": {
+          "usable_pairs": 105,
+          "gain_pp": 15.238095238095239,
+          "ci95_pp": [
+            6.133891459243266,
+            24.342299016947212
+          ],
+          "difference_counts": {
+            "-1": 5,
+            "0": 79,
+            "1": 21
+          }
+        }
+      },
+      "Non-match": {
+        "prompt_results": {
+          "approved": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": 0.9523809523809524,
+              "ci95_pp": [
+                -7.640680495557946,
+                9.545442400319851
+              ],
+              "difference_counts": {
+                "-1": 10,
+                "0": 84,
+                "1": 11
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": -3.8095238095238098,
+              "ci95_pp": [
+                -10.789024034088325,
+                3.1699764150407046
+              ],
+              "difference_counts": {
+                "-1": 9,
+                "0": 91,
+                "1": 5
+              }
+            }
+          },
+          "part_number_first": {
+            "fuller_vs_brief": {
+              "usable_pairs": 105,
+              "gain_pp": -7.6190476190476195,
+              "ci95_pp": [
+                -15.440591909641487,
+                0.20249667154624795
+              ],
+              "difference_counts": {
+                "-1": 13,
+                "0": 87,
+                "1": 5
+              }
+            },
+            "fuller_vs_listings": {
+              "usable_pairs": 105,
+              "gain_pp": -6.666666666666667,
+              "ci95_pp": [
+                -13.81688641324638,
+                0.48355307991304475
+              ],
+              "difference_counts": {
+                "-1": 11,
+                "0": 90,
+                "1": 4
+              }
+            }
+          }
+        },
+        "interaction": {
+          "usable_pairs": 105,
+          "gain_pp": -8.571428571428571,
+          "ci95_pp": [
+            -16.57922619654928,
+            -0.5636309463078657
+          ],
+          "difference_counts": {
+            "-2": 1,
+            "-1": 11,
+            "0": 89,
+            "1": 4
+          }
+        }
+      }
+    }
+  },
+  "accuracy": [
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "listings_only",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 153,
+      "accuracy_pct": 72.85714285714286
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "listings_only",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 60,
+      "accuracy_pct": 57.142857142857146
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "listings_only",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 93,
+      "accuracy_pct": 88.57142857142857
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "catalog_brief",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 157,
+      "accuracy_pct": 74.76190476190476
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "catalog_brief",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 69,
+      "accuracy_pct": 65.71428571428571
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "catalog_brief",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 88,
+      "accuracy_pct": 83.80952380952381
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "catalog_fuller",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 168,
+      "accuracy_pct": 80.0
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "catalog_fuller",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 79,
+      "accuracy_pct": 75.23809523809524
+    },
+    {
+      "pass": 1,
+      "prompt": "approved",
+      "condition": "catalog_fuller",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 89,
+      "accuracy_pct": 84.76190476190476
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "listings_only",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 152,
+      "accuracy_pct": 72.38095238095238
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "listings_only",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 59,
+      "accuracy_pct": 56.19047619047619
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "listings_only",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 93,
+      "accuracy_pct": 88.57142857142857
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "catalog_brief",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 144,
+      "accuracy_pct": 68.57142857142857
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "catalog_brief",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 50,
+      "accuracy_pct": 47.61904761904762
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "catalog_brief",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 94,
+      "accuracy_pct": 89.52380952380952
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "catalog_fuller",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 162,
+      "accuracy_pct": 77.14285714285714
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "catalog_fuller",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 76,
+      "accuracy_pct": 72.38095238095238
+    },
+    {
+      "pass": 1,
+      "prompt": "part_number_first",
+      "condition": "catalog_fuller",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 86,
+      "accuracy_pct": 81.9047619047619
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "listings_only",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 153,
+      "accuracy_pct": 72.85714285714286
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "listings_only",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 60,
+      "accuracy_pct": 57.142857142857146
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "listings_only",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 93,
+      "accuracy_pct": 88.57142857142857
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "catalog_brief",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 157,
+      "accuracy_pct": 74.76190476190476
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "catalog_brief",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 69,
+      "accuracy_pct": 65.71428571428571
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "catalog_brief",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 88,
+      "accuracy_pct": 83.80952380952381
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "catalog_fuller",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 168,
+      "accuracy_pct": 80.0
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "catalog_fuller",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 79,
+      "accuracy_pct": 75.23809523809524
+    },
+    {
+      "pass": 2,
+      "prompt": "approved",
+      "condition": "catalog_fuller",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 89,
+      "accuracy_pct": 84.76190476190476
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "listings_only",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 152,
+      "accuracy_pct": 72.38095238095238
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "listings_only",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 59,
+      "accuracy_pct": 56.19047619047619
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "listings_only",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 93,
+      "accuracy_pct": 88.57142857142857
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "catalog_brief",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 144,
+      "accuracy_pct": 68.57142857142857
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "catalog_brief",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 50,
+      "accuracy_pct": 47.61904761904762
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "catalog_brief",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 94,
+      "accuracy_pct": 89.52380952380952
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "catalog_fuller",
+      "class": "all",
+      "scheduled": 210,
+      "usable": 210,
+      "correct": 162,
+      "accuracy_pct": 77.14285714285714
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "catalog_fuller",
+      "class": "Match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 76,
+      "accuracy_pct": 72.38095238095238
+    },
+    {
+      "pass": 2,
+      "prompt": "part_number_first",
+      "condition": "catalog_fuller",
+      "class": "Non-match",
+      "scheduled": 105,
+      "usable": 105,
+      "correct": 86,
+      "accuracy_pct": 81.9047619047619
+    }
+  ],
+  "repeatability": {
+    "agree": 1260
+  }
+}

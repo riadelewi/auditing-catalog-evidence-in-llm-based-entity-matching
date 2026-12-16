@@ -1,0 +1,8 @@
+{
+  "run_id": "uniform-mask-replication-01",
+  "planned_requests": 2520,
+  "request_statuses": {
+    "complete": 2520
+  },
+  "logged_attempts": 2520
+}
