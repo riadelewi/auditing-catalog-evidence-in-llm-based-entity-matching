@@ -1,0 +1,52 @@
+% Insert in Section 2 of the ACM report. The example IDs refer to pair_review.csv.
+\subsection{Effect of catalog detail on matching accuracy}
+\label{sec:catalog-results}
+
+We evaluated Qwen3 4B on 210 Walmart--Amazon pairs, equally split between
+matches and non-matches. We hid model numbers in both listings and in the
+catalog excerpts. Each fuller excerpt added a specification or feature to
+the brief product description. We scored the first pass against the
+benchmark labels. All 1,260 verdicts repeated in a second, independently
+shuffled pass. Eight of the 2,520 replies contained invalid source IDs.
+We retained their usable verdicts for accuracy scoring.
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on the same 210 pairs. The last column gives the
+change from brief to fuller in percentage points.}
+\label{tab:catalog-accuracy}
+\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrrr@{}}
+\hline
+Prompt & Listings only & Brief & Fuller & Change \\
+\hline
+Original & 72.9 & 74.8 & 80.0 & $+5.2$ \\
+Part-number-first & 72.4 & 68.6 & 77.1 & $+8.6$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The original prompt with fuller excerpts achieved the highest accuracy
+(168/210, Table~\ref{tab:catalog-accuracy}). Expanding the brief excerpt
+corrected 25 errors and introduced 14 under the original prompt. With
+part-number-first, it corrected 31 and introduced 13. Our primary
+comparison measured the difference between these gains within each pair.
+The estimated advantage for part-number-first was 3.3 percentage points
+(95\% confidence interval $-2.9$ to $+9.6$). The interval includes zero,
+so the evidence for a larger gain under this instruction is inconclusive.
+
+The two prompts differed in where they gained accuracy. With
+part-number-first, fuller excerpts increased correct matches from 50 to
+76 of 105, while false matches rose from 11 to 19 of 105. With the
+original prompt, correct matches rose from 69 to 79 and false matches
+fell from 17 to 16.
+
+For example, the fuller excerpt for Quality Park mailers (F-N0203)
+specified $11 \times 13 \times 2$ inches, while the second listing
+specified $13 \times 16 \times 2$. Both prompts changed an incorrect
+match to a correct non-match. For PNY memory cards (F-N0771), the fuller
+excerpt repeated the first card's Class~4 rating. Both prompts then
+incorrectly matched it to a Class~2 card. These outcomes describe a
+balanced sample with verified catalog evidence supplied to the model.
+Performance with automatically retrieved passages remains an open question.
