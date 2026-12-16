@@ -46,3 +46,11 @@ This pair is one of nine eligible for the substitution comparison. [Saved verdic
 | Remove both | Listings only | Hidden | Non-match | Non-match | 106 |
 
 The HP and C2G cases use the original held-out run, identified by plan SHA-256 `19e00c852e0abc8063d96210d16ad0f5f683da14b5280e052e4daad00b82c2bd` and start time `2026-12-13T22:04:46.191076+00:00`. For each question number, look up both pass rows in the schedule and predictions. [Run manifest](../results/heldout/run_manifest.json) [Original schedule](heldout-run/schedule.csv) [Saved verdicts](../results/heldout/predictions.csv)
+
+## Report screenshot and offline check
+
+[Apple adapter screenshot](figures/demo-apple-adapter.jpg) captures the live viewer with **Part numbers first · Fuller catalog** selected. The pair ID is `test:345:8386` (`F-M0014`) and the run ID is `followup-evaluation-01`. The selected fuller-excerpt requests are `followup-01:p1:q006` and `followup-01:p2:q006`. The 1346 × 1132 JPEG shows both listings, the catalog excerpt and source, the benchmark answer, and all six comparisons. Use it as a figure spanning both report columns so the verdict rows are readable. [Run manifest](../results/followup/run_manifest.json) [Saved verdicts](../results/followup/predictions.csv)
+
+**Figure caption.** Catalog Evidence Audit viewer for a true match in the fresh follow-up. The part-number-first prompt returned Non-match with the brief catalog excerpt and Match with the fuller excerpt in both passes. The fuller excerpt kept the exact catalog model number hidden.
+
+The offline check matched the displayed inputs, benchmark answers, verdicts, and reported citations against the execution logs for all three demo cases. It covered 12 conditions and 24 saved responses. Ollama was off before and after the check.
