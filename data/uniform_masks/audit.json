@@ -1,0 +1,14 @@
+{
+  "pairs": 20,
+  "unique_listing_mask_patterns": 1,
+  "both_masked_rule_correct": {
+    "original": 19,
+    "uniform": 10
+  },
+  "prompts": 120,
+  "model_calls": 0,
+  "sha256": {
+    "masked_listings.jsonl": "cfbb0d5298165e334a163dc812e945f5297f4f2e06117c4b349c14e2c1791f99",
+    "prompt_preview.jsonl": "a3faec198aaab8d11dcdc2188eeb2337b5e420b781fef0a9c4ad6205ef8a995d"
+  }
+}
