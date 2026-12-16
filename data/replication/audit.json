@@ -1,0 +1,46 @@
+{
+  "page_check": {
+    "page_text": 135,
+    "search_only": 75
+  },
+  "screening": {
+    "selected": 210,
+    "no_approved_source": 1339,
+    "conflicting_memory_capacity": 1,
+    "marketplace_only_review": 1,
+    "listing_or_model_overlap": 367,
+    "conflicting_label_dimensions": 1,
+    "conflicting_cable_length": 1,
+    "exact_catalog_code_unconfirmed": 1,
+    "needs_mask_review": 1,
+    "identifier_overlap": 1,
+    "reserve": 6
+  },
+  "class_counts": {
+    "1": 105,
+    "0": 105
+  },
+  "unique_listings": {
+    "left": 210,
+    "right": 210
+  },
+  "source_code_location": {
+    "heading": 197,
+    "indexed text": 13
+  },
+  "distinct_source_urls": 210,
+  "unique_source_codes": 210,
+  "anchor_side": {
+    "left": 207,
+    "right": 3
+  },
+  "both_model_fields_hidden": 210,
+  "model_calls": 0,
+  "sha256": {
+    "screening.csv": "354fc335192fc3c9a95312b49f32e91827b0686a5aa9536a096e6cf47e09dc7f",
+    "pairs.csv": "59c09014ee9e1c8a9a50cb16025819d6bcc390fb9b2393223ac000ae9e7ff87b",
+    "inputs.jsonl": "b8c239414629e6166132ccf4e0de90d889cdcea859894a47ec2c2ddc84b0cef1",
+    "sources.csv": "84e59a71772ac2c70de4791932904a82b4b9e887fcfd4b18b1cc08c61f5664d2",
+    "page_checks.csv": "83758035c44288bf6e8f30fb548bca2f3b8c5f5365dae1616c336f112cd271bf"
+  }
+}
