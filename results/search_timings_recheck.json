@@ -1,0 +1,53 @@
+{
+  "python": "3.14.7",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "search_counts": {
+    "possible": 56376996,
+    "candidate_pairs": 6146252,
+    "above_or_at_cutoff": 820
+  },
+  "timings": [
+    {
+      "method": "exhaustive",
+      "seconds": 8.871415665998938,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "indexed",
+      "seconds": 1.0238693749997765,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "indexed",
+      "seconds": 1.0459654579972266,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "exhaustive",
+      "seconds": 8.815798957999505,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "exhaustive",
+      "seconds": 8.847489542000403,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "indexed",
+      "seconds": 1.0576620409992756,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    }
+  ],
+  "median_seconds": {
+    "exhaustive": 8.847489542000403,
+    "indexed": 1.0459654579972266
+  },
+  "tested_revision": "d916da4a0b853e1bc1e21651ed07bb9a6a8934c4",
+  "setup": "Clean archive of the tested tree, with no raw data. Downloaded and verified the four files using scripts/prepare_benchmark.py, then ran python3 -m scripts.verify_search. All tracked files matched the published revision byte for byte after the run."
+}
