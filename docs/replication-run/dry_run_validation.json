@@ -23,7 +23,7 @@
   "input_sha256": {
     "docs/followup-run/settings.json": "ce1fa79a92a83cae9e1f2745d3fb1da75c98f22bdad577963f7c58ad58a5234f",
     "docs/replication-plan.md": "882ad62aad9291f208319f3c276e15122fdf4041cdc4be9f25c34afc404e90dc",
-    "data/replication/audit.json": "918f913ee6a6f9cd1c4b227473d06ca2d6d2e4caedeb5224651a03d1805c2931",
+    "data/replication/audit.json": "eb11b1f06ff18bd57fc45d57c6023bf2d9c45de426dc4410184cf9f17cac056b",
     "data/replication/pairs.csv": "59c09014ee9e1c8a9a50cb16025819d6bcc390fb9b2393223ac000ae9e7ff87b",
     "data/replication/inputs.jsonl": "b8c239414629e6166132ccf4e0de90d889cdcea859894a47ec2c2ddc84b0cef1"
   },

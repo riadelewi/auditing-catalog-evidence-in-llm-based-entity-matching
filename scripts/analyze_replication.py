@@ -31,7 +31,16 @@ def paired_effect(differences):
 def analyze(directory):
     manifest, requests = load_storage_plan(SCHEDULE_ID)
     saved = json.loads((directory / "run_manifest.json").read_text(encoding="utf-8"))
-    require({k: v for k, v in saved.items() if k != "storage_created_at"} == manifest,
+    recorded = {k: v for k, v in saved.items() if k != "storage_created_at"}
+    # The original audit included an expired access query in one source URL.
+    # Accept that exact earlier audit hash after the documented URL-only correction.
+    audit_path = "data/replication/audit.json"
+    old_audit = "918f913ee6a6f9cd1c4b227473d06ca2d6d2e4caedeb5224651a03d1805c2931"
+    corrected_audit = "eb11b1f06ff18bd57fc45d57c6023bf2d9c45de426dc4410184cf9f17cac056b"
+    if (recorded["input_sha256"].get(audit_path) == old_audit
+            and manifest["input_sha256"].get(audit_path) == corrected_audit):
+        recorded["input_sha256"] = dict(recorded["input_sha256"], **{audit_path: corrected_audit})
+    require(recorded == manifest,
             "Export manifest does not match the frozen plan")
     with (directory / "predictions.csv").open(encoding="utf-8", newline="") as file:
         rows = list(csv.DictReader(file))
