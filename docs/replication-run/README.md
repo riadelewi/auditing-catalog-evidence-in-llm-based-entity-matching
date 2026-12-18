@@ -18,7 +18,7 @@ Run `python3 -m scripts.check_replication_resume` from the repository root to re
 
 ## Results and pair review
 
-The [ACM results subsection](results.tex) uses pass 1 for accuracy and pass 2 for repeatability. The [pair review](../../results/replication/uniform-mask-replication-01/pair_review.csv) lists every pair once because all verdicts repeated. Run `python3 -m scripts.review_replication` to check the raw replies and regenerate the CSV. The change columns compare fuller against brief. The approved columns refer to the original instruction.
+The analysis uses pass 1 for accuracy and pass 2 for repeatability. The [pair review](../../results/replication/uniform-mask-replication-01/pair_review.csv) lists every pair once because all verdicts repeated. Run `python3 -m scripts.review_replication` to check the raw replies and regenerate the CSV. The change columns compare fuller against brief. The approved columns refer to the original instruction.
 
 Of the 210 pairs, 62 changed under at least one prompt. Both prompts improved on 13 and worsened on seven. Only the original changed on 18 pairs, and only part-number-first changed on 23. The remaining changed pair was the RCA DVD player comparison (F-N0264), where the original improved and part-number-first worsened. The first 62 CSV rows cover these cases. The remaining 148 kept their verdicts under both prompts.
 
