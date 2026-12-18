@@ -24,3 +24,7 @@ tectonic --outdir build main.tex
 ```
 
 The current document contains visible placeholders, and the bibliography is intentionally empty. Task 5.7 will populate the bibliography and enable `\bibliographyreadytrue` in `main.tex`. References and appendix follow a page break at the end of the main body. The actual page count will be verified in task 5.8.
+
+## Task 5.1 validation
+
+On 18 December 2026, Tectonic 0.17.0 compiled the skeleton successfully, and both PDF pages were inspected. The first page shows the abstract and three numbered main sections in the ACM two-column layout. The second contains the references and appendix placeholders. The short skeleton currently uses one main-body page. The planned four-page allocation applies to the finished content.
