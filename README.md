@@ -85,3 +85,7 @@ After benchmark setup, run `python3 -m scripts.benchmark_matching` from the repo
 [Uniform masking pilot](data/uniform_masks/README.md) documents the revised inputs and the mask-placement diagnostic for Task 4.5.1.
 
 [Replication sample size and assumptions](docs/replication-plan.md) covers Task 4.5.2.
+
+## ACM report
+
+The [report LaTeX project](report/README.md) contains the [section outline and four-page budget](report/outline.md). Draft each section separately according to milestone 5.
