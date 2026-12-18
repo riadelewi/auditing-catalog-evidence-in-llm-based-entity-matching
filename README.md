@@ -82,6 +82,20 @@ The [demo walkthrough](docs/demo-cases.md) gives pair IDs, viewer steps, and ver
 
 After benchmark setup, run `python3 -m scripts.benchmark_matching` from the repository root. It verifies the input files, selects a title similarity threshold on validation data, scores the full labeled test split, searches both catalogs, and computes paired and mask diagnostics from saved follow-up results. The script uses the Python standard library and runs offline. [Results](results/matching_diagnostics.json) and [interpretation](docs/findings.md#post-hoc-checks-on-scale-and-validity).
 
+### Reproduce the title-search timings
+
+From the repository root, use Python 3 and curl. The first command fetches missing benchmark files and verifies their checksums. The second runs offline with the Python standard library. No model or viewer is required.
+
+```sh
+python3 scripts/prepare_benchmark.py
+python3 -m scripts.verify_search
+```
+
+[Original measurements](results/search_timings.json) include all six times and the candidate ID hashes. The script prints a fresh JSON result to standard output and leaves the original intact. It checks the validation cutoff (7/11), compares all six sets of 820 ID pairs directly and checks their SHA-256 hashes against the original. For hashing, sort the string ID tuples lexicographically and encode each as UTF-8 with a comma between IDs and a trailing newline.
+
+The script runs the diagnostics once before timing and alternates which search runs first across three rounds. Each timer includes scoring and collecting IDs, plus index construction for indexed search. It excludes tokenization, equality checks and hashing. The original medians were 7.58 s exhaustive and 0.86 s indexed. Times vary with the machine and its load. Only the counts and IDs must agree.
+
+
 [Uniform masking pilot](data/uniform_masks/README.md) documents the revised inputs and the mask-placement diagnostic for Task 4.5.1.
 
 [Replication sample size and assumptions](docs/replication-plan.md) covers Task 4.5.2.

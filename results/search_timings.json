@@ -1,0 +1,74 @@
+{
+  "python": "3.14.7",
+  "platform": "macOS-26.6-arm64-arm-64bit-Mach-O",
+  "hardware": "Mac17,3",
+  "search_counts": {
+    "possible": 56376996,
+    "candidate_pairs": 6146252,
+    "above_or_at_cutoff": 820
+  },
+  "test": {
+    "pairs": 2049,
+    "tp": 76,
+    "fp": 89,
+    "fn": 117,
+    "tn": 1767,
+    "precision": 0.460606,
+    "recall": 0.393782,
+    "f1": 0.424581,
+    "accuracy": 0.899463
+  },
+  "validation": {
+    "pairs": 2049,
+    "tp": 80,
+    "fp": 78,
+    "fn": 113,
+    "tn": 1778,
+    "precision": 0.506329,
+    "recall": 0.414508,
+    "f1": 0.45584,
+    "accuracy": 0.906784
+  },
+  "timings": [
+    {
+      "method": "exhaustive",
+      "seconds": 7.582534458000737,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "indexed",
+      "seconds": 0.9018869999999879,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "indexed",
+      "seconds": 0.855149666997022,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "exhaustive",
+      "seconds": 7.59796479200304,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "exhaustive",
+      "seconds": 7.543505875000847,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    },
+    {
+      "method": "indexed",
+      "seconds": 0.8555875829988508,
+      "count": 820,
+      "sha256": "ec6d09a3eda888a6e48849f5612ed1f8b5330d3127760d3292d76fda78f6cc0f"
+    }
+  ],
+  "median_seconds": {
+    "exhaustive": 7.582534458000737,
+    "indexed": 0.8555875829988508
+  }
+}
