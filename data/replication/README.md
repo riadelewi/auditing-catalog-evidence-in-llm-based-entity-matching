@@ -1,4 +1,4 @@
-# Task 4.5.3 — Uniform masking replication
+# Uniform masking and final sample
 
 We prepared 105 matches and 105 non-matches from the Walmart–Amazon test split for the [paired comparison](../../docs/replication-plan.md). No Qwen verdicts were collected or used to choose cases.
 
@@ -23,4 +23,4 @@ The catalog lookup used the unmasked model number, usually from the left listing
 
 Both listings always show one hidden model field. The same recorded codes and aliases are removed from descriptive fields regardless of the benchmark answer. The catalog hides its model field too. For example, F-M0160 removes both the Logitech part number and the shorter webcam code. Product families, compatibility references and technical standards may remain. The old rule of predicting a match whenever both fields are hidden now gets exactly 105 of 210 right. This removes that shortcut without ruling out every other possible cue.
 
-The earlier 48 Qwen examples stay separate. Report actual usable pairs after inference, and retain missing outcomes in the run log. The planned sample size alone says nothing about which prompt will perform better.
+The 48 earlier Qwen pairs are excluded from the final analysis. All 210 final pairs had usable verdicts, as recorded in the [saved analysis](../../results/replication/uniform-mask-replication-01/analysis.json).

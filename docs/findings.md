@@ -1,6 +1,23 @@
 # Findings for Auditing Catalog Evidence in LLM-Based Entity Matching
 
-## Original held-out evaluation
+## Final 210-pair evaluation
+
+The uniform-mask evaluation used 105 matches and 105 non-matches, none used in the earlier Qwen experiments. Every listing had a hidden model-number field, and known identifiers were removed from listing and catalog text. The previous shortcut based on mask placement scored 105/210 by design.
+
+| Prompt | Listings only | Brief catalog | Fuller catalog | Corrections | New errors | Gain |
+|---|---:|---:|---:|---:|---:|---:|
+| Original | 153/210 | 157/210 | 168/210 | 25 | 14 | +5.2 pp |
+| Part numbers first | 152/210 | 144/210 | 162/210 | 31 | 13 | +8.6 pp |
+
+Corrections, new errors and gains compare brief with fuller entries. The paired 95% confidence interval for the original prompt's gain was −0.6 to +11.0 points. For part numbers first, it was +2.5 to +14.7 points. The primary difference in gains was +3.33 points (95% interval −2.93 to +9.59). Both prompts improved on the sample, but the overall difference remains uncertain.
+
+With fuller entries, the original prompt reduced missed matches by ten and false merges by one. The part-number-first prompt reduced missed matches by 26 but increased false merges by eight. All 1,260 verdicts repeated in the second pass. Eight of 2,520 source-ID lists were invalid, with usable verdicts. Accuracy was calculated from the first pass only.
+
+The results concern one checkpoint and a balanced, selected sample with verified catalog evidence. The catalog lookup used known identifiers, so the study does not measure retrieval quality from incomplete listings. The added specification line may repeat facts already available. The experiment cannot separate the effect of new information from repetition or additional wording.
+
+[Final analysis](../results/replication/uniform-mask-replication-01/analysis.json) · [Setup and case review](replication-run/README.md) · [Selection and limitations](../data/replication/README.md)
+
+## Preliminary held-out evaluation
 
 We tested whether a verified catalog excerpt improved product matching on 20 screened Walmart–Amazon benchmark pairs, with ten matches and ten non-matches. We used the original prompt and a pinned Qwen3 4B checkpoint. Each entry in the table compares the same pairs before and after the specified evidence change. The listing-field state refers to the one designated model-number field for each pair. [Original protocol](../protocol.md) [Paired results](../results/heldout/cohort_summary.csv)
 
@@ -25,7 +42,7 @@ We selected the Sony MDR-XB40EX earbuds (`valid:1584:11475`) from the developmen
 
 This selected example motivated the fresh hypothesis. The brief and fuller Sony excerpts came from different source pages, so the change combined differences in language and detail. The four-pair development run also showed a trade-off. Part numbers first scored 3/4 with listings alone and 3/4 with the fuller excerpt, which corrected Sony and introduced a false match for the Griffin case. [Development run](../results/followup-practice/README.md)
 
-## Fresh follow-up evaluation
+## Preliminary follow-up evaluation
 
 We tested 20 new screened pairs, again with ten matches and ten non-matches, using the same checkpoint. The part-number-first prompt asked Qwen to compare any visible manufacturer part or model numbers before weighing the remaining evidence. Each pair used the same listings and masks in all six conditions. The brief catalog excerpt identified the product and hid the designated model number. The fuller excerpt kept those lines and added verified specifications. Before inference, we set the primary comparison to the brief-to-fuller gain under each prompt on the same pairs with usable verdicts in all four conditions. All 20 qualified. [Frozen scoring plan](followup-run/analysis_plan.md) [Evidence construction](../data/followup/evidence_conditions.md)
 
@@ -34,11 +51,11 @@ We tested 20 new screened pairs, again with ten matches and ten non-matches, usi
 | Original | 13/20 | 15/20 | 16/20 | +10 pp | +15 pp | +5 pp |
 | Part numbers first | 12/20 | 12/20 | 15/20 | 0 pp | +15 pp | +15 pp |
 
-Accuracy changes are in percentage points (pp). The fuller excerpt fixed one answer under the original prompt and three under part numbers first, with zero harms in either comparison. The **10-percentage-point difference in gains** supports the follow-up hypothesis on this sample. Both prompts gained three correct answers with fuller evidence relative to listings alone. Changing the prompt alone fixed one answer and made two wrong, a net loss of one correct answer (−5 percentage points). With fuller evidence, the original prompt had the highest absolute score, **16/20 versus 15/20**. [Within-prompt paired outcomes](../results/followup/paired_outcomes.md) [Prompt comparison](../results/followup/prompt_effect.md)
+Accuracy changes are in percentage points (pp). The fuller excerpt fixed one answer under the original prompt and three under part numbers first, with zero harms in either comparison. The **10-percentage-point difference in observed gains** motivated the larger replication. Both prompts gained three correct answers with fuller evidence relative to listings alone. Changing the prompt alone fixed one answer and made two wrong, a net loss of one correct answer (−5 percentage points). With fuller evidence, the original prompt had the highest absolute score, **16/20 versus 15/20**. [Within-prompt paired outcomes](../results/followup/paired_outcomes.md) [Prompt comparison](../results/followup/prompt_effect.md)
 
 All errors were missed matches. Every condition correctly rejected all ten true non-matches. Fuller evidence reduced missed matches from five to four with the original prompt and from eight to five with part numbers first. For example, the latter prompt missed the HP transfer kit (`F-M0024`) with the brief excerpt and matched it correctly once the excerpt added LaserJet 4650 compatibility and a rated yield of 120,000 pages. The saved requests show what evidence Qwen received and which source IDs it returned. All 240 requests returned usable verdicts and valid, nonempty source lists. All 120 repeat verdicts agreed. [Case review and exact prompts](../results/followup/error_review.md) [Execution record](../results/followup/README.md)
 
-## Scope of the findings
+## Scope of the preliminary findings
 
 Both test sets were curated for verifiable catalog evidence and balanced by label. Performance describes these selected pairs and one quantized Qwen3 4B checkpoint. The original and fresh studies used different pairs, masks, and passage constructions, so their accuracy scores do not isolate the effect of any one design change. In the fresh roster, visible listing masks occurred on both sides for nine true matches and zero true non-matches. That pattern could cue the model. Each second pass checked repeatability on the same product pairs and added zero independent test pairs. [Original screening](../data/heldout/provenance.md) [Fresh mask audit](../data/followup/listing_masks.md)
 
@@ -52,4 +69,4 @@ On the same 20 fresh pairs, after removing hidden markers from titles, the basel
 
 The brief-to-fuller gain favored part numbers first on three pairs and the original prompt on one, with 16 ties. A post-hoc two-sided exact sign test on the four non-ties gives p = 0.625 under equally likely directions and independent pairs. This tests the direction of pairwise differences. The observed 10-point advantage is preliminary. Both prompts fixed three and harmed zero against listings alone (two-sided exact McNemar p = 0.25 each). Pass 2 contributes no extra observations. These exploratory tests have limited power and the sample was screened.
 
-A stronger replication would use fresh pairs, balance masking patterns across labels, and compare identical evidence with and without visible mask markers. Freeze the sample and contrasts before inference and report precision and recall alongside accuracy.
+These diagnostics motivated uniform masking and the larger, prespecified paired evaluation described above.

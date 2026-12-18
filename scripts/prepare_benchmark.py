@@ -1,4 +1,4 @@
-"""Download and validate the four official benchmark files for Milestone 1."""
+"""Download and validate the four official benchmark files for the experiments."""
 
 import csv
 import hashlib

@@ -1,12 +1,12 @@
 # Auditing Catalog Evidence in LLM-Based Entity Matching
 
-This Milestone 1 protocol fixes the practice and held-out rosters and the planned comparisons before the experiment. Milestone 2 will record the exact model version and digest, prompt and JSON schema, sampling settings, and run and scoring rules. The [benchmark manifest](data/benchmark_manifest.json) identifies the exact source data.
+This preliminary protocol fixes the practice and held-out rosters and the planned comparisons before the experiment. The model settings and scoring rules are recorded below. The [benchmark manifest](data/benchmark_manifest.json) identifies the exact source data.
 
-The [Milestone 2 model and prompt plan](docs/model-and-prompt-rationale.md) records the agreed prompt and selection rule. The [practice-only model comparison](results/model-comparison/README.md) selected `qwen3:4b-instruct-2507-q4_K_M` for the formal two-pass practice pilot.
+The [model and prompt plan](docs/model-and-prompt-rationale.md) records the agreed prompt and selection rule. The [practice-only model comparison](results/model-comparison/README.md) selected `qwen3:4b-instruct-2507-q4_K_M` for the formal two-pass practice pilot.
 
-## Milestone 2 configuration
+## Model configuration
 
-The [completed practice pilot](results/practice-pilot/README.md) passed the handout's completion check with all eight practice pairs complete. Use the same [agreed prompt](docs/model-and-prompt-rationale.md#agreed-prompt) and the [pilot settings](results/practice-pilot/run_manifest.json) for the held-out audit. The manifest pins the 4B model digest, Ollama 0.40.22, temperature zero, seed 6415, a 4,096-token context limit, a 128-token response limit, and the JSON schema. The held-out roster and catalog text are pinned in the input checksums below.
+The [completed practice pilot](results/practice-pilot/README.md) completed all eight practice pairs. Use the same [agreed prompt](docs/model-and-prompt-rationale.md#agreed-prompt) and the [pilot settings](results/practice-pilot/run_manifest.json) for the held-out audit. The manifest pins the 4B model digest, Ollama 0.40.22, temperature zero, seed 6415, a 4,096-token context limit, a 128-token response limit, and the JSON schema. The held-out roster and catalog text are pinned in the input checksums below.
 
 Score `Match` and `Non-match` against the supplied labels. Keep a valid verdict when its source list is missing or invalid, and record the citation status separately. Count an unparseable reply or invalid verdict as missing. Retry a temporary connection failure once and keep each attempt in the log. Count unavailable edits separately from failed requests.
 
@@ -41,9 +41,9 @@ Run two fresh passes using the same inputs and settings. Skip the two Edited que
 3. **Trying the sibling number.** Compare Verified catalog with Edited catalog for pairs where both replies are usable in the same pass and field state. Report how many qualify and count better, worse, and unchanged outcomes. Track unavailable edits separately from missing or failed responses.
 4. **Checking citations and cost.** Compare the model's reported source IDs with verdict changes after hiding evidence. Count valid empty, missing, and invalid citation lists separately. Manually verify the displayed source text for cases used in the report. Count fresh calls, retries, reused answers, and time. The joint-only check adds one question per pair per pass to the three-question check that makes only the single removals.
 
-Use practice pairs to test the runner. Before starting the held-out runs, record the final Milestone 2 settings and verify the input checksums. State each comparison's actual denominator and report the duplicate-identifier limitation from the [held-out screening record](data/heldout/provenance.md).
+Use practice pairs to test the runner. Before starting the held-out runs, record the final model settings and verify the input checksums. State each comparison's actual denominator and report the duplicate-identifier limitation from the [held-out screening record](data/heldout/provenance.md).
 
-## Milestone 1 input checksums
+## Frozen input checksums
 
 | Input | SHA-256 |
 | --- | --- |

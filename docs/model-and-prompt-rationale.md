@@ -1,6 +1,6 @@
 # Model and prompt choices for the catalog-evidence audit
 
-Research reviewed December 12, 2026. The prompt and development comparison below were agreed for Milestone 2. The [completed comparison](../results/model-comparison/README.md) selected Qwen3 4B Instruct for the full practice pilot.
+Research reviewed December 12, 2026. The prompt and development comparison below were set for the preliminary evaluation. The [completed comparison](../results/model-comparison/README.md) selected Qwen3 4B Instruct for the full practice pilot.
 
 ## What the published results tell us
 
@@ -13,7 +13,7 @@ Research reviewed December 12, 2026. The prompt and development comparison below
 
 ## Starting model and development comparison
 
-Start with the local Ollama checkpoint `qwen3:4b-instruct-2507-q4_K_M`. It matches the Milestone 2 handout, is a 2.5 GB model download, and is an instruction checkpoint designed to produce direct replies. Use one fixed model, one prompt, temperature zero, and a fixed seed for the formal practice and held-out runs. Record the exact digest, Ollama version, decoding settings, and hardware. Temperature zero is a reproducibility choice for these short verdicts. Agreement still needs to be measured. [Ollama checkpoint](https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M) and [structured output documentation](https://docs.ollama.com/capabilities/structured-outputs)
+Start with the local Ollama checkpoint `qwen3:4b-instruct-2507-q4_K_M`. It is a 2.5 GB instruction checkpoint designed to produce direct replies. Use one fixed model, one prompt, temperature zero, and a fixed seed for the formal practice and held-out runs. Record the exact digest, Ollama version, decoding settings, and hardware. Temperature zero is a reproducibility choice for these short verdicts. Agreement still needs to be measured. [Ollama checkpoint](https://ollama.com/library/qwen3:4b-instruct-2507-q4_K_M) and [structured output documentation](https://docs.ollama.com/capabilities/structured-outputs)
 
 Compare it against `qwen3.5:9b-q4_K_M` with thinking disabled. The Mac reports 16 GiB of memory, and the Ollama library lists the 9B download at about 6.6 GB. Measure memory use and response time during the development run. Qwen's general benchmarks motivate including the 9B candidate. The practice comparison measures performance on our own task. [Ollama checkpoint](https://ollama.com/library/qwen3.5:9b-q4_K_M), [Qwen model card](https://huggingface.co/Qwen/Qwen3.5-9B), and [Ollama thinking controls](https://docs.ollama.com/capabilities/thinking)
 

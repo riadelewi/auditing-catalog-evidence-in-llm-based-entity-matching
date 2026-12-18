@@ -1,4 +1,4 @@
-# Task 4.5.4 — Replication schedule and dry run
+# Final replication schedule, execution and results
 
 The [schedule](schedule.csv) covers 210 pairs, two prompts, three evidence conditions and two passes. That gives 1,260 requests per pass and 2,520 before retries. Every prompt and evidence condition has 105 matches and 105 non-matches in each pass.
 

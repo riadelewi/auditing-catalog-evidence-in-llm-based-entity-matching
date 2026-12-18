@@ -1,6 +1,6 @@
 # Two-pass practice pilot
 
-Qwen3 4B Instruct ran the full practice schedule of 58 questions per pass on December 12, 2026. Every scheduled question had a usable verdict in both passes. All eight practice pairs, four matches and four non-matches, had the verdicts needed for both main comparisons. This exceeds the handout's threshold of seven complete pairs.
+Qwen3 4B Instruct ran the full practice schedule of 58 questions per pass on December 12, 2026. Every scheduled question had a usable verdict in both passes. All eight practice pairs, four matches and four non-matches, had the verdicts needed for both main comparisons. This exceeded the planned threshold of seven complete pairs.
 
 | Run measure | Pass 1 | Pass 2 |
 | --- | ---: | ---: |
